@@ -34,7 +34,7 @@ defmodule LanternDemoWeb.Examples.DataTable do
             <:col :let={order} label="Status" field={:status}>
               <.badge>{order.status}</.badge>
             </:col>
-            <:col :let={order} label="Placed">{order.placed}</:col>
+            <:col :let={order} label="Placed"><time>{order.placed}</time></:col>
             <:col :let={order} label="Total" field={:total} sortable numeric>${order.total}</:col>
             <:empty>No order matches.</:empty>
           </.data_table>
@@ -233,12 +233,9 @@ defmodule LanternDemoWeb.Examples.DataTable do
     end
   end
 
-  # After a Shift-click `ids` has the whole range, and all of it follows the clicked row.
-  def handle_event("toggle_select", %{"id" => id} = params, socket) do
-    ids = MapSet.new(params["ids"] || [id], &String.to_integer/1)
-    on? = String.to_integer(id) not in socket.assigns.selected
-    change = if on?, do: &MapSet.union/2, else: &MapSet.difference/2
-    {:noreply, update(socket, :selected, &change.(&1, ids))}
+  def handle_event("toggle_select", %{"id" => id}, socket) do
+    id = String.to_integer(id)
+    {:noreply, update(socket, :selected, &MapSet.symmetric_difference(&1, MapSet.new([id])))}
   end
 
   def handle_event("select_all_page", _params, %{assigns: assigns} = socket) do
