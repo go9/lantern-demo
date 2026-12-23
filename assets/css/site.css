@@ -5,9 +5,12 @@
 @import "lantern_ui/priv/static/lantern_ui_preset_beautiful.css";
 
 body { margin: 0; background: var(--lantern-surface); color: var(--lantern-fg); font: 15px/1.55 var(--lantern-font); }
-code { font-family: var(--lantern-font-mono); font-size: 0.92em; }
-a { color: inherit; text-underline-offset: 3px; text-decoration-color: var(--lantern-border-strong); }
-a:hover { text-decoration-color: currentColor; }
+/* Tags alone: in a layer, so that Lantern's components win. */
+@layer base {
+  code { font-family: var(--lantern-font-mono); font-size: 0.92em; }
+  a { color: inherit; text-underline-offset: 3px; text-decoration-color: var(--lantern-border-strong); }
+  a:hover { text-decoration-color: currentColor; }
+}
 :where(a, summary, pre, [tabindex="0"]):focus-visible { outline: 2px solid var(--lantern-ring); outline-offset: 2px; }
 #main:focus { outline: none; }
 .skip { position: absolute; left: -99rem; }
@@ -15,9 +18,11 @@ a:hover { text-decoration-color: currentColor; }
 .brand { display: flex; align-items: center; gap: 8px; text-decoration: none; }
 .dark .on-light, html:not(.dark) .on-dark { display: none; }
 
-h1 { margin: 0; font-size: 30px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
-h2 { margin: 0; font-size: 19px; line-height: 1.3; font-weight: 650; letter-spacing: -0.01em; }
-h3 { margin: 0; font-size: 14px; font-weight: 600; }
+@layer base {
+  h1 { margin: 0; font-size: 30px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
+  h2 { margin: 0; font-size: 19px; line-height: 1.3; font-weight: 650; letter-spacing: -0.01em; }
+  h3 { margin: 0; font-size: 14px; font-weight: 600; }
+}
 .lede { margin: 8px 0 0; font-size: 17px; color: var(--lantern-fg-muted); }
 
 /* Landing page */
@@ -31,7 +36,9 @@ body { --gutter: 32px; }
 .top .brand { font-weight: 600; }
 .top nav { margin: 0 auto 0 16px; }
 .top nav a { font-size: 14px; text-decoration: none; }
-footer { display: flex; gap: 24px; padding-block: 24px; border-top: 1px solid var(--lantern-border); font-size: 14px; }
+@layer base {
+  footer { display: flex; gap: 24px; padding-block: 24px; border-top: 1px solid var(--lantern-border); font-size: 14px; }
+}
 .intro { padding-block: 72px 48px; }
 .intro h1 { font-size: 48px; line-height: 1.06; letter-spacing: -0.03em; max-width: 15em; }
 .intro p { margin: 16px 0 0; font-size: 17px; max-width: 42em; color: var(--lantern-fg-muted); }
@@ -137,11 +144,13 @@ summary:not(.stage *) { width: fit-content; cursor: pointer; }
 .look { margin-top: 20px; }
 .example { position: relative; }
 .replay { position: absolute; top: 8px; right: 8px; }
-iframe { display: block; width: 100%; height: 260px; border: 0; }
+@layer base {
+  iframe { display: block; width: 100%; height: 260px; border: 0; }
+  iframe[src$="/app-shell/shell"] { height: 420px; }
+}
 .conversation { height: 600px; }
 .shop-chat { width: calc(100% - 2rem); max-width: 36rem; height: calc(100dvh - 2rem); margin: 1rem auto; }
 body:has(.shop-chat) { background: var(--lantern-chrome); }
-iframe[src$="/app-shell/shell"] { height: 420px; }
 .framed > :not(#acme, #recipes, #orders) { padding: 24px; }
 .service { display: flex; align-items: center; gap: 6px; font-weight: 600; }
 .service + small { color: var(--lantern-fg-muted); }
@@ -152,8 +161,10 @@ iframe[src$="/app-shell/shell"] { height: 420px; }
 .glyph { display: flex; align-items: center; gap: 8px; width: 170px; font-size: 13px; }
 .busy { visibility: hidden; }
 .busy.phx-click-loading { visibility: visible; }
-fieldset { margin: 0; padding: 0; border: 0; }
-legend { margin-bottom: 8px; padding: 0; font-size: 13px; font-weight: 600; }
+@layer base {
+  fieldset { margin: 0; padding: 0; border: 0; }
+  legend { margin-bottom: 8px; padding: 0; font-size: 13px; font-weight: 600; }
+}
 .swatches, .scale { margin: 16px 0 0; padding: 0; list-style: none; font-size: 13px; }
 .component .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; max-width: none; padding: 0; }
 .component .swatches li { margin: 0; }
