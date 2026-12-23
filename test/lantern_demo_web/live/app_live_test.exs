@@ -296,7 +296,7 @@ defmodule LanternDemoWeb.AppLiveTest do
       render_hook(view, "set_theme", %{"id" => "appearance-theme-select", "value" => ["dark"]})
       assert render(view) =~ ~r/id="acme-shell"[^>]*class="[^"]*dark/ or render(view) =~ ~r/class="[^"]*dark[^"]*"[^>]*id="acme-shell"/
 
-      render_hook(view, "set_preset", %{"id" => "appearance-preset-switch", "checked" => true, "value" => true})
+      view |> element("#appearance-preset") |> render_click(%{"value" => "shadcn"})
       assert Store.get_settings(sid).appearance.preset == "shadcn"
       assert render(view) =~ ~s(data-preset="shadcn")
 
