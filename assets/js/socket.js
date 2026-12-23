@@ -36,6 +36,13 @@ document.addEventListener("click", async ({ target }) => {
   }
 })
 
+// A preview in a frame follows the theme of the page around it.
+window.addEventListener("storage", ({ key, newValue }) => {
+  if (key !== "theme") return
+  document.documentElement.classList.toggle("dark", newValue === "dark")
+  document.documentElement.classList.toggle("light", newValue !== "dark")
+})
+
 // Remember which sidebar groups are open. The shell keeps its own collapsed state.
 document.addEventListener(
   "click",

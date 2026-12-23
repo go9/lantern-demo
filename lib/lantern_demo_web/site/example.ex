@@ -12,6 +12,7 @@ defmodule LanternDemoWeb.Site.Example do
 
   A module may define `init/1` for its state, `params/2` for the address and `handle_event/3`.
   An event it does not handle is answered with a toast, so every demo button does something.
+  `framed` names the examples that need a window of their own.
   `stage` is `"block"`, `"row"` for small things side by side, or `"narrow"` for form fields.
   """
 
@@ -28,6 +29,7 @@ defmodule LanternDemoWeb.Site.Example do
       @accessibility []
 
       def stage, do: unquote(opts[:stage] || "block")
+      def framed, do: unquote(opts[:framed] || [])
       def init(socket), do: socket
       def params(_params, socket), do: socket
       defoverridable init: 1, params: 2

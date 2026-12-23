@@ -39,6 +39,9 @@ defmodule LanternDemoWeb.ComponentsLive do
   def handle_event(event, params, socket),
     do: socket.assigns.component.examples.handle_event(event, params, socket)
 
+  # An example sends itself an event with Process.send_after/3.
+  def handle_info(event, socket) when is_binary(event), do: handle_event(event, %{}, socket)
+
   def render(%{component: nil} = assigns) do
     assigns = assign(assigns, wide: @wide)
 
@@ -82,7 +85,16 @@ defmodule LanternDemoWeb.ComponentsLive do
           <h2>{example.title}</h2>
           <p>{example.about}</p>
           <div class="example">
-            <div class={["stage", @component.examples.stage()]}>
+            <iframe
+              :if={example.name in @component.examples.framed()}
+              src={"/preview/#{@component.slug}/#{example.name}"}
+              title={example.title}
+              loading="lazy"
+            />
+            <div
+              :if={example.name not in @component.examples.framed()}
+              class={["stage", @component.examples.stage()]}
+            >
               {@component.examples.example(example.name, assigns)}
             </div>
             <.code id={"code-#{example.name}"} source={example.source} />
@@ -113,7 +125,7 @@ defmodule LanternDemoWeb.ComponentsLive do
 
         <p><.link href={source_url(@component)}>Source on GitHub</.link></p>
       </article>
-      <.toast_group id="toasts" />
+      <.toast_group :if={@component.slug != "toast"} id="toasts" />
     </.shell>
     """
   end

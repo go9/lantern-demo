@@ -120,6 +120,12 @@ summary { width: fit-content; cursor: pointer; }
 .stage.narrow > * { max-width: 420px; }
 .stage > p { margin: 12px 0 0; }
 .stage.row > p { margin: 0; }
+iframe { display: block; width: 100%; height: 260px; border: 0; }
+.framed > :not(.lui-app) { padding: 24px; }
+.side { max-width: 240px; }
+.glyph { display: flex; align-items: center; gap: 8px; width: 170px; font-size: 13px; }
+.busy { visibility: hidden; }
+.busy.phx-click-loading { visibility: visible; }
 fieldset { margin: 0; padding: 0; border: 0; }
 legend { margin-bottom: 8px; padding: 0; font-size: 13px; font-weight: 600; }
 .keys { margin: 12px 0 0; }

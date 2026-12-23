@@ -1,0 +1,47 @@
+defmodule LanternDemoWeb.Examples.Skeleton do
+  @moduledoc false
+  use LanternDemoWeb.Site.Example
+
+  example :swap,
+          "Until the data is here",
+          "Use the same shape and height as the content, so nothing jumps.",
+          ~S"""
+          <.list_row title="Priya Shah" subtitle="Admin" :if={!@loading}>
+            <:leading><.avatar initials="PS" /></:leading>
+          </.list_row>
+          <div :if={@loading} class="row pad">
+            <.skeleton variant="circle" label="Loading the person" />
+            <.stack gap="sm">
+              <.skeleton variant="text" style="width: 90px" />
+              <.skeleton variant="text" style="width: 50px" />
+            </.stack>
+          </div>
+          <p><.button size="sm" phx-click="load" disabled={@loading}>Load again</.button></p>
+          """
+
+  example :shapes, "Shapes", "Block, line of text and circle.", ~S"""
+  <.stack>
+    <.skeleton style="height: 80px" />
+    <.skeleton variant="text" />
+    <.skeleton variant="circle" />
+  </.stack>
+  """
+
+  example :card, "A card", "Combine them to draw the page that is coming.", ~S"""
+  <.card title="Revenue">
+    <.stack>
+      <.skeleton variant="text" style="width: 30%" />
+      <.skeleton style="height: 120px" />
+    </.stack>
+  </.card>
+  """
+
+  def init(socket), do: assign(socket, loading: false)
+
+  def handle_event("load", _params, socket) do
+    Process.send_after(self(), "loaded", 1500)
+    {:noreply, assign(socket, loading: true)}
+  end
+
+  def handle_event("loaded", _params, socket), do: {:noreply, assign(socket, loading: false)}
+end

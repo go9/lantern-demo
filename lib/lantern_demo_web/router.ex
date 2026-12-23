@@ -50,6 +50,7 @@ defmodule LanternDemoWeb.Router do
       live("/", HomeLive)
       live("/components", ComponentsLive, :index)
       live("/components/:slug", ComponentsLive, :show)
+      live("/preview/:slug/:example", FrameLive)
     end
   end
 
@@ -62,7 +63,6 @@ defmodule LanternDemoWeb.Router do
       live("/storage", S3DemoLive)
       live("/livecode", LiveCodeDemoLive)
       live("/blocks/:name", BlocksLive)
-      live("/preview/app-shell", AppShellPreviewLive)
       live("/docs/data-display/data-table", DataTableDemo)
       live("/docs/:section/:page", DocsLive)
     end
