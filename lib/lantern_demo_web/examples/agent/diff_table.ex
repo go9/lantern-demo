@@ -89,7 +89,7 @@ defmodule LanternDemoWeb.Examples.Agent.DiffTable do
   <form id="tickets" phx-change="edit" phx-submit="create">
     <.diff_table id="draft" title="Draft plan" hint={"#{length(@tickets)} tickets"} rows={@tickets}>
       <:col :let={ticket} label="Ticket" width="44%">
-        <.input name={"title[#{ticket.id}]"} value={ticket.title} label={"Title of #{ticket.id}"} />
+        <.input id={"title-#{ticket.id}"} name={"title[#{ticket.id}]"} value={ticket.title} label={"Title of #{ticket.id}"} />
       </:col>
       <:col :let={ticket} label="Risk" width="34%">
         <.select
