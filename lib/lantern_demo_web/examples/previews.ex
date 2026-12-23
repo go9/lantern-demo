@@ -624,6 +624,15 @@ defmodule LanternDemoWeb.Examples.Previews do
 
   # Agent
 
+  def preview(%{of: "automation-sentence"} = assigns) do
+    ~H"""
+    <.automation_sentence id="p-automation-sentence" value="When {order}, {reply}." on_change="none">
+      <:option value="order" label="an order ships" kind="trigger" />
+      <:option value="reply" label="draft a reply" kind="action" />
+    </.automation_sentence>
+    """
+  end
+
   def preview(%{of: "fine-tune-card"} = assigns) do
     ~H"""
     <.fine_tune_card id="p-fine-tune-card" title="Flavor card" state="edited" on_change="none">
