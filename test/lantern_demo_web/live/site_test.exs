@@ -74,7 +74,9 @@ defmodule LanternDemoWeb.SiteTest do
 
   test "the examples on the button page work" do
     {:ok, view, _} = live(build_conn(), "/components/button")
-    view |> element("#delete-draft button", "Delete draft") |> render_click()
+    view |> element("button[phx-click=bookmark]") |> render_click()
+    assert has_element?(view, "button[phx-click=bookmark][aria-pressed=true]")
+    view |> element("#save-form") |> render_submit()
     assert_push_event(view, "lantern:toast", %{})
   end
 
