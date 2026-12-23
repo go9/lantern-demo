@@ -182,7 +182,6 @@ defmodule LanternDemoWeb.App.Pages.Team do
           name={"role_#{m.idx}"}
           size="sm"
           class="acme-role-select"
-          controlled
           on_change="set_role"
           value={m.role}
           options={Helpers.role_options()}
