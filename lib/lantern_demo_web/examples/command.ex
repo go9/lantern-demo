@@ -63,8 +63,8 @@ defmodule LanternDemoWeb.Examples.Command do
 
   @keyboard [
     {["⌘", "K"], "Open or close it. The hotkey attribute sets the letter."},
-    {["↓"], "Go to the next item."},
-    {["Enter"], "Run the marked item. After typing that is the first one."},
+    {["↓"], "Go to the next item. The first one is marked when it opens."},
+    {["Enter"], "Run the marked item."},
     {["Esc"], "Close it. Focus goes back to where it was."}
   ]
 

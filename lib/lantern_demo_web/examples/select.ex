@@ -36,7 +36,7 @@ defmodule LanternDemoWeb.Examples.Select do
 
   example :multiple,
           "Several options",
-          "The list stays open and the button shows how many are chosen.",
+          "The list stays open. The button names what is chosen, and counts when that does not fit.",
           ~S"""
           <form id="notify-form" phx-change="notify">
             <.select
@@ -65,15 +65,21 @@ defmodule LanternDemoWeb.Examples.Select do
   """
 
   example :sizes, "Sizes", "Use the size of the controls next to it.", ~S"""
-  <.select name="small" aria-label="Small" options={~w(Small)} value="Small" size="sm" />
-  <.select name="medium" aria-label="Medium" options={~w(Medium)} value="Medium" />
-  <.select name="large" aria-label="Large" options={~w(Large)} value="Large" size="lg" />
+  <.select
+    :for={size <- ~w(xs sm md lg xl)}
+    name={size}
+    aria-label={"Size #{size}"}
+    options={[size]}
+    value={size}
+    size={size}
+  />
   """
 
   @keyboard [
     {["Enter"], "Open the list, or choose the marked option."},
     {["↓"], "Open the list, or go to the next option."},
     {["A–Z"], "Go to the option that starts with what you type."},
+    {["Tab"], "Choose the marked option and go to the next field."},
     {["Delete"], "Clear a clearable select."},
     {["Esc"], "Close the list without a change."}
   ]

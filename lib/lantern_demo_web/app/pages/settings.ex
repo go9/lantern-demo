@@ -170,7 +170,6 @@ defmodule LanternDemoWeb.App.Pages.Settings do
               id="appearance-theme"
               name="theme"
               label="Theme"
-              controlled
               on_change="set_theme"
               value={@appearance.theme}
               options={[{"System", "system"}, {"Light", "light"}, {"Dark", "dark"}]}
@@ -179,7 +178,6 @@ defmodule LanternDemoWeb.App.Pages.Settings do
               id="appearance-density"
               name="density"
               label="Density"
-              controlled
               on_change="set_density"
               value={@appearance.density}
               options={[{"Compact", "compact"}, {"Comfortable", "comfortable"}]}
