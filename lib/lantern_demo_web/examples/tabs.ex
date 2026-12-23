@@ -7,7 +7,7 @@ defmodule LanternDemoWeb.Examples.Tabs do
           "The server knows which tab is open and renders its panel.",
           ~S"""
           <.tabs id="ticket-tabs">
-            <.tabs_list active_tab={@tab} variant="underline">
+            <.tabs_list id="ticket-tabs-list" active_tab={@tab} variant="underline" aria-label="Ticket">
               <:tab name="activity" phx-click="tab" phx-value-tab="activity">Activity</:tab>
               <:tab name="files" phx-click="tab" phx-value-tab="files">Files <.badge size="sm">2</.badge></:tab>
             </.tabs_list>
@@ -31,7 +31,11 @@ defmodule LanternDemoWeb.Examples.Tabs do
   <p>Orders this {String.downcase(@period)}: {%{"Day" => 21, "Week" => 148, "Month" => 573}[@period]}</p>
   """
 
-  @keyboard [{["→"], "Go to the next tab."}, {["←"], "Go to the previous tab."}]
+  @keyboard [
+    {["→"], "Go to the next tab."},
+    {["←"], "Go to the previous tab."},
+    {["Enter"], "Open the tab."}
+  ]
 
   def init(socket), do: assign(socket, tab: "activity", period: "Week")
 

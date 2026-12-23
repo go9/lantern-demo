@@ -70,7 +70,7 @@ summary { width: fit-content; cursor: pointer; }
 .icons { font-size: 22px; }
 .board { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 12px; }
 .board section { padding: 12px; border-radius: var(--lantern-radius-lg); background: var(--lantern-surface-sunken); }
-.board h4 { margin: 0 0 8px; font-size: 13px; }
+.board :is(h3, h4) { margin: 0 0 8px; font-size: 13px; }
 .board :is(ul, ol) { display: grid; gap: 6px; min-height: 120px; align-content: start; margin: 0; padding: 0; list-style: none; }
 .board li {
   display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 28px; padding: 5px 6px 5px 10px;

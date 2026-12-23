@@ -8,7 +8,7 @@ defmodule LanternDemoWeb.Examples.Sortable do
           ~S"""
             <div class="board">
               <section :for={{key, title, tickets} <- @board} aria-label={title}>
-                <h4>{title}</h4>
+                <h3>{title}</h3>
                 <.sortable id={"board-#{key}"} key={key} group="board" event="drop" reorder>
                   <ul>
                     <li :for={ticket <- tickets} id={"ticket-#{:erlang.phash2(ticket)}"} data-part="item" data-id={ticket} draggable="true">

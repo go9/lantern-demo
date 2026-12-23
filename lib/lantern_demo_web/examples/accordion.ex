@@ -29,17 +29,17 @@ defmodule LanternDemoWeb.Examples.Accordion do
   """
 
   example :server,
-          "The server decides",
-          "With controlled, the server holds the list of open sections.",
+          "The server opens the next one",
+          "Push lantern:accordion:set-value with the id and the sections to open.",
           ~S"""
-          <.accordion id="checkout" controlled value={["checkout-#{@step}"]} on_change="ignore">
-            <.accordion_item id="checkout-address">
+          <.accordion id="checkout">
+            <.accordion_item id="checkout-address" expanded>
               <:header>1. Address</:header>
-              <:panel><.button size="sm" phx-click="step" phx-value-to="payment">Use this address</.button></:panel>
+              <:panel><.button size="sm" phx-click="step" phx-value-section="payment">Use this address</.button></:panel>
             </.accordion_item>
             <.accordion_item id="checkout-payment">
               <:header>2. Payment</:header>
-              <:panel><.button size="sm" phx-click="step" phx-value-to="address">Back to the address</.button></:panel>
+              <:panel><.button size="sm" phx-click="step" phx-value-section="address">Back to the address</.button></:panel>
             </.accordion_item>
           </.accordion>
           """
@@ -50,9 +50,8 @@ defmodule LanternDemoWeb.Examples.Accordion do
     {["Home"], "Go to the first heading."}
   ]
 
-  def init(socket), do: assign(socket, step: "address")
-  def handle_event("step", %{"to" => step}, socket), do: {:noreply, assign(socket, step: step)}
-
-  def handle_event("ignore", _params, socket),
-    do: {:noreply, LanternUI.send_toast(socket, :info, "Finish this step first.")}
+  def handle_event("step", %{"section" => section}, socket) do
+    open = %{id: "checkout", value: ["checkout-#{section}"]}
+    {:noreply, Phoenix.LiveView.push_event(socket, "lantern:accordion:set-value", open)}
+  end
 end

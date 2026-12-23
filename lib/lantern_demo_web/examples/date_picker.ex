@@ -3,17 +3,20 @@ defmodule LanternDemoWeb.Examples.DatePicker do
   use LanternDemoWeb.Site.Example, stage: "narrow"
 
   example :date, "Date", "People can type the date or open the calendar.", ~S"""
-  <form id="due-form" phx-change="due">
-    <.date_picker id="due" name="due" label="Due date" value={@due} min="2026-12-01" week_start={1} />
+  <form id="due-form" phx-submit="due">
+    <.stack gap="sm">
+      <.date_picker id="due" name="due" label="Due date" value={@due} min="2026-12-01" week_start={1} />
+      <.button type="submit" size="sm">Save</.button>
+    </.stack>
   </form>
   <p>{if @due == "", do: "No due date.", else: "The server has #{@due}."}</p>
   """
 
   example :range,
           "Period",
-          "Two fields that belong together. The server checks their order.",
+          "Two fields that belong together. The server checks their order when you submit.",
           ~S"""
-            <.form for={@period} id="period-form" phx-change="period">
+            <.form for={@period} id="period-form" phx-submit="period">
               <.date_range_picker
                 id="period"
                 label="Report for"
@@ -21,6 +24,7 @@ defmodule LanternDemoWeb.Examples.DatePicker do
                 end_field={@period[:to]}
                 week_start={1}
               />
+              <.button type="submit" size="sm">Count the days</.button>
             </.form>
             <p>{@days}</p>
           """

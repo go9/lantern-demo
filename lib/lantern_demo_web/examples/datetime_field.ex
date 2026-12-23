@@ -3,8 +3,11 @@ defmodule LanternDemoWeb.Examples.DatetimeField do
   use LanternDemoWeb.Site.Example, stage: "narrow"
 
   example :date, "Date", "Type the numbers. The field moves to the next part by itself.", ~S"""
-  <form id="born-form" phx-change="start">
-    <.datetime_field id="start" name="start" mode={:date} value={@start} aria-label="First day" />
+  <form id="start-form" phx-submit="start">
+    <.stack gap="sm">
+      <.datetime_field id="start" name="start" mode={:date} value={@start} aria-label="First day" />
+      <.button type="submit" size="sm">Save</.button>
+    </.stack>
   </form>
   <p>{if @start == "", do: "No date yet.", else: "First day: #{@start}"}</p>
   """

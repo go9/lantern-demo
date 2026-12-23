@@ -48,8 +48,8 @@ defmodule LanternDemoWeb.Examples.AppShell do
             title="Website"
             breadcrumbs={[%{label: "Projects", navigate: "/components"}]}
             actions={[
-              %{id: "deploy", label: "Deploy", event: "deploy"},
-              %{id: "settings", label: "Settings", event: "settings"}
+              %{id: "deploy", label: "Deploy", "phx-click": "deploy"},
+              %{id: "settings", label: "Settings", "phx-click": "settings"}
             ]}
           >
             Last deploy 2 hours ago.

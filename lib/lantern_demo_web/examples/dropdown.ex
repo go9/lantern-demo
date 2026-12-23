@@ -52,7 +52,7 @@ defmodule LanternDemoWeb.Examples.Dropdown do
     {["Enter"], "Open the list, or run the marked item."},
     {["↓"], "Open the list, or go to the next item."},
     {["↑"], "Go to the previous item."},
-    {["Esc"], "Close the list and return to the button."}
+    {["Esc"], "Close the list."}
   ]
 
   def init(socket), do: assign(socket, sort: "Newest")

@@ -2,12 +2,12 @@ defmodule LanternDemoWeb.Examples.Calendar do
   @moduledoc false
   use LanternDemoWeb.Site.Example
 
-  example :pick, "Pick a day", "Put it in a form and it sends its id with the day.", ~S"""
-  <form id="delivery-form" phx-change="delivery">
-    <.calendar id="delivery" month={~D[2026-12-01]} selected={@delivery} week_start={1} />
-  </form>
-  <p>Delivery on {Calendar.strftime(@delivery, "%A, %d %B")}.</p>
-  """
+  example :pick,
+          "Pick a day",
+          "The browser keeps the choice and fires lantern:change. To send a day with a form, use the date picker.",
+          ~S"""
+          <.calendar id="delivery" month={~D[2026-12-01]} selected={~D[2026-12-24]} week_start={1} />
+          """
 
   example :limits, "Limits", "Days outside min and max cannot be chosen.", ~S"""
   <.calendar
@@ -29,16 +29,4 @@ defmodule LanternDemoWeb.Examples.Calendar do
     {["PageDown"], "Next month."},
     {["Enter"], "Choose the day."}
   ]
-
-  def init(socket), do: assign(socket, delivery: ~D[2026-12-24])
-
-  def handle_event("delivery", params, socket) do
-    with {_, day} <-
-           Enum.find(params, fn {_, value} -> is_binary(value) and value =~ ~r/^\d{4}-/ end),
-         {:ok, date} <- Date.from_iso8601(day) do
-      {:noreply, assign(socket, delivery: date)}
-    else
-      _ -> {:noreply, socket}
-    end
-  end
 end

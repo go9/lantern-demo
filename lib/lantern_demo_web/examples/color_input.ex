@@ -2,7 +2,7 @@ defmodule LanternDemoWeb.Examples.ColorInput do
   @moduledoc false
   use LanternDemoWeb.Site.Example, stage: "narrow"
 
-  example :brand, "Pick a color", "Use the swatch or type the hex value.", ~S"""
+  example :brand, "Pick a color", "The field shows the hex value of the color people pick.", ~S"""
   <form id="brand-form" phx-change="brand">
     <.color_input id="brand" name="brand" label="Brand color" value={@brand} />
   </form>
