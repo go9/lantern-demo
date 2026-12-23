@@ -107,6 +107,23 @@ defmodule LanternDemoWeb.Examples.ListRow do
           </.list_row>
           """
 
+  example :wrap,
+          "Long titles",
+          "With wrap a title goes on to the next line, so a phone shows all of it.",
+          ~S"""
+          <.list_rows label="Questions" wrap>
+            <.list_row
+              title="How often did the machine choose something else than the person on shift would have?"
+              subtitle="Counted since Monday, without the two hours in which the line stood still."
+            >
+              <:trailing>12%</:trailing>
+            </.list_row>
+            <.list_row title="How many boxes were packed twice?">
+              <:trailing>3</:trailing>
+            </.list_row>
+          </.list_rows>
+          """
+
   example :none, "An empty list", "The frame stays, with one line in it.", ~S"""
   <.list_rows label="Invites"><:empty>No open invites.</:empty></.list_rows>
   """
