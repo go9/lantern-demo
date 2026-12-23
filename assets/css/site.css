@@ -181,5 +181,6 @@ legend { margin-bottom: 8px; padding: 0; font-size: 13px; font-weight: 600; }
   .still > * { zoom: 0.62; }
   .pages li { grid-template-columns: minmax(0, 1fr); }
   .stage { padding: 24px 16px; }
+  .example:has(.replay) .stage { padding-top: 48px; }
   .code pre { padding: 52px 16px 16px; }
 }
