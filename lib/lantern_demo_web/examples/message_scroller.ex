@@ -35,7 +35,7 @@ defmodule LanternDemoWeb.Examples.MessageScroller do
           ~S"""
           <.message_scroller id="answer" label="Answer" busy style="height: 110px">
             <.message_scroller_item id="answer-1">
-              <.message>Looking at your last 12 orders <.loading variant="dots-fade" size="sm" /></.message>
+              <.message>Looking at your last 12 orders <.loading variant="dots" size="sm" /></.message>
             </.message_scroller_item>
           </.message_scroller>
           """

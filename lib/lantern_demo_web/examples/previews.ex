@@ -67,7 +67,7 @@ defmodule LanternDemoWeb.Examples.Previews do
   def preview(%{of: "kbd"} = assigns) do
     ~H"""
     <div class="row">
-      <.kbd keys={[:command, "K"]} /><.kbd keys={["Shift", "Enter"]} /><.kbd keys="Esc" />
+      <.kbd keys={[:command, "K"]} /><.kbd keys={[:shift, :enter]} /><.kbd keys="Esc" />
     </div>
     """
   end
@@ -400,7 +400,7 @@ defmodule LanternDemoWeb.Examples.Previews do
   def preview(%{of: "loading"} = assigns) do
     ~H"""
     <div class="row">
-      <.loading :for={v <- ~w(ring dots-bounce dots-scale)} variant={v} />
+      <.loading :for={v <- ~w(ring dots)} variant={v} />
     </div>
     """
   end
