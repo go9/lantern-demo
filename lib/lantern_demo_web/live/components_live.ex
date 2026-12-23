@@ -61,7 +61,7 @@ defmodule LanternDemoWeb.ComponentsLive do
     <.shell current="/components" open_groups={@open_groups}>
       <div class="index">
         <h1>Components</h1>
-        <p class="lede">See them work together in <.link href="/app">a small ticket app</.link>.</p>
+        <p class="lede">See them work together in <.link href="/app">a small ticket app</.link>, or in <.link navigate="/looks/projects">one app in three looks</.link>.</p>
         <section :for={{purpose, components} <- Catalog.purposes()}>
           <h2>{purpose}</h2>
           <ul class="tiles">

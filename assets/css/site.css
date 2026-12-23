@@ -185,3 +185,7 @@ legend { margin-bottom: 8px; padding: 0; font-size: 13px; font-weight: 600; }
   .stage { padding: 24px 16px; }
   .code pre { padding: 52px 16px 16px; }
 }
+
+/* The app at /looks */
+.quiet { color: var(--lantern-fg-muted); }
+.app-narrow { max-width: 48rem; }
