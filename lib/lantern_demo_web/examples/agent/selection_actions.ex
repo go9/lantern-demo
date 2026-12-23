@@ -16,7 +16,7 @@ defmodule LanternDemoWeb.Examples.Agent.SelectionActions do
   example :rewrite, "Rewrite", "The passage is marked already. Choose what should happen.", ~S"""
   <.selection_actions id="rewrite" on_action="rewrite" state={@rewrite.state} label={@rewrite.label}>
     <p id="tip" phx-no-format>{@rewrite.before}<.selected_text :if={@rewrite.text} id="passage" text={@rewrite.text} streaming={@rewrite.streaming} />{@rewrite.after}</p>
-    <:action name="explain"><.icon name="chat-bubble-left-ellipsis" /> Explain</:action>
+    <:action name="explain"><.icon name="question-mark-circle" /> Explain</:action>
     <:action name="improve"><.icon name="sparkles" /> Improve</:action>
     <:action name="shorten" more><.icon name="scissors" /> Shorten</:action>
     <:action name="tone" more><.icon name="face-smile" /> Tone</:action>
@@ -39,7 +39,7 @@ defmodule LanternDemoWeb.Examples.Agent.SelectionActions do
               makes it light, and less air makes it dense.
             </p>
             <p id="care">Clean the nozzle every evening. Milk that dries in there spoils the first cup.</p>
-            <:action name="explain"><.icon name="chat-bubble-left-ellipsis" /> Explain</:action>
+            <:action name="explain"><.icon name="question-mark-circle" /> Explain</:action>
             <:action name="translate"><.icon name="globe-alt" /> Translate</:action>
           </.selection_actions>
           <p :if={@seen}>{@seen["action"]}: “{@seen["text"]}”</p>

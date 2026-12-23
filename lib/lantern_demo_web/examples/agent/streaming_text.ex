@@ -14,6 +14,11 @@ defmodule LanternDemoWeb.Examples.Agent.StreamingText do
   Orders.create(supplier: "Cedar Farms", cases: 40)
   ```
 
+  | Size | Left | Need |
+  |------|-----:|-----:|
+  | 12 cm | 310 | 900 |
+  | 16 cm | 85 | 400 |
+
   Details are in the [price list](https://example.com/prices).
   """
 
@@ -51,7 +56,11 @@ defmodule LanternDemoWeb.Examples.Agent.StreamingText do
             on_retry="replay_markdown"
           >
             {@markdown.text
-            |> MDEx.to_html!(auto_close: true, sanitize: MDEx.Document.default_sanitize_options())
+            |> MDEx.to_html!(
+              auto_close: true,
+              extension: [table: true],
+              sanitize: Keyword.put(MDEx.Document.default_sanitize_options(), :rm_tags, ["img"])
+            )
             |> Phoenix.HTML.raw()}
           </.streaming_text>
           """
