@@ -158,7 +158,7 @@ defmodule LanternDemoWeb.Site.Catalog do
   ]
 
   # Functions the library will fold into another one or remove. New code should not learn them.
-  @leaving ~w(dropdown_custom line_chart area_chart bar_chart chart_settings page_header
+  @leaving ~w(dropdown_custom line_chart area_chart page_header
               state_glyph run_glyph sync_glyph source_glyph form_actions form_group)a
 
   @doc "All components, by name."
