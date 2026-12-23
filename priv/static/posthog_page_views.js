@@ -2,10 +2,12 @@ import posthog from "/posthog.slim.js"
 
 // Cookieless page-view counting for public pages only. The server puts the key on <body>
 // for allow-listed pages; no key means nothing here runs.
+// PostHog drops a cookieless event without $raw_user_agent and $host: it hashes them into the
+// daily anonymous id, then deletes the user agent and IP before storing.
 const ALLOWED = new Set([
   "token",
   "distinct_id",
-  "$cookieless_mode",
+  "$cookieless_mode", "$raw_user_agent",
   "$current_url",
   "$host",
   "$pathname",
