@@ -112,7 +112,7 @@ summary { width: fit-content; cursor: pointer; }
 .component > section { margin-top: 48px; scroll-margin-top: 24px; }
 .component section > p { margin: 4px 0 0; max-width: 44em; color: var(--lantern-fg-muted); }
 .component section > ul { margin: 12px 0 0; padding-left: 20px; max-width: 44em; }
-.component section li + li { margin-top: 6px; }
+.component section > ul > li + li { margin-top: 6px; }
 .component h3:not(.stage *) { margin: 28px 0 10px; }
 .example { margin-top: 14px; border: 1px solid var(--lantern-border); border-radius: var(--lantern-radius-lg); overflow: hidden; }
 .stage { padding: 32px 24px; }

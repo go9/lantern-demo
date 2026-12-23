@@ -658,6 +658,12 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
+  def preview(%{of: "tags-input"} = assigns) do
+    ~H"""
+    <.tags_input id="p-tags" name="p" label="Labels" value={["printer", "urgent"]} />
+    """
+  end
+
   def preview(%{of: "theme"} = assigns) do
     ~H"""
     <div class="row">

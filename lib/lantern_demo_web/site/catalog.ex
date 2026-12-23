@@ -29,6 +29,8 @@ defmodule LanternDemoWeb.Site.Catalog do
        {C.Autocomplete, "Autocomplete",
         "Type to find one option, from memory or from the server.",
         "combobox typeahead lookup search select suggestions"},
+       {C.TagsInput, "Tags input", "A field for a list of short texts.",
+        "chips tokens labels multiple emails list"},
        {C.Checkbox, "Checkbox", "Turn one option on, or several in a list.",
         "tick check multiple boolean"},
        {C.Radio, "Radio", "Choose exactly one option.", "option group single choice cards"},
