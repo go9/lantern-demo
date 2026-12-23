@@ -2,22 +2,20 @@ defmodule LanternDemoWeb.Examples.Input do
   @moduledoc false
   use LanternDemoWeb.Site.Example, stage: "narrow"
 
-  example(
-    :form,
-    "In a form",
-    "Give it a form field. It takes the name, the value and the errors from there.",
-    ~S"""
-    <.form for={@form} id="invite" phx-change="check" phx-submit="invite">
-      <.stack>
-        <.input field={@form[:name]} label="Name" />
-        <.input field={@form[:email]} type="email" label="Email" help_text="We send the invite here." />
-        <div><.button type="submit" variant="solid">Send invite</.button></div>
-      </.stack>
-    </.form>
-    """
-  )
+  example :form,
+          "In a form",
+          "Give it a form field. It takes the name, the value and the errors from there.",
+          ~S"""
+            <.form for={@form} id="invite" phx-change="check" phx-submit="invite">
+              <.stack>
+                <.input field={@form[:name]} label="Name" />
+                <.input field={@form[:email]} type="email" label="Email" help_text="We send the invite here." />
+                <div><.button type="submit" variant="solid">Send invite</.button></div>
+              </.stack>
+            </.form>
+          """
 
-  example(:affixes, "Before and after", "Units, icons and fixed parts of a value.", ~S"""
+  example :affixes, "Before and after", "Units, icons and fixed parts of a value.", ~S"""
   <.stack>
     <.input id="price" name="price" label="Price" value="29.00" inputmode="decimal">
       <:inner_prefix>$</:inner_prefix>
@@ -28,19 +26,17 @@ defmodule LanternDemoWeb.Examples.Input do
       <:outer_suffix>.example.com</:outer_suffix>
     </.input>
   </.stack>
-  """)
+  """
 
-  example(
-    :states,
-    "Error and disabled",
-    "An error replaces the help text and is announced with the field.",
-    ~S"""
-    <.stack>
-      <.input id="handle" name="handle" label="Handle" value="priya shah" errors={["cannot contain a space"]} />
-      <.input id="plan" name="plan" label="Plan" value="Team" help_text="Ask an owner to change it." disabled />
-    </.stack>
-    """
-  )
+  example :states,
+          "Error and disabled",
+          "An error replaces the help text and is announced with the field.",
+          ~S"""
+            <.stack>
+              <.input id="handle" name="handle" label="Handle" value="priya shah" errors={["cannot contain a space"]} />
+              <.input id="plan" name="plan" label="Plan" value="Team" help_text="Ask an owner to change it." disabled />
+            </.stack>
+          """
 
   @accessibility [
     "The label, the help text and the error are tied to the field, so a screen reader reads them together.",

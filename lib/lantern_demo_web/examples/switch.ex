@@ -2,46 +2,42 @@ defmodule LanternDemoWeb.Examples.Switch do
   @moduledoc false
   use LanternDemoWeb.Site.Example, stage: "narrow"
 
-  example(
-    :setting,
-    "A setting",
-    "A switch acts at once. Use a checkbox when there is a Save button.",
-    ~S"""
-    <form id="public-form" phx-change="public">
-      <.switch
-        id="public"
-        name="public"
-        label="Public status page"
-        description={if @public, do: "Anyone with the link can see it.", else: "Only your team can see it."}
-        checked={@public}
-      />
-    </form>
-    """
-  )
+  example :setting,
+          "A setting",
+          "A switch acts at once. Use a checkbox when there is a Save button.",
+          ~S"""
+            <form id="public-form" phx-change="public">
+              <.switch
+                id="public"
+                name="public"
+                label="Public status page"
+                description={if @public, do: "Anyone with the link can see it.", else: "Only your team can see it."}
+                checked={@public}
+              />
+            </form>
+          """
 
-  example(
-    :server,
-    "The server decides",
-    "With controlled, the switch only moves when the server agrees.",
-    ~S"""
-    <.switch
-      id="two-factor"
-      name="two_factor"
-      label="Require two-factor sign-in"
-      description={"#{@asked} of 2 admins agreed"}
-      checked={@asked >= 2}
-      on_change="two-factor"
-      controlled
-    />
-    <.button size="sm" phx-click="agree" disabled={@asked >= 2}>Agree as an admin</.button>
-    """
-  )
+  example :server,
+          "The server decides",
+          "With controlled, the switch only moves when the server agrees.",
+          ~S"""
+            <.switch
+              id="two-factor"
+              name="two_factor"
+              label="Require two-factor sign-in"
+              description={"#{@asked} of 2 admins agreed"}
+              checked={@asked >= 2}
+              on_change="two-factor"
+              controlled
+            />
+            <.button size="sm" phx-click="agree" disabled={@asked >= 2}>Agree as an admin</.button>
+          """
 
-  example(:sizes, "Sizes", "Small fits in a table row.", ~S"""
+  example :sizes, "Sizes", "Small fits in a table row.", ~S"""
   <.stack gap="sm">
     <.switch :for={size <- ~w(sm md lg)} id={"size-#{size}"} name={size} label={size} size={size} checked />
   </.stack>
-  """)
+  """
 
   @keyboard [{["Space"], "Turn the switch on or off."}]
 

@@ -2,7 +2,7 @@ defmodule LanternDemoWeb.Examples.Select do
   @moduledoc false
   use LanternDemoWeb.Site.Example, stage: "narrow"
 
-  example(:single, "One option", "It behaves like any field in a form.", ~S"""
+  example :single, "One option", "It behaves like any field in a form.", ~S"""
   <form id="role-form" phx-change="role">
     <.select
       id="role"
@@ -13,47 +13,43 @@ defmodule LanternDemoWeb.Examples.Select do
       help_text={@help}
     />
   </form>
-  """)
+  """
 
-  example(
-    :searchable,
-    "Long lists",
-    "Turn on search when people have to look for their option.",
-    ~S"""
-    <.select
-      id="country"
-      name="country"
-      label="Country"
-      placeholder="Choose a country"
-      options={~w(Austria Belgium Canada Denmark Finland France Germany Ireland Italy Japan Norway Spain Sweden)}
-      searchable
-      clearable
-    />
-    """
-  )
+  example :searchable,
+          "Long lists",
+          "Turn on search when people have to look for their option.",
+          ~S"""
+            <.select
+              id="country"
+              name="country"
+              label="Country"
+              placeholder="Choose a country"
+              options={~w(Austria Belgium Canada Denmark Finland France Germany Ireland Italy Japan Norway Spain Sweden)}
+              searchable
+              clearable
+            />
+          """
 
-  example(
-    :multiple,
-    "Several options",
-    "The list stays open and the button shows how many are chosen.",
-    ~S"""
-    <form id="notify-form" phx-change="notify">
-      <.select
-        id="notify"
-        name="notify"
-        label="Tell me about"
-        value={@notify}
-        options={~w(Orders Refunds Deploys Tickets)}
-        multiple
-      />
-    </form>
-    <p>{if @notify == [], do: "Nothing chosen.", else: Enum.join(@notify, ", ")}</p>
-    """
-  )
+  example :multiple,
+          "Several options",
+          "The list stays open and the button shows how many are chosen.",
+          ~S"""
+            <form id="notify-form" phx-change="notify">
+              <.select
+                id="notify"
+                name="notify"
+                label="Tell me about"
+                value={@notify}
+                options={~w(Orders Refunds Deploys Tickets)}
+                multiple
+              />
+            </form>
+            <p>{if @notify == [], do: "Nothing chosen.", else: Enum.join(@notify, ", ")}</p>
+          """
 
-  example(:native, "Native", "The browser's own list. Good on phones and in dense tables.", ~S"""
+  example :native, "Native", "The browser's own list. Good on phones and in dense tables.", ~S"""
   <.select id="per-page" name="per_page" label="Rows per page" value="25" options={[10, 25, 50]} native />
-  """)
+  """
 
   @keyboard [
     {["Enter"], "Open the list, or choose the marked option."},

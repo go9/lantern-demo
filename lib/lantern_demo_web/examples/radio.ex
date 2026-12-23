@@ -2,7 +2,7 @@ defmodule LanternDemoWeb.Examples.Radio do
   @moduledoc false
   use LanternDemoWeb.Site.Example, stage: "narrow"
 
-  example(:list, "List", "Use it for two to five options that people should compare.", ~S"""
+  example :list, "List", "Use it for two to five options that people should compare.", ~S"""
   <form id="billing-form" phx-change="billing">
     <.radio id="billing" name="billing" label="Billing" value={@billing}>
       <:radio value="monthly" label="Monthly" description="$12 per seat" />
@@ -10,27 +10,25 @@ defmodule LanternDemoWeb.Examples.Radio do
     </.radio>
   </form>
   <p>10 seats cost {if @billing == "monthly", do: "$120", else: "$100"} per month.</p>
-  """)
+  """
 
-  example(
-    :cards,
-    "Cards",
-    "The whole card is the target. Good when each option needs a line of text.",
-    ~S"""
-    <.radio id="plan-cards" name="plan" label="Plan" value="team" variant="cards">
-      <:radio value="free" label="Free" description="One project" />
-      <:radio value="team" label="Team" description="Unlimited projects" />
-      <:radio value="business" label="Business" sublabel="Ask us" description="Single sign-on" disabled />
-    </.radio>
-    """
-  )
+  example :cards,
+          "Cards",
+          "The whole card is the target. Good when each option needs a line of text.",
+          ~S"""
+            <.radio id="plan-cards" name="plan" label="Plan" value="team" variant="cards">
+              <:radio value="free" label="Free" description="One project" />
+              <:radio value="team" label="Team" description="Unlimited projects" />
+              <:radio value="business" label="Business" sublabel="Ask us" description="Single sign-on" disabled />
+            </.radio>
+          """
 
-  example(:error, "Error", "Leave the value empty to make people choose.", ~S"""
+  example :error, "Error", "Leave the value empty to make people choose.", ~S"""
   <.radio id="reason" name="reason" label="Reason for the refund" errors={["choose one"]}>
     <:radio value="damaged" label="Arrived damaged" />
     <:radio value="late" label="Came too late" />
   </.radio>
-  """)
+  """
 
   @keyboard [
     {["Tab"], "Move to the chosen option."},
