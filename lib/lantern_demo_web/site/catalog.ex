@@ -66,6 +66,8 @@ defmodule LanternDemoWeb.Site.Catalog do
         "logs console terminal output"},
        {C.DiffViewer, "Diff viewer", "What changed between two texts.",
         "compare changes code revision version"},
+       {C.FlowCanvas, "Flow canvas", "Boxes and lines that people connect by dragging.",
+        "graph nodes edges diagram dependency topology network canvas workflow connect"},
        {C.Progress, "Progress", "How much of a task is done, as a bar or ring.",
         "bar ring percent loading completion meter gauge usage quota"}
      ]},
