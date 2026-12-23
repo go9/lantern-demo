@@ -202,6 +202,13 @@ defmodule LanternDemoWeb.BlocksLive do
      LanternUI.send_toast(socket, :info, "SSO is not wired in the demo.", title: "Demo only")}
   end
 
+  def handle_event("export", _params, socket),
+    do: {:noreply, LanternUI.send_toast(socket, :info, "A real app would send the file now.")}
+
+  def handle_event("retry", _params, socket),
+    do:
+      {:noreply, LanternUI.send_toast(socket, :error, "Still no answer. Try again in a minute.")}
+
   # ── new-ticket form: inline errors, toast on success ──
 
   def handle_event("save_ticket", %{"ticket" => ticket_params}, socket) do
@@ -419,7 +426,7 @@ defmodule LanternDemoWeb.BlocksLive do
           id="dashboard-shell"
           title="Dashboard"
           actions={[
-            %{id: "export", label: "Export", icon: "arrow-down-tray", priority: 1},
+            %{id: "export", label: "Export", icon: "arrow-down-tray", priority: 1, "phx-click": "export"},
             %{id: "new", label: "New ticket", icon: "plus", priority: 10, navigate: "/blocks/form"}
           ]}
         >
@@ -785,7 +792,7 @@ defmodule LanternDemoWeb.BlocksLive do
                   <.alert color="danger" title="Tickets didn't load">
                     The request timed out. Check your connection and try again.
                   </.alert>
-                  <div><.button size="sm" variant="outline">Retry</.button></div>
+                  <div><.button size="sm" variant="outline" phx-click="retry">Retry</.button></div>
                 </.stack>
               </.card>
             </.card_grid>

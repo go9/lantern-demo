@@ -6,7 +6,7 @@ defmodule LanternDemoWeb.Examples.DatetimeField do
   <form id="start-form" phx-submit="start">
     <.stack gap="sm">
       <.datetime_field id="start" name="start" mode={:date} value={@start} aria-label="First day" />
-      <.button type="submit" size="sm">Save</.button>
+      <div><.button type="submit" size="sm">Save</.button></div>
     </.stack>
   </form>
   <p>{if @start == "", do: "No date yet.", else: "First day: #{@start}"}</p>

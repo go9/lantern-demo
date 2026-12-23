@@ -6,7 +6,7 @@ defmodule LanternDemoWeb.Examples.DatePicker do
   <form id="due-form" phx-submit="due">
     <.stack gap="sm">
       <.date_picker id="due" name="due" label="Due date" value={@due} min="2026-12-01" week_start={1} />
-      <.button type="submit" size="sm">Save</.button>
+      <div><.button type="submit" size="sm">Save</.button></div>
     </.stack>
   </form>
   <p>{if @due == "", do: "No due date.", else: "The server has #{@due}."}</p>
