@@ -72,6 +72,23 @@ defmodule LanternDemoWeb.Examples.Button do
   </.button>
   """
 
+  example :reason,
+          "Off, with a reason",
+          "The reason shows on hover and on focus. Without one, the button leaves the tab order.",
+          ~S"""
+          <.button disabled disabled_reason="Only owners can publish." phx-click="publish">Publish</.button>
+          <.button
+            size="icon"
+            label="Delete"
+            disabled
+            disabled_reason="It still has 3 open orders."
+            phx-click="delete"
+          >
+            <.icon name="trash" />
+          </.button>
+          <.button phx-click="archive" disabled>Archive</.button>
+          """
+
   example :group,
           "Group",
           "Join buttons that belong together. A dropdown makes a split button.",

@@ -4,12 +4,15 @@ defmodule LanternDemoWeb.Examples.Dropdown do
 
   example :actions,
           "Actions",
-          "The less used actions of a page. An item that is not possible now stays in view, dimmed.",
+          "The less used actions of a page. An item that is off stays in view, and can say why.",
           ~S"""
           <.dropdown id="project-actions" label="Actions">
             <.dropdown_button phx-click="rename">Rename</.dropdown_button>
             <.dropdown_button phx-click="duplicate">Duplicate</.dropdown_button>
-            <.dropdown_button phx-click="transfer" disabled>Transfer</.dropdown_button>
+            <.dropdown_button phx-click="transfer" disabled disabled_reason="Only owners can.">
+              Transfer
+            </.dropdown_button>
+            <.dropdown_button phx-click="publish" disabled>Publish</.dropdown_button>
             <.dropdown_separator />
             <.dropdown_button color="danger" phx-click="archive">Archive</.dropdown_button>
           </.dropdown>
