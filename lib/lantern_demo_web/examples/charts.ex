@@ -93,6 +93,13 @@ defmodule LanternDemoWeb.Examples.Charts do
           "The shape of a trend, next to its number. Say what it shows when nothing else does.",
           ~S"""
           <.sparkline series={[8, 12, 9, 15, 14, 21, 18, 24]} aria_label="Load is rising" />
+          <.sparkline
+            variant="bar"
+            height={24}
+            series={[3, 5, 0, 2, 8, 6, 7, 4, 0, 0, 9, 5, 6, 8]}
+            aria_label="Orders per day, for two weeks"
+            style="max-width: 12rem"
+          />
           """
 
   @keyboard [

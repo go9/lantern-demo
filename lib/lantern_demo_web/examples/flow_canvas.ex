@@ -82,6 +82,29 @@ defmodule LanternDemoWeb.Examples.FlowCanvas do
           />
           """
 
+  example :planned,
+          "Heads, and boxes that are not there yet",
+          "A title is the head of a box. A muted box is quiet and dashed. The canvas is as high as its boxes need.",
+          ~S"""
+          <.flow_canvas
+            id="shop"
+            label="The shop and what it needs"
+            readonly
+            nodes={[
+              %{id: "shop", label: "Shop", text: "Open since May", height: 84},
+              %{id: "stock", label: "Stock room", text: "Hall B", height: 84},
+              %{id: "cafe", label: "Café", text: "Opens in spring", height: 84, muted: true}
+            ]}
+            edges={[
+              %{source: "shop", target: "stock"},
+              %{source: "shop", target: "cafe", line: "dashed"}
+            ]}
+          >
+            <:title :let={node}>{node.label}</:title>
+            <:node :let={node}><small>{node.text}</small></:node>
+          </.flow_canvas>
+          """
+
   example :large,
           "Larger than the screen",
           "It never starts smaller than you can read, and start_at names the boxes to begin with. With readonly nobody moves or joins them.",
