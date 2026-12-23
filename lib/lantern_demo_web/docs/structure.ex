@@ -119,6 +119,7 @@ defmodule LanternDemoWeb.Docs.Structure do
       </.breadcrumb_bar>
       '''}
     >
+      <LanternUI.Components.Toast.toast_group id="demo-bc-toasts" />
       <Layout.breadcrumb_bar id="demo-bc-overflow">
         <Breadcrumb.breadcrumb>
           <:item href="#">Workspace</:item>

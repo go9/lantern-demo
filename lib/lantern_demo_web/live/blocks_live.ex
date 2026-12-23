@@ -155,6 +155,16 @@ defmodule LanternDemoWeb.BlocksLive do
      )}
   end
 
+  # ── detail block side panel ──
+
+  def handle_event("toggle_panel", _params, socket) do
+    {:noreply, update(socket, :panel_open, &(!&1))}
+  end
+
+  def handle_event("set_panel", %{"open" => open}, socket) do
+    {:noreply, assign(socket, :panel_open, open == true or open == "true")}
+  end
+
   # ── settings saves ──
 
   def handle_event("save_profile", _params, socket) do
@@ -557,6 +567,7 @@ defmodule LanternDemoWeb.BlocksLive do
                     panel_id="ticket-panel"
                     panel_key="ticket"
                     open={@panel_open}
+                    phx-click="toggle_panel"
                     kbd="]"
                   />
                 </:actions>

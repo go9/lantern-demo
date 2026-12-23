@@ -445,6 +445,24 @@ defmodule LanternDemoWeb.DocsLiveTest do
     assert conn.status == 200
   end
 
+  for {bar, event} <- [
+        {"demo-bc-overflow", "logs"},
+        {"demo-bc-overflow", "scale"},
+        {"demo-bc-overflow", "rollback"},
+        {"demo-bc-overflow", "settings"},
+        {"demo-bc-destructive", "delete"}
+      ] do
+    test "app shell #{event} button answers with a demo toast" do
+      {:ok, view, _html} = live(build_conn(), "/docs/layout/app-shell")
+
+      view
+      |> element(~s(##{unquote(bar)} [role="menuitem"][phx-click="#{unquote(event)}"]))
+      |> render_click()
+
+      assert_push_event(view, "lantern:toast", %{})
+    end
+  end
+
   defp doc(slug), do: LanternDemoWeb.Docs.Nav.legacy_path(slug)
 
   defp mount_components do

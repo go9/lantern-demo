@@ -474,6 +474,15 @@ defmodule LanternDemoWeb.DocsLive do
     {:noreply, assign(socket, :panel_open, open == true or open == "true")}
   end
 
+  # App shell breadcrumb bar examples
+  def handle_event(event, _params, socket)
+      when event in ~w(logs scale rollback settings delete) do
+    {:noreply,
+     LanternUI.send_toast(socket, :info, "Nothing happened, this is a demo.",
+       title: String.capitalize(event)
+     )}
+  end
+
   defp resolve(socket, %{"section" => sid, "page" => pid}) do
     case Nav.page(sid, pid) do
       {s, p} ->
