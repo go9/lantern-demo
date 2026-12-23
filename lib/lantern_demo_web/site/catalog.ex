@@ -35,6 +35,8 @@ defmodule LanternDemoWeb.Site.Catalog do
         "dropzone drag drop attachment upload progress paste"},
        {C.Checkbox, "Checkbox", "Turn one option on, or several in a list.",
         "tick check multiple boolean"},
+       {C.ToggleGroup, "Toggle group", "Buttons to turn on and off, as many as you like.",
+        "segmented multiple choice buttons days checkbox group"},
        {C.Radio, "Radio", "Choose exactly one option.", "option group single choice cards"},
        {C.Switch, "Switch", "Turn a setting on or off.", "toggle on off boolean"},
        {C.ColorInput, "Color input", "Pick a color and see its hex value.",

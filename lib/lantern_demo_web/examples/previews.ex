@@ -675,6 +675,16 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
+  def preview(%{of: "toggle-group"} = assigns) do
+    ~H"""
+    <.toggle_group name="p-days" label="Open on" value={["mon"]}>
+      <:toggle value="mon">Mon</:toggle>
+      <:toggle value="tue">Tue</:toggle>
+      <:toggle value="wed">Wed</:toggle>
+    </.toggle_group>
+    """
+  end
+
   def preview(%{of: "theme"} = assigns) do
     ~H"""
     <div class="row">
