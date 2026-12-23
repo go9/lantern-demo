@@ -102,17 +102,23 @@ defmodule LanternDemoWeb.Examples.Orders do
       ],
       series: [
         %{
+          id: "recent",
           label: "Last 14 days",
           color: "var(--lantern-accent)",
           points: points(@recent ++ [revenue])
         },
-        %{label: "14 days before", color: "var(--lantern-fg-subtle)", points: points(@before)}
+        %{
+          id: "before",
+          label: "14 days before",
+          color: "var(--lantern-fg-subtle)",
+          points: points(@before)
+        }
       ]
     )
   end
 
   defp points(values),
-    do: for({value, i} <- Enum.with_index(values), do: {Date.add(@today, i - 13), value})
+    do: for({value, i} <- Enum.with_index(values), do: %{x: Date.add(@today, i - 13), y: value})
 
   defp money(dollars) when dollars >= 1000,
     do:

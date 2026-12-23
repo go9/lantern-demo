@@ -295,17 +295,20 @@ defmodule LanternDemoWeb.Examples.Previews do
 
   def preview(%{of: "charts"} = assigns) do
     ~H"""
-    <.bar_chart
+    <.time_series_chart
       id="signups"
+      type={:bar}
       height={220}
-      aria_label="Sign-ups per month, July to December"
+      aria_label="Sign-ups per day in the last week"
       series={[
-        %{label: "Jul", value: 14},
-        %{label: "Aug", value: 22},
-        %{label: "Sep", value: 37},
-        %{label: "Oct", value: 58},
-        %{label: "Nov", value: 71},
-        %{label: "Dec", value: 46}
+        %{
+          id: "signups",
+          label: "Sign-ups",
+          points:
+            for {count, day} <- Enum.with_index([14, 22, 37, 58, 71, 46, 63]) do
+              %{x: Date.add(~D[2026-12-16], day), y: count}
+            end
+        }
       ]}
     />
     """
