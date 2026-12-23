@@ -192,7 +192,6 @@ defmodule LanternDemoWeb.App.Pages.Settings do
               checked={@appearance.preset == "shadcn"}
               checked_value="shadcn"
               unchecked_value="default"
-              controlled
               on_change="set_preset"
             />
           </.stack>

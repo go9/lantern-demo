@@ -46,7 +46,7 @@ defmodule LanternDemoWeb.Examples.Slider do
   @keyboard [
     {["→", "↑"], "One step up."},
     {["←", "↓"], "One step down."},
-    {["Page Up", "Page Down"], "Ten steps."},
+    {["Page Up", "Page Down"], "A tenth of the range."},
     {["Home"], "Go to the smallest value."},
     {["End"], "Go to the largest value."}
   ]
