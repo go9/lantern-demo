@@ -21,7 +21,7 @@ defmodule LanternDemoWeb.BlocksLive do
     "app-shell" => "App shell",
     "dashboard" => "Dashboard",
     "list" => "List",
-    "detail" => "Detail + inspector",
+    "detail" => "Detail with a side panel",
     "settings" => "Settings",
     "form" => "Form",
     "login" => "Login",
@@ -95,7 +95,7 @@ defmodule LanternDemoWeb.BlocksLive do
     rows =
       tickets
       |> then(fn rs ->
-        if status, do: Enum.filter(rs, &(to_string(&1.status) == status)), else: rs
+        if status, do: Enum.filter(rs, &(&1.status == status)), else: rs
       end)
       |> then(fn rs ->
         if query do
@@ -159,10 +159,6 @@ defmodule LanternDemoWeb.BlocksLive do
 
   def handle_event("toggle_panel", _params, socket) do
     {:noreply, update(socket, :panel_open, &(!&1))}
-  end
-
-  def handle_event("set_panel", %{"open" => open}, socket) do
-    {:noreply, assign(socket, :panel_open, open == true or open == "true")}
   end
 
   # ── settings saves ──
@@ -241,7 +237,7 @@ defmodule LanternDemoWeb.BlocksLive do
   defp filtered_activity(assigns) do
     case assigns.activity_filter do
       "all" -> assigns.activity
-      status -> Enum.filter(assigns.activity, &(to_string(&1.status) == status))
+      status -> Enum.filter(assigns.activity, &(&1.status == status))
     end
   end
 
@@ -258,9 +254,9 @@ defmodule LanternDemoWeb.BlocksLive do
       ticket: %{
         title: "Visible progress ring",
         identifier: "#241",
-        body: "Extract the ring from flicker so 7/19 stays visible on the hub.",
-        status: :in_progress,
-        priority: :high,
+        body: "Show the ring in the list, so 7 of 19 is visible at a glance.",
+        status: "in_progress",
+        priority: "high",
         tag: "ui",
         completed: 7,
         scope: 19
@@ -272,7 +268,7 @@ defmodule LanternDemoWeb.BlocksLive do
           identifier: "#241",
           parent: "Dense primitives",
           href: "/blocks/detail",
-          status: :in_progress,
+          status: "in_progress",
           tag: "ui",
           date: "Sep 3",
           selected: false
@@ -283,7 +279,7 @@ defmodule LanternDemoWeb.BlocksLive do
           identifier: "#240",
           parent: nil,
           href: "/blocks/detail",
-          status: :todo,
+          status: "todo",
           tag: "ui",
           date: "Sep 2",
           selected: false
@@ -294,7 +290,7 @@ defmodule LanternDemoWeb.BlocksLive do
           identifier: "#239",
           parent: nil,
           href: "/blocks/detail",
-          status: :done,
+          status: "done",
           tag: "ui",
           date: "Aug 28",
           selected: false
@@ -324,21 +320,21 @@ defmodule LanternDemoWeb.BlocksLive do
           identifier: "#241",
           title: "Visible progress ring",
           href: "/blocks/detail",
-          status: :in_progress,
+          status: "in_progress",
           date: "2h ago"
         },
         %{
           identifier: "#240",
           title: "Extract eight primitives",
           href: "/blocks/detail",
-          status: :todo,
+          status: "todo",
           date: "5h ago"
         },
         %{
           identifier: "#239",
           title: "Hub dashboard grouping",
           href: "/blocks/detail",
-          status: :done,
+          status: "done",
           date: "1d ago"
         }
       ]
@@ -511,7 +507,7 @@ defmodule LanternDemoWeb.BlocksLive do
                     <:leading>
                       <.status_glyph status={ticket.status} />
                       <span class="lui-list-row-status">
-                        {ticket.status |> Atom.to_string() |> String.replace("_", " ")}
+                        {String.replace(ticket.status, "_", " ")}
                       </span>
                     </:leading>
                     <:meta>
@@ -548,14 +544,17 @@ defmodule LanternDemoWeb.BlocksLive do
             <div style="display: flex; gap: 1.25rem; align-items: flex-start;">
               <.card title="Description" description={@ticket.identifier} style="flex: 1; min-width: 0;">
                 <:actions>
-                  <.side_panel_toggle
+                  <.button
                     id="ticket-panel-toggle"
-                    panel_id="ticket-panel"
-                    panel_key="ticket"
-                    open={@panel_open}
+                    size="icon-sm"
+                    variant="outline"
+                    label="Properties"
+                    pressed={@panel_open}
+                    aria-controls="ticket-panel"
                     phx-click="toggle_panel"
-                    kbd="]"
-                  />
+                  >
+                    <.icon name="view-columns" />
+                  </.button>
                 </:actions>
                 {@ticket.body}
                 <:footer>
@@ -571,8 +570,7 @@ defmodule LanternDemoWeb.BlocksLive do
                 </:footer>
               </.card>
               <.side_panel id="ticket-panel" open={@panel_open} aria-label="Ticket properties">
-                <.inspector aria-label="Ticket">
-                  <.inspector_section title="Properties">
+                  <.side_panel_section title="Properties">
                     <.description_list layout="dense">
                       <:item label="Status">
                         <.status_glyph status={@ticket.status} /> in progress
@@ -584,14 +582,13 @@ defmodule LanternDemoWeb.BlocksLive do
                         <.badge size="sm">{@ticket.tag}</.badge>
                       </:item>
                     </.description_list>
-                  </.inspector_section>
-                  <.inspector_section title="People">
+                  </.side_panel_section>
+                  <.side_panel_section title="People">
                     <.description_list layout="dense">
                       <:item label="Owner">Ada Lovelace</:item>
                       <:item label="Reviewer">Grace Hopper</:item>
                     </.description_list>
-                  </.inspector_section>
-                </.inspector>
+                  </.side_panel_section>
               </.side_panel>
             </div>
           </.stack>
