@@ -624,6 +624,16 @@ defmodule LanternDemoWeb.Examples.Previews do
 
   # Agent
 
+  def preview(%{of: "fine-tune-card"} = assigns) do
+    ~H"""
+    <.fine_tune_card id="p-fine-tune-card" title="Flavor card" state="edited" on_change="none">
+      <:number name="width" label="Width" short="W" value={280} default={324} max={999} />
+      <:number name="height" label="Height" short="H" value={96} max={999} />
+      <:select name="type" label="Type" value="Classic" options={["Classic", "Limited"]} />
+    </.fine_tune_card>
+    """
+  end
+
   def preview(%{of: "loading-state"} = assigns) do
     ~H"""
     <.loading_state id="p-loading-state" label="Reading 12 files" />
