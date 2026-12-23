@@ -29,7 +29,15 @@ defmodule LanternDemoWeb.Examples.Agent.FineTuneCard do
               value={@card.values["layout"]}
               options={[{"Row", "row"}, {"Column", "column"}, {"Grid", "grid"}]}
             >
-              <.icon name={%{"row" => "view-columns", "column" => "bars-3", "grid" => "squares-2x2"}[layout]} />
+              <svg width="22" height="14" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round">
+                <path d={
+                  %{
+                    "row" => "M1 5h4v4H1zm8 0h4v4H9zm8 0h4v4h-4z",
+                    "column" => "M9 1h4v4H9zm0 8h4v4H9z",
+                    "grid" => "M5 1h4v4H5zm8 0h4v4h-4zM5 9h4v4H5zm8 0h4v4h-4z"
+                  }[layout]
+                } />
+              </svg>
             </:choice>
             <:number name="width" label="Width" short="W" value={@card.values["width"]} default={324} min={40} max={999} />
             <:number name="height" label="Height" short="H" value={@card.values["height"]} default={96} min={24} max={999} />

@@ -126,8 +126,6 @@ summary:not(.stage *) { width: fit-content; cursor: pointer; }
 .stage.agent { background: var(--lantern-chrome); }
 /* Room for a script to grow and shrink without moving the page. */
 .stage.scripted { box-sizing: border-box; min-height: 230px; }
-/* On a phone the example is as wide as the stage: Replay stands above it. */
-@media (max-width: 640px) { .stage.scripted { padding-top: 52px; } }
 .faces { display: flex; flex-wrap: wrap; align-items: end; gap: 4px 20px; margin-bottom: 12px; }
 .faces > div { display: grid; gap: 6px; justify-items: center; }
 .faces small { font: 10.5px var(--lantern-font-mono); color: var(--lantern-fg-muted); }
@@ -195,7 +193,7 @@ legend { margin-bottom: 8px; padding: 0; font-size: 13px; font-weight: 600; }
   .still > * { zoom: 0.62; }
   .pages li { grid-template-columns: minmax(0, 1fr); }
   .stage { padding: 24px 16px; }
-  .example:has(.replay) .stage { padding-top: 48px; }
+  .example:has(.replay) .stage { padding-top: 60px; }
   .code pre { padding: 52px 16px 16px; }
 }
 
