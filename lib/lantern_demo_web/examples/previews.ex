@@ -652,6 +652,12 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
+  def preview(%{of: "shortcut"} = assigns) do
+    ~H"""
+    <.kbd keys="C" /> New task
+    """
+  end
+
   def preview(%{of: "theme"} = assigns) do
     ~H"""
     <div class="row">

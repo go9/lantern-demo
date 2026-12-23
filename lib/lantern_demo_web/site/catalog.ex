@@ -15,6 +15,8 @@ defmodule LanternDemoWeb.Site.Catalog do
         "menu actions more kebab context options"},
        {C.CopyButton, "Copy button", "Puts a text, a command or a secret on the clipboard.",
         "clipboard copy secret api key token command snippet reveal"},
+       {C.Shortcut, "Shortcut", "One key that does something from anywhere on the page.",
+        "keyboard hotkey keybinding keys list navigation j k"},
        {C.Kbd, "Kbd", "A key or shortcut, drawn as keys.", "keyboard shortcut hotkey key"}
      ]},
     {"Forms",
