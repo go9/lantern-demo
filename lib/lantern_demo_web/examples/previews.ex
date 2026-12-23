@@ -275,6 +275,20 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
+  def preview(%{of: "board"} = assigns) do
+    ~H"""
+    <.board :let={b} id="p-board" label="Orders" on_drop="p-board" style="--lui-board-column: 7rem">
+      <.board_column board={b} key="new" title="New" count={2} accepts={[]}>
+        <.board_card id="p-board-1" value={1} locked>Two boxes of tape</.board_card>
+        <.board_card id="p-board-2" value={2} locked>Labels, A6</.board_card>
+      </.board_column>
+      <.board_column board={b} key="sent" title="Sent" count={1} accepts={[]}>
+        <.board_card id="p-board-3" value={3} locked>Shelf</.board_card>
+      </.board_column>
+    </.board>
+    """
+  end
+
   def preview(%{of: "sortable"} = assigns) do
     ~H"""
     <div class="board">
