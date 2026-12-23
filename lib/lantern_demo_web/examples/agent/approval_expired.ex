@@ -104,7 +104,11 @@ defmodule LanternDemoWeb.Examples.Agent.ApprovalExpired do
           />
           """
 
+  @keyboard [
+    {["Enter"], "Approves while the focus is in the card. The button shows the key then."}
+  ]
   @accessibility [
+    "When a button goes, the focus stays on the card.",
     "Screen readers hear a new state once, with its reason. The countdown stays silent.",
     "The buttons are submit buttons of a form."
   ]

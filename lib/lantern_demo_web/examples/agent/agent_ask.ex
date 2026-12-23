@@ -166,7 +166,7 @@ defmodule LanternDemoWeb.Examples.Agent.AgentAsk do
   @accessibility [
     "Only the question in front can be reached and read. The others are one button each.",
     "Screen readers hear what goes on after an answer, and an error as soon as it is there.",
-    "When a question is gone and the focus was on it, the focus moves to the next one."
+    "When a question is gone and the focus was on it, the focus moves to the next one, or to the element that focus_next names."
   ]
 
   def init(socket) do

@@ -91,7 +91,7 @@ defmodule LanternDemoWeb.Examples.Agent.ApprovalCard do
     {["Enter"], "In a field goes on to the next question, or sends on the last one."}
   ]
   @accessibility [
-    "After Continue or Skip the focus is on the next question, so it is read aloud.",
+    "After Continue or Skip the focus is on the next question, so it is read aloud. On the last page Skip closes the card and sends nothing.",
     "The answers are native radio buttons, checkboxes and fields.",
     "Without JavaScript all questions stand below each other, with one Send button."
   ]
