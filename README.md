@@ -20,7 +20,7 @@ Open <http://localhost:4001>. The components are at <http://localhost:4001/compo
 |---|---|
 | `lib/lantern_demo_web/site/` | The frame: `catalog.ex` (every component with its search words), `shell.ex` (header and navigation), `search.ex`, `code.ex` (examples whose shown code is the code that runs), `moved.ex` (redirects) |
 | `lib/lantern_demo_web/examples/` | One module per component page. The code a page shows is the code that runs |
-| `lib/lantern_demo_web/live/` | Home, component pages, guides, blocks, and the tools (`/db`, `/storage`, `/livecode`) |
+| `lib/lantern_demo_web/live/` | Home, the agent overview (`chat_live.ex` is the conversation it shows, `shop_assistant.ex` its script), component pages, guides, blocks, and the tools (`/db`, `/storage`, `/livecode`) |
 | `assets/` | `site.css` and `site.js` for the pages; `legacy.*`, `tools.css` for the tools; `acme.css` for `/app` |
 | `lib/lantern_demo_web/app/` | The `/app` demo: `app_live.ex` (routing, auth gate, palette, toasts), `shell.ex` (Acme chrome) and `pages/*` |
 | `lib/demo_app/store.ex` | In-memory, per-visitor seeded data for `/app` (keyed by a session cookie, pruned after 2 idle hours, capped) |

@@ -15,6 +15,11 @@ defmodule LanternDemoWeb.Router do
 
   pipeline(:site, do: plug(:assign, frame: :site))
   pipeline(:tools, do: plug(:assign, frame: :tools))
+  pipeline(:frame, do: plug(:put_look))
+
+  # The whole page in the look its address asks for.
+  def put_look(conn, _opts),
+    do: assign(conn, :look, if(conn.params["look"] == "beautiful", do: "beautiful"))
 
   # The /app demo keeps per-visitor state keyed by a random id in the session cookie.
   def ensure_app_sid(conn, _opts) do
@@ -48,11 +53,17 @@ defmodule LanternDemoWeb.Router do
       live("/", HomeLive)
       live("/components", ComponentsLive, :index)
       live("/components/:slug", ComponentsLive, :show)
+      live("/agent", AgentLive)
       live("/docs/:section/:page", GuidesLive)
       live("/blocks/:name", BlocksLive)
       live("/looks/:page", LooksLive)
       live("/preview/:slug/:example", FrameLive)
     end
+  end
+
+  scope "/", LanternDemoWeb do
+    pipe_through([:browser, :site, :frame])
+    live("/agent/chat", ChatLive)
   end
 
   # The tools bring their own styles and scripts.

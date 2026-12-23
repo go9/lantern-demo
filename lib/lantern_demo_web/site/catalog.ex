@@ -268,7 +268,21 @@ defmodule LanternDemoWeb.Site.Catalog do
   def purposes, do: entries() |> Enum.filter(& &1.ready) |> by_purpose()
 
   @doc "Everything the sidebar lists, with the components that are still to be built."
-  def sidebar, do: by_purpose(entries()) ++ groups()
+  def sidebar do
+    for {group, entries} <- by_purpose(entries()) ++ groups(),
+        do: {group, if(group == "Agent", do: [agent() | entries], else: entries)}
+  end
+
+  @doc "The page that shows the agent components together."
+  def agent do
+    %{
+      name: "Overview",
+      summary: "A conversation with an agent that uses them together, with its code.",
+      words: "agent ai chat conversation assistant example llm together",
+      group: "Agent",
+      path: "/agent"
+    }
+  end
 
   defp by_purpose(entries),
     do: entries |> Enum.chunk_by(& &1.purpose) |> Enum.map(&{hd(&1).purpose, &1})
@@ -315,7 +329,7 @@ defmodule LanternDemoWeb.Site.Catalog do
   def search(query) do
     terms = query |> String.downcase() |> String.split()
 
-    (all() ++ pages())
+    ([%{agent() | name: "Agent overview"} | all()] ++ pages())
     |> Enum.map(&{score(&1, terms), &1})
     |> Enum.filter(fn {score, _} -> score > 0 end)
     |> Enum.sort_by(fn {score, entry} -> {-score, entry.name} end)
