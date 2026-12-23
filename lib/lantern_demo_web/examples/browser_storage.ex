@@ -17,9 +17,9 @@ defmodule LanternDemoWeb.Examples.BrowserStorage do
             <p>News <.badge size="sm">{length(@news)}</.badge></p>
             <.list_rows label="News">
               <.list_row :for={{id, title} <- @news} id={"news-#{id}"} title={title}>
-                <:action>
+                <:actions>
                   <.button size="xs" variant="ghost" phx-click="dismiss" phx-value-id={id}>Dismiss</.button>
-                </:action>
+                </:actions>
               </.list_row>
             </.list_rows>
             <div><.button size="sm" phx-click="forget">Show all again</.button></div>

@@ -4,7 +4,7 @@ defmodule LanternDemoWeb.Examples.Stat do
 
   example :grid, "In a row", "Three or four numbers that answer one question.", ~S"""
   <.stat_grid>
-    <:stat label="Revenue today" value={"$#{@revenue}"} subtitle="Up 12% on yesterday" />
+    <:stat label="Revenue today" value={"$#{@revenue}"} description="Up 12% on yesterday" />
     <:stat label="Orders" value={@orders} />
     <:stat label="Refunds" value="1" color="warning" />
   </.stat_grid>
@@ -19,7 +19,7 @@ defmodule LanternDemoWeb.Examples.Stat do
             id="active-users"
             label="Active users"
             value="1,284"
-            subtitle="Up 6% on last week"
+            description="Up 6% on last week"
             sparkline_series={[980, 1010, 1100, 1090, 1180, 1284]}
             sparkline_label="Active users over six weeks, rising"
           />
@@ -30,7 +30,7 @@ defmodule LanternDemoWeb.Examples.Stat do
     label="Failed deploys"
     value="2"
     color="danger"
-    subtitle="See the timeline"
+    description="See the timeline"
     navigate="/components/timeline"
   />
   """
@@ -44,7 +44,7 @@ defmodule LanternDemoWeb.Examples.Stat do
             label="On time"
             value="93%"
             hint="Parcels at the door before 6 pm, of all parcels of the day."
-            subtitle="Target: 90%"
+            description="Target: 90%"
           >
             <.badge size="sm" color="success">On target</.badge>
           </.stat_card>

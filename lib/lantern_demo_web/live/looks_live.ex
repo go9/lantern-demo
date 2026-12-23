@@ -246,7 +246,7 @@ defmodule LanternDemoWeb.LooksLive do
     ~H"""
     <.empty_state title="No requests" icon="inbox">
       Requests from customers land here.
-      <:action><.button variant="outline">Share the form</.button></:action>
+      <:actions><.button variant="outline">Share the form</.button></:actions>
     </.empty_state>
     """
   end
@@ -271,7 +271,7 @@ defmodule LanternDemoWeb.LooksLive do
       </.settings_form>
       <.danger_zone>
         <.danger_zone_item title="Delete the workspace" description="Its seven projects are gone for good.">
-          <:action><.button variant="outline" color="danger">Delete</.button></:action>
+          <:actions><.button variant="outline" color="danger">Delete</.button></:actions>
         </.danger_zone_item>
       </.danger_zone>
     </.stack>

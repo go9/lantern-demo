@@ -53,7 +53,7 @@ defmodule LanternDemoWeb.Examples.Agent.AgentAsk do
       <.agent_ask
         id={"ask-#{ask.id}"}
         title={ask.title}
-        submit={ask.submit}
+        submit_label={ask.submit}
         decline="Not now"
         state={@stack.states[ask.id]}
         note={if @stack.states[ask.id] == "done", do: ask.done, else: ask.working}
@@ -88,11 +88,11 @@ defmodule LanternDemoWeb.Examples.Agent.AgentAsk do
     on_submit="answer"
   >
     The delivery needs someone at the door.
-    <:action>
+    <:actions>
       <.button type="submit" name="action" value="discuss" size="sm" variant="ghost" formnovalidate>
         Discuss
       </.button>
-    </:action>
+    </:actions>
   </.agent_ask>
   """
 
@@ -142,14 +142,14 @@ defmodule LanternDemoWeb.Examples.Agent.AgentAsk do
             <.agent_ask
               id="reasons"
               title="Send the menu without a check of the prices?"
-              submit="Send it"
+              submit_label="Send it"
               submit_reason="Why is that fine?"
               decline="Send back…"
               decline_reason="What has to change?"
               on_submit="answer"
             />
             <.agent_ask id="comment" title="Print 200 menus?" comment="Add a comment" on_submit="answer">
-              <:action><.button size="sm" variant="link" color="neutral" href="#comment">View the menu</.button></:action>
+              <:actions><.button size="sm" variant="link" color="neutral" href="#comment">View the menu</.button></:actions>
             </.agent_ask>
             <.agent_ask
               id="blocked"
@@ -208,8 +208,8 @@ defmodule LanternDemoWeb.Examples.Agent.AgentAsk do
     placeholder="PRINTER_KEY"
     state={@secret}
     note="PRINTER_KEY is set"
-    submit="Save"
-    help="Saved for the shop in Harbor."
+    submit_label="Save"
+    help_text="Saved for the shop in Harbor."
     confirm_word="harbor"
     on_submit="secret"
   >

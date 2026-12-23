@@ -81,22 +81,22 @@ defmodule LanternDemoWeb.App.Pages.Dashboard do
         <:stat
           label="Open tickets"
           value={@counts.todo + @counts.in_progress}
-          subtitle={"#{@counts.urgent} urgent"}
+          description={"#{@counts.urgent} urgent"}
           navigate="/app/tickets"
         />
         <:stat
           label="In progress"
           value={@counts.in_progress}
-          subtitle="being worked on"
+          description="being worked on"
           navigate="/app/tickets?filters[0][field]=status&filters[0][value]=in_progress"
         />
         <:stat
           label="Done"
           value={@counts.done}
-          subtitle="all time"
+          description="all time"
           navigate="/app/tickets?filters[0][field]=status&filters[0][value]=done"
         />
-        <:stat label="Team" value={length(@members)} subtitle="members" navigate="/app/team" />
+        <:stat label="Team" value={length(@members)} description="members" navigate="/app/team" />
       </.stat_grid>
 
       <.card_grid min="24rem">

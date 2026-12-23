@@ -6,7 +6,7 @@ defmodule LanternDemoWeb.Examples.SidePanel do
           "Properties of a ticket",
           "It takes its place beside the text. The button says if it is open.",
           ~S"""
-          <div class="caption">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 8px">
             <strong>Export times out</strong>
             <.button
               size="icon-sm"
@@ -19,8 +19,8 @@ defmodule LanternDemoWeb.Examples.SidePanel do
               <.icon name="view-columns" />
             </.button>
           </div>
-          <div class="beside">
-            <p>Large exports stop after 30 seconds. Smaller ones work.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 16px">
+            <p style="flex: 1 1 14rem">Large exports stop after 30 seconds. Smaller ones work.</p>
             <.side_panel id="ticket-panel" open={@open} aria-label="Properties">
               <.side_panel_section title="Properties">
                 <.description_list layout="dense">
@@ -52,7 +52,7 @@ defmodule LanternDemoWeb.Examples.SidePanel do
           "Remember the choice",
           "Close it and load the page again: the browser kept it, without the server.",
           ~S"""
-          <div class="beside" data-lantern-persist="demo-help">
+          <div style="display: flex; flex-wrap: wrap; gap: 16px" data-lantern-persist="demo-help">
             <.button size="sm" data-lantern-persist-toggle aria-expanded="true">Help</.button>
             <div data-lantern-persist-panel>
               <.side_panel id="help-panel" aria-label="Help">

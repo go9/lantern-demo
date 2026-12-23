@@ -223,7 +223,7 @@ defmodule LanternDemoWeb.App.Pages.Settings do
         </form>
       </:description>
       <:cancel><.button variant="outline" phx-click={LanternUI.close("reset-dialog")}>Cancel</.button></:cancel>
-      <:action><.button variant="solid" color="danger" type="submit" form="reset-form">Reset workspace</.button></:action>
+      <:actions><.button variant="solid" color="danger" type="submit" form="reset-form">Reset workspace</.button></:actions>
     </.alert_dialog>
     """
   end

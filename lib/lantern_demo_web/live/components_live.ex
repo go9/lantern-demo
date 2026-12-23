@@ -7,7 +7,7 @@ defmodule LanternDemoWeb.ComponentsLive do
   import LanternDemoWeb.Site.Shell
 
   alias LanternDemoWeb.Examples.Previews
-  alias LanternDemoWeb.Site.{Catalog, Example}
+  alias LanternDemoWeb.Site.{Catalog, Example, Needs}
   alias Phoenix.LiveView.JS
 
   # Examples that need two columns of the index. Together they fill every row of six.
@@ -41,8 +41,11 @@ defmodule LanternDemoWeb.ComponentsLive do
   defp show(%{assigns: %{component: component}} = socket, component), do: socket
 
   defp show(socket, component) do
+    needs =
+      Map.new(component.examples.examples(), &{&1.name, Needs.of(component.examples, &1.name)})
+
     socket
-    |> assign(component: component, page_title: "#{component.name} · Lantern")
+    |> assign(component: component, needs: needs, page_title: "#{component.name} · Lantern")
     |> component.examples.init()
     |> Example.run(component.examples)
   end
@@ -144,6 +147,16 @@ defmodule LanternDemoWeb.ComponentsLive do
               Replay
             </.button>
             <.code id={"code-#{example.name}"} source={example.source} />
+            <details :if={needs = @needs[example.name]} class="needs">
+              <summary>
+                {if needs.assigns == [] and needs.events == [],
+                  do: "It also needs this line",
+                  else: "Your LiveView also needs"}
+                <code :for={name <- needs.assigns}>@{name}</code>
+                <code :for={event <- needs.events}>"{event}"</code>
+              </summary>
+              <.code id={"needs-#{example.name}"} source={needs.code} language="elixir" />
+            </details>
           </div>
         </section>
 

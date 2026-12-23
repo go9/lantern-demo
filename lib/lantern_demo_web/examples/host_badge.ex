@@ -3,10 +3,10 @@ defmodule LanternDemoWeb.Examples.HostBadge do
   use LanternDemoWeb.Site.Example
 
   example :list, "In a list", "Where each app runs.", ~S"""
-  <.list_row title="Website" subtitle="website.example.com">
+  <.list_row title="Website" description="website.example.com">
     <:trailing><.host_badge host="Fly" /></:trailing>
   </.list_row>
-  <.list_row title="Orders database" subtitle="Postgres 18">
+  <.list_row title="Orders database" description="Postgres 18">
     <:trailing><.host_badge host="Neon" /></:trailing>
   </.list_row>
   """
@@ -22,7 +22,7 @@ defmodule LanternDemoWeb.Examples.HostBadge do
           """
 
   example :plain, "The badge", "Any name will do.", ~S"""
-  <div class="row">
+  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
     <.host_badge host="Our own server" />
     <.host_badge host="Hetzner" coming_soon />
   </div>

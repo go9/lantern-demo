@@ -23,7 +23,7 @@ defmodule LanternDemoWeb.Examples.SplitPane do
               />
             </:primary>
             <:secondary>
-              <div class="pad">
+              <div style="padding: 8px 12px">
                 <p>{@tickets[@ticket] || "Choose a ticket."}</p>
                 <.button :if={@ticket} size="sm" phx-click="close">Close</.button>
               </div>
@@ -37,10 +37,10 @@ defmodule LanternDemoWeb.Examples.SplitPane do
           ~S"""
           <.split_pane id="editor" label="Width of the outline" size={25} min={20} max={50}>
             <:primary>
-              <div class="pad">Outline</div>
+              <div style="padding: 8px 12px">Outline</div>
             </:primary>
             <:secondary>
-              <div class="pad">Between 20 and 50 percent for the outline.</div>
+              <div style="padding: 8px 12px">Between 20 and 50 percent for the outline.</div>
             </:secondary>
           </.split_pane>
           """
@@ -51,10 +51,10 @@ defmodule LanternDemoWeb.Examples.SplitPane do
           ~S"""
           <.split_pane id="reports" label="Width of the reports" storage_key="demo-reports">
             <:primary>
-              <div class="pad">Reports</div>
+              <div style="padding: 8px 12px">Reports</div>
             </:primary>
             <:secondary>
-              <div class="pad">Sales in December</div>
+              <div style="padding: 8px 12px">Sales in December</div>
             </:secondary>
           </.split_pane>
           """

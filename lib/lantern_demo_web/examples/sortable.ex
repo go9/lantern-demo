@@ -6,9 +6,9 @@ defmodule LanternDemoWeb.Examples.Sortable do
           "Between lists",
           "Drag a ticket, or focus it and press Alt with an arrow. Done takes only from Doing. A third ticket in Doing goes back.",
           ~S"""
-          <div class="board">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 12px">
             <section :for={{key, title, tickets} <- @board} aria-label={title}>
-              <h3>{title}</h3>
+              <h3 style="margin-bottom: 8px">{title}</h3>
               <.sortable
                 id={"board-#{key}"}
                 key={key}
@@ -18,50 +18,40 @@ defmodule LanternDemoWeb.Examples.Sortable do
                 on_drop="drop"
                 reorder
               >
-                <ul>
-                  <li
+                <.stack gap="sm" style="min-height: 9rem">
+                  <.sortable_item
                     :for={ticket <- tickets}
                     id={"ticket-#{:erlang.phash2(ticket)}"}
-                    data-part="item"
-                    data-id={ticket}
-                    draggable="true"
-                    tabindex="0"
+                    value={ticket}
+                    label={ticket}
                   >
                     {ticket}
-                    <.button
-                      :if={key == "doing"}
-                      size="icon-xs"
-                      variant="ghost"
-                      label={"Move #{ticket} to Done"}
-                      phx-click="finish"
-                      phx-value-ticket={ticket}
-                    >
-                      <.icon name="arrow-right" />
-                    </.button>
-                  </li>
-                </ul>
+                    <:actions :if={key == "doing"}>
+                      <.button
+                        size="icon-xs"
+                        variant="ghost"
+                        label={"Move #{ticket} to Done"}
+                        phx-click="finish"
+                        phx-value-ticket={ticket}
+                      >
+                        <.icon name="arrow-right" />
+                      </.button>
+                    </:actions>
+                  </.sortable_item>
+                </.stack>
               </.sortable>
             </section>
           </div>
           """
 
   example :order, "In one list", "Set reorder to drop between items.", ~S"""
-  <div class="board">
-    <.sortable id="steps" key="steps" group="steps" aria-label="Steps" on_drop="sort-steps" reorder>
-      <ol>
-        <li
-          :for={step <- @steps}
-          id={"step-#{step}"}
-          data-part="item"
-          data-id={step}
-          draggable="true"
-          tabindex="0"
-        >
-          {step}
-        </li>
-      </ol>
-    </.sortable>
-  </div>
+  <.sortable id="steps" key="steps" group="steps" aria-label="Steps" on_drop="sort-steps" reorder>
+    <.stack gap="sm">
+      <.sortable_item :for={step <- @steps} id={"step-#{step}"} value={step} label={step}>
+        {step}
+      </.sortable_item>
+    </.stack>
+  </.sortable>
   <p>The server has: {Enum.join(@steps, ", ")}</p>
   """
 
@@ -69,20 +59,13 @@ defmodule LanternDemoWeb.Examples.Sortable do
           "Drop area",
           "Without reorder, a drop always adds to the end. The drop area says so.",
           ~S"""
-          <div class="board">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 12px">
             <.sortable id="unread" key="unread" group="mail" aria-label="Unread" on_drop="archive">
-              <ul>
-                <li
-                  :for={mail <- @mail}
-                  id={"mail-#{mail}"}
-                  data-part="item"
-                  data-id={mail}
-                  draggable="true"
-                  tabindex="0"
-                >
+              <.stack gap="sm">
+                <.sortable_item :for={mail <- @mail} id={"mail-#{mail}"} value={mail} label={mail}>
                   {mail}
-                </li>
-              </ul>
+                </.sortable_item>
+              </.stack>
             </.sortable>
             <.sortable id="archive" key="archive" group="mail" aria-label="Archive" on_drop="archive">
               <.drop_zone variant="target">Drop here to archive ({3 - length(@mail)})</.drop_zone>
@@ -169,8 +152,8 @@ defmodule LanternDemoWeb.Examples.Sortable do
 
   def handle_event("archive", _params, socket), do: {:noreply, socket}
 
-  @doc "Moves tickets of a board to the list `to`, in front of `before` or at the end."
-  def move(board, ids, to, before) do
+  # Moves tickets to the list `to`, in front of `before` or at the end.
+  defp move(board, ids, to, before) do
     ids = board |> Enum.flat_map(&elem(&1, 2)) |> known(ids)
 
     for {key, title, tickets} <- board,

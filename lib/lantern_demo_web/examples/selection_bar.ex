@@ -43,8 +43,9 @@ defmodule LanternDemoWeb.Examples.SelectionBar do
 
   def init(socket), do: assign(socket, orders: Enum.to_list(1041..1045), picked: [])
 
-  def handle_event("pick", %{"picked" => picked}, socket) do
-    picked = for order <- socket.assigns.orders, picked["#{order}"] == "true", do: order
+  # A form sends no `picked` when no box is checked.
+  def handle_event("pick", params, socket) do
+    picked = for order <- socket.assigns.orders, params["picked"]["#{order}"] == "true", do: order
     {:noreply, assign(socket, picked: picked)}
   end
 

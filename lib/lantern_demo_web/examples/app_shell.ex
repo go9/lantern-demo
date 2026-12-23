@@ -41,7 +41,7 @@ defmodule LanternDemoWeb.Examples.AppShell do
             <:sidebar_footer>
               <.dropdown id="account" placement="top-start">
                 <:toggle>
-                  <.nav_item label="Priya Shah" subtitle="priya@example.com">
+                  <.nav_item label="Priya Shah" description="priya@example.com">
                     <:leading><.avatar size="sm" initials="PS" /></:leading>
                   </.nav_item>
                 </:toggle>
@@ -53,8 +53,8 @@ defmodule LanternDemoWeb.Examples.AppShell do
           """
 
   example :groups, "Groups that open", "This site's sidebar is made of these.", ~S"""
-  <nav aria-label="Settings" class="side">
-    <.nav_item label="Team" icon="folder" expanded>
+  <nav aria-label="Settings" style="max-width: 240px">
+    <.nav_item label="Team" icon="folder" open>
       <:subnav>
         <.nav_item label="People" href="#example-groups" active />
         <.nav_item label="Roles" href="#example-groups" badge="3" />

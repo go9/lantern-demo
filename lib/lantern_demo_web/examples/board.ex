@@ -22,7 +22,7 @@ defmodule LanternDemoWeb.Examples.Board do
               count={length(cards)}
               accepts={if key in ~w(accepted closed), do: ["review"], else: []}
               shortcut={%{"accepted" => "a", "closed" => "c"}[key]}
-              collapsed={key == "closed" and not @closed?}
+              open={key != "closed" or @closed?}
               on_collapse={key == "closed" && "fold"}
               empty="Nothing here"
             >
@@ -155,8 +155,16 @@ defmodule LanternDemoWeb.Examples.Board do
     do: {:noreply, assign(socket, said: "Started report #{id}.")}
 
   def handle_event("sort", %{"ids" => ids, "to" => to, "before_id" => before}, socket) do
-    orders = LanternDemoWeb.Examples.Sortable.move(socket.assigns.orders, ids, to, before)
+    orders = move(socket.assigns.orders, ids, to, before)
     {_, _, packing} = List.keyfind(orders, "packing", 0)
     {:noreply, if(length(packing) > 2, do: socket, else: assign(socket, orders: orders))}
+  end
+
+  # Puts them in the column `to`, in front of `before` or at the end.
+  defp move(board, ids, to, before) do
+    for {key, title, items} <- board do
+      {ahead, rest} = Enum.split_while(items -- ids, &(&1 != before))
+      {key, title, if(key == to, do: ahead ++ ids ++ rest, else: items -- ids)}
+    end
   end
 end

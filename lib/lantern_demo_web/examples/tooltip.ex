@@ -18,7 +18,7 @@ defmodule LanternDemoWeb.Examples.Tooltip do
     value={"On the #{side}"}
     placement={side}
   >
-    <.button phx-click={side}>{side}</.button>
+    <.button>{side}</.button>
   </.tooltip>
   """
 

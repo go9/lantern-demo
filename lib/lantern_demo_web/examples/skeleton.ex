@@ -6,10 +6,10 @@ defmodule LanternDemoWeb.Examples.Skeleton do
           "Until the data is here",
           "Use the same shape and height as the content, so nothing jumps.",
           ~S"""
-          <.list_row :if={!@loading} title="Priya Shah" subtitle="Admin">
+          <.list_row :if={!@loading} title="Priya Shah" description="Admin">
             <:leading><.avatar initials="PS" /></:leading>
           </.list_row>
-          <div :if={@loading} class="row pad">
+          <div :if={@loading} style="display: flex; align-items: center; gap: 10px; padding: 8px 12px">
             <.skeleton variant="circle" label="Loading the person" />
             <.stack gap="sm">
               <.skeleton variant="text" style="width: 90px" />

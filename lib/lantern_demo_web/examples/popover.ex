@@ -6,7 +6,7 @@ defmodule LanternDemoWeb.Examples.Popover do
   <.popover id="columns">
     <.button><.icon name="view-columns" /> Columns ({length(@columns)})</.button>
     <:content>
-      <form id="columns-form" phx-change="columns" class="pad">
+      <form id="columns-form" phx-change="columns" style="padding: 8px 12px">
         <.stack gap="sm">
           <.checkbox
             :for={c <- ~w(Customer Status Total)}
@@ -26,7 +26,7 @@ defmodule LanternDemoWeb.Examples.Popover do
   <.popover id="usage">
     <.button>Usage</.button>
     <:content>
-      <div class="pad">
+      <div style="padding: 8px 12px">
         <.stack gap="sm">
           <span>8,200 of 10,000 requests</span>
           <.progress label="Requests" value={82} color="warning" size="sm" />
@@ -49,12 +49,12 @@ defmodule LanternDemoWeb.Examples.Popover do
                 <.list_row
                   :for={{title, line, time} <- @news}
                   title={title}
-                  subtitle={line}
+                  description={line}
                   patch={"/components/popover?news=#{title}"}
                 >
                   <:leading><.status_dot color="info" label="New" /></:leading>
                   <:trailing>{time}</:trailing>
-                  <:action>
+                  <:actions>
                     <.button
                       size="icon-xs"
                       variant="ghost"
@@ -64,7 +64,7 @@ defmodule LanternDemoWeb.Examples.Popover do
                     >
                       <.icon name="x-mark" />
                     </.button>
-                  </:action>
+                  </:actions>
                 </.list_row>
                 <:empty>Nothing new.</:empty>
               </.list_rows>
@@ -81,7 +81,7 @@ defmodule LanternDemoWeb.Examples.Popover do
             <:content>
               <.list_rows label="Labels" size="sm">
                 <.list_row :for={label <- @labels} title={label}>
-                  <:action>
+                  <:actions>
                     <.button
                       size="icon-xs"
                       variant="ghost"
@@ -91,7 +91,7 @@ defmodule LanternDemoWeb.Examples.Popover do
                     >
                       <.icon name="x-mark" />
                     </.button>
-                  </:action>
+                  </:actions>
                 </.list_row>
                 <:empty>No labels yet.</:empty>
               </.list_rows>
@@ -110,7 +110,7 @@ defmodule LanternDemoWeb.Examples.Popover do
   >
     <.button>{side}</.button>
     <:content>
-      <p class="pad">Opens at {side}.</p>
+      <p style="padding: 8px 12px">Opens at {side}.</p>
     </:content>
   </.popover>
   """

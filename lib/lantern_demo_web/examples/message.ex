@@ -33,7 +33,7 @@ defmodule LanternDemoWeb.Examples.Message do
     <.stack gap="sm">
       <span>Shall I release version 2.4 now?</span>
       <span :if={@answer}>You said: {@answer}</span>
-      <div :if={!@answer} class="row">
+      <div :if={!@answer} style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
         <.button size="sm" variant="solid" phx-click="answer" phx-value-with="yes">Yes</.button>
         <.button size="sm" phx-click="answer" phx-value-with="not today">Not today</.button>
       </div>

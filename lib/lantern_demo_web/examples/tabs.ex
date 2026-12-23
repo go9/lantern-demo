@@ -37,12 +37,12 @@ defmodule LanternDemoWeb.Examples.Tabs do
           "Without the server",
           "When every panel is small enough to be on the page already.",
           ~S"""
-          <.tabs id="install" label="Install with" variant="underline">
-            <:panel label="Igniter">
-              <.copy_field id="igniter" prompt="$" value="mix igniter.install lantern_ui" />
+          <.tabs id="install" label="Install Postgres on" variant="underline">
+            <:panel label="macOS">
+              <.copy_field id="install-mac" prompt="$" value="brew install postgresql@18" />
             </:panel>
-            <:panel label="mix.exs">
-              <.copy_field id="mix-exs" value={~s({:lantern_ui, "~> 0.12"})} />
+            <:panel label="Ubuntu">
+              <.copy_field id="install-ubuntu" prompt="$" value="sudo apt install postgresql" />
             </:panel>
           </.tabs>
           """

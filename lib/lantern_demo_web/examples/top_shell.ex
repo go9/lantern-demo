@@ -48,7 +48,7 @@ defmodule LanternDemoWeb.Examples.TopShell do
           """
 
   example :trigger, "Search button", "It opens a command palette, by click or by its key.", ~S"""
-  <div class="row">
+  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
     <.command_trigger target="anything" label="Find anything" />
     <.command_trigger target="anything" shortcut={nil} />
   </div>

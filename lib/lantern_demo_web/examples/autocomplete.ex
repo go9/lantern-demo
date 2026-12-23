@@ -64,9 +64,9 @@ defmodule LanternDemoWeb.Examples.Autocomplete do
     options={~w(billing design urgent)}
     placeholder="Type “legal”"
   >
-    <:empty_state>
+    <:empty>
       No such tag. <.button size="sm" phx-click="create-tag">Create it</.button>
-    </:empty_state>
+    </:empty>
   </.autocomplete>
   """
 

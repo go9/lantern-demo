@@ -15,7 +15,7 @@ defmodule LanternDemoWeb.Examples.Agent.CredentialSetup do
     <:field
       name="bot_token"
       label="Bot token"
-      hint="OAuth & Permissions"
+      description="OAuth & Permissions"
       prefix="xoxb-"
       error={@chat.errors[:token]}
       ending={@chat.endings[:token]}
@@ -23,7 +23,7 @@ defmodule LanternDemoWeb.Examples.Agent.CredentialSetup do
     <:field
       name="signing_secret"
       label="Signing secret"
-      hint="Basic Information"
+      description="Basic Information"
       pattern="[a-fA-F0-9]{32}"
       placeholder="32 characters"
       error={@chat.errors[:secret]}
@@ -49,7 +49,7 @@ defmodule LanternDemoWeb.Examples.Agent.CredentialSetup do
             <:field
               name="bot_token"
               label="Bot token"
-              hint="OAuth & Permissions"
+              description="OAuth & Permissions"
               prefix="xoxb-"
               error="That's a user token. Copy the bot token, which starts with xoxb-."
             />

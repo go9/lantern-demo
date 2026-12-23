@@ -6,11 +6,15 @@ defmodule LanternDemoWeb.HomeLive do
   import LanternDemoWeb.Site.Shell
 
   alias LanternDemoWeb.Examples.{Orders, Previews}
-  alias LanternDemoWeb.Site.Catalog
+  alias LanternDemoWeb.Site.{Catalog, Readme}
 
   @template Path.join(__DIR__, "../examples/orders.html.heex")
   @external_resource @template
   @source @template |> File.read!() |> LanternDemoWeb.Site.Example.format()
+
+  @component Path.join(__DIR__, "../examples/orders.ex")
+  @external_resource @component
+  @component_source File.read!(@component)
 
   @board [
     {"next", "Next", ["Export to CSV", "Rate limits", "Invite by link"]},
@@ -19,7 +23,9 @@ defmodule LanternDemoWeb.HomeLive do
   ]
 
   def mount(_params, _session, socket),
-    do: {:ok, assign(socket, source: @source, board: @board, moved: nil)}
+    do:
+      {:ok,
+       assign(socket, source: @source, component: @component_source, board: @board, moved: nil)}
 
   def handle_params(params, _uri, socket), do: {:noreply, assign(socket, order: params["order"])}
 
@@ -49,12 +55,12 @@ defmodule LanternDemoWeb.HomeLive do
       <section class="intro">
         <h1>Phoenix LiveView components for software people work in all day</h1>
         <div class="install">
-          <code id="install">{~S({:lantern_ui, "~> 0.10"})}</code>
+          <code id="install">{Readme.requirement()}</code>
           <.copy id="install" />
           <.link href="/docs/getting-started/installation">Installation guide</.link>
         </div>
         <p>
-          Works without Tailwind, draws charts on the server, and starts at about 35 KB of compressed JavaScript.
+          Works without Tailwind, draws charts on the server, and adds {Readme.kilobytes()} of compressed JavaScript to the first page of a new app.
         </p>
       </section>
 
@@ -64,8 +70,9 @@ defmodule LanternDemoWeb.HomeLive do
         </p>
         <.live_component module={Orders} id="orders" order={@order} />
         <details>
-          <summary>The template for this screen, {length(String.split(@source, "\n", trim: true))} lines</summary>
+          <summary>The template for this screen, {length(String.split(@source, "\n", trim: true))} lines, and its LiveComponent</summary>
           <.code id="orders-code" source={@source} />
+          <.code id="orders-component" source={@component} language="elixir" />
         </details>
       </section>
 

@@ -17,12 +17,12 @@ defmodule LanternDemoWeb.Examples.ListRow do
 
   example :people,
           "Two lines",
-          "With phx-click the row is a button. The subtitle helps to pick the right one.",
+          "With phx-click the row is a button. The description helps to pick the right one.",
           ~S"""
           <.list_row
             :for={{name, email, initials} <- @people}
             title={name}
-            subtitle={email}
+            description={email}
             selected={email == @person}
             phx-click="pick"
             phx-value-email={email}
@@ -51,23 +51,23 @@ defmodule LanternDemoWeb.Examples.ListRow do
           "A row that opens can have a link and a button too. The rest is behind one line.",
           ~S"""
           <.list_rows label="Servers">
-            <.list_row title="web-1" subtitle="Frankfurt">
+            <.list_row title="web-1" description="Frankfurt">
               <:trailing><.status_dot color="success">Running</.status_dot></:trailing>
             </.list_row>
             <.list_row
               id="web-2"
               title="web-2"
-              subtitle="Oslo"
+              description="Oslo"
               patch="/components/list-row?server=web-2"
             >
               <:trailing><.status_dot color="danger">Down</.status_dot></:trailing>
-              <:action>
+              <:actions>
                 <.button size="xs" variant="ghost" phx-click={LanternUI.open("restart")}>Restart</.button>
-              </:action>
+              </:actions>
               <:content>The disk is full since 9:40. It restarts by itself when there is room.</:content>
             </.list_row>
             <.show_more label="Show 1 more" less_label="Show less">
-              <.list_row title="web-3" subtitle="Turin" inactive>
+              <.list_row title="web-3" description="Turin" inactive>
                 <:trailing><.status_dot>Off</.status_dot></:trailing>
               </.list_row>
             </.show_more>
@@ -83,7 +83,7 @@ defmodule LanternDemoWeb.Examples.ListRow do
             <.list_row
               :for={{team, role} <- [{"Bakery", "Manager"}, {"Kitchen", "Member"}]}
               title={team}
-              subtitle={role}
+              description={role}
               patch={"/components/list-row?team=#{team}"}
             >
               <:leading><.avatar size="sm" shape="square" initials={String.first(team)} /></:leading>
@@ -99,7 +99,7 @@ defmodule LanternDemoWeb.Examples.ListRow do
           <.list_row
             :for={{title, done, all} <- [{"New checkout", 3, 8}, {"Faster search", 5, 6}]}
             title={title}
-            subtitle={"#{done} of #{all} done"}
+            description={"#{done} of #{all} done"}
           >
             <:trailing>
               <.progress size="sm" label={title} value={done} max={all} style="width: 3.5rem" />
@@ -114,7 +114,7 @@ defmodule LanternDemoWeb.Examples.ListRow do
           <.list_rows label="Questions" wrap>
             <.list_row
               title="How often did the machine choose something else than the person on shift would have?"
-              subtitle="Counted since Monday, without the two hours in which the line stood still."
+              description="Counted since Monday, without the two hours in which the line stood still."
             >
               <:trailing>12%</:trailing>
             </.list_row>

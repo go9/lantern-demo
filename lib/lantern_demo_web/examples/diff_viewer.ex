@@ -81,5 +81,5 @@ defmodule LanternDemoWeb.Examples.DiffViewer do
   def handle_event("apply", _params, socket),
     do: {:noreply, assign(socket, old: socket.assigns.new)}
 
-  def handle_event("again", _params, socket), do: {:noreply, init(socket)}
+  def handle_event("again", _params, socket), do: {:noreply, assign(socket, old: @old, new: @new)}
 end

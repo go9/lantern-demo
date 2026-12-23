@@ -16,7 +16,7 @@ defmodule LanternDemoWeb.Examples.Icon do
           "All icons",
           "These come with Lantern. Your own heroicons classes work too.",
           ~S"""
-          <span :for={name <- @names} class="glyph"><.icon name={name} /> {name}</span>
+          <span :for={name <- @names} style="display: flex; align-items: center; gap: 8px; width: 170px"><.icon name={name} /> {name}</span>
           """
 
   @accessibility [

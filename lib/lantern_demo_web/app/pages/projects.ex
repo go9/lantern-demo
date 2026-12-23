@@ -156,7 +156,7 @@ defmodule LanternDemoWeb.App.Pages.Projects do
       <:empty>
         <.empty_state icon="folder" title="No projects yet">
           Projects group tickets and track progress.
-          <:action><.button size="sm" variant="solid" phx-click="open_new_project">New project</.button></:action>
+          <:actions><.button size="sm" variant="solid" phx-click="open_new_project">New project</.button></:actions>
         </.empty_state>
       </:empty>
     </.data_table>

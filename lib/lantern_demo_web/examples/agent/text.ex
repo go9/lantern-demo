@@ -17,7 +17,7 @@ defmodule LanternDemoWeb.Examples.Agent.Text do
   """
 
   example :status, "Status", "With a dot it stands on its own.", ~S"""
-  <div class="row">
+  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
     <.pill dot>Draft</.pill>
     <.pill dot color="accent">Running</.pill>
     <.pill dot color="success">Done</.pill>

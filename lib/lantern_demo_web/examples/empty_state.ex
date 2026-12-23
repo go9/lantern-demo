@@ -5,9 +5,9 @@ defmodule LanternDemoWeb.Examples.EmptyState do
   example :first, "Nothing yet", "Say what will be here and give the first step.", ~S"""
   <.empty_state :if={@projects == []} icon="folder" title="No projects yet">
     A project holds your tickets and deploys.
-    <:action><.button variant="solid" phx-click="create">Create a project</.button></:action>
+    <:actions><.button variant="solid" phx-click="create">Create a project</.button></:actions>
   </.empty_state>
-  <.list_row :for={project <- @projects} title={project} subtitle="Created just now">
+  <.list_row :for={project <- @projects} title={project} description="Created just now">
     <:trailing><.button size="xs" phx-click="remove">Remove</.button></:trailing>
   </.list_row>
   """
@@ -18,7 +18,7 @@ defmodule LanternDemoWeb.Examples.EmptyState do
           ~S"""
           <.empty_state icon="magnifying-glass" title="No ticket matches “refnd”">
             Check the spelling or search in all projects.
-            <:action><.button phx-click="clear-search">Clear the search</.button></:action>
+            <:actions><.button phx-click="clear-search">Clear the search</.button></:actions>
           </.empty_state>
           """
 

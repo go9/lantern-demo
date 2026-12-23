@@ -13,10 +13,10 @@ defmodule LanternDemoWeb.Examples.Modal do
             <form id="rename-form" phx-submit="rename">
               <.stack>
                 <.input id="new-name" name="name" label="New name" value={@name} errors={@errors} />
-                <div class="row end">
+                <.form_actions>
                   <.button phx-click={LanternUI.close("rename")}>Cancel</.button>
                   <.button type="submit" variant="solid">Rename</.button>
-                </div>
+                </.form_actions>
               </.stack>
             </form>
           </.modal>
@@ -38,9 +38,10 @@ defmodule LanternDemoWeb.Examples.Modal do
           ~S"""
           <.button phx-click={LanternUI.open("terms")}>Open</.button>
           <.modal id="terms" title="The terms have changed" prevent_closing>
-            <div class="row end">
+            <p>Read them on our website, then go on.</p>
+            <:footer>
               <.button variant="solid" phx-click={JS.push("accept") |> LanternUI.close("terms")}>Accept</.button>
-            </div>
+            </:footer>
           </.modal>
           """
 

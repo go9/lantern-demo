@@ -11,13 +11,13 @@ defmodule LanternDemoWeb.Examples.StatusGlyph do
           """
 
   example :status, "Status", "Each status has its own shape, not only its own color.", ~S"""
-  <span :for={status <- ~w(backlog todo in_progress done cancelled)} class="row">
+  <span :for={status <- ~w(backlog todo in_progress done cancelled)} style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
     <.status_glyph status={status} /> {status}
   </span>
   """
 
   example :priority, "Priority", "Bars that fill up.", ~S"""
-  <span :for={priority <- ~w(none low medium high urgent)} class="row">
+  <span :for={priority <- ~w(none low medium high urgent)} style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
     <.priority_glyph priority={priority} /> {priority}
   </span>
   """

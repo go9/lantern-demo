@@ -45,7 +45,7 @@ defmodule LanternDemoWeb.Examples.Agent.ApprovalCard do
   script(:launch, [{0, done: nil}])
 
   example :controls, "Any control", "What was typed stays when you look at another page.", ~S"""
-  <.approval_card id="controls" label="Delivery" on_submit="answer" submit="Book it" style="max-width: 20rem">
+  <.approval_card id="controls" label="Delivery" on_submit="answer" submit_label="Book it" style="max-width: 20rem">
     <:page id="date" title="When should the truck come?">
       <.input type="date" name="date" aria-label="Date" />
     </:page>

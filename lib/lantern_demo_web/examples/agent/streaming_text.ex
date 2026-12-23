@@ -71,12 +71,12 @@ defmodule LanternDemoWeb.Examples.Agent.StreamingText do
           "Edit and send again",
           "Point at the message, change it and press Enter. The answer starts again.",
           ~S"""
-          <div class="chat">
+          <.stack>
             <.sent_message id="question" text={@edit.question} on_edit="resend" />
             <.streaming_text id="edit-answer" streaming={@edit.streaming}>
               <p>{@edit.text}</p>
             </.streaming_text>
-          </div>
+          </.stack>
           """
 
   script(:edit, reply("Which cones should we order?"))

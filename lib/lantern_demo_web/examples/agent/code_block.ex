@@ -47,7 +47,7 @@ defmodule LanternDemoWeb.Examples.Agent.CodeBlock do
           "Folded, and as a file",
           "Start folded when it is long. Download saves it under its name.",
           ~S"""
-          <.code_block id="notes" filename="notes.txt" code={@notes} numbers={false} download folded />
+          <.code_block id="notes" filename="notes.txt" code={@notes} numbers={false} download open={false} />
           """
 
   @accessibility [
