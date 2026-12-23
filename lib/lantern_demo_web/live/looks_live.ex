@@ -130,7 +130,7 @@ defmodule LanternDemoWeb.LooksLive do
             <.dropdown_button data-theme-toggle>Light or dark</.dropdown_button>
           </.dropdown>
           <.button variant="solid" size="sm" phx-click={LanternUI.open_dialog("new-project")}>
-            <.icon name="plus" /> New project
+            <.icon name="plus" /> New
           </.button>
         </:actions>
         <:sidebar>
@@ -257,6 +257,7 @@ defmodule LanternDemoWeb.LooksLive do
 
   defp page(%{page: "settings"} = assigns) do
     ~H"""
+    <h2 class="lui-sr-only">General</h2>
     <.stack gap="lg" class="app-narrow">
       <.settings_form
         for={@form}

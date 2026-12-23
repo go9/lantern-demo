@@ -99,7 +99,7 @@ defmodule LanternDemoWeb.ComponentsLive do
 
   def render(assigns) do
     ~H"""
-    <.shell current={@component.path} open_groups={@open_groups} look={@look}>
+    <.shell current={@component.path} look={@look}>
       <article class="component">
         <h1>{@component.name}</h1>
         <p class="lede">{@component.summary}</p>
