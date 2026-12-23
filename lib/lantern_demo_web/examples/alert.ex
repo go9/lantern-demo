@@ -25,7 +25,14 @@ defmodule LanternDemoWeb.Examples.Alert do
           "Closable",
           "Only for messages people may miss. The server can remember the choice.",
           ~S"""
-          <.alert :if={@tip} id="tip" color="info" title="Press ⌘K to search" hide_close={false} on_close="hide-tip" />
+          <.alert
+            :if={@tip}
+            id="tip"
+            color="info"
+            title="Press ⌘K to search"
+            hide_close={false}
+            on_close="hide-tip"
+          />
           <.button :if={!@tip} size="sm" phx-click="show-tip">Show the tip again</.button>
           """
 

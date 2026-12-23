@@ -6,13 +6,13 @@ defmodule LanternDemoWeb.Examples.Input do
           "In a form",
           "Give it a form field. It takes the name, the value and the errors from there.",
           ~S"""
-            <.form for={@form} id="invite" phx-change="check" phx-submit="invite">
-              <.stack>
-                <.input field={@form[:name]} label="Name" />
-                <.input field={@form[:email]} type="email" label="Email" help_text="We send the invite here." />
-                <div><.button type="submit" variant="solid">Send invite</.button></div>
-              </.stack>
-            </.form>
+          <.form for={@form} id="invite" phx-change="check" phx-submit="invite">
+            <.stack>
+              <.input field={@form[:name]} label="Name" />
+              <.input field={@form[:email]} type="email" label="Email" help_text="We send the invite here." />
+              <div><.button type="submit" variant="solid">Send invite</.button></div>
+            </.stack>
+          </.form>
           """
 
   example :affixes, "Before and after", "Units, icons and fixed parts of a value.", ~S"""
@@ -32,10 +32,23 @@ defmodule LanternDemoWeb.Examples.Input do
           "Error and disabled",
           "An error replaces the help text and is announced with the field.",
           ~S"""
-            <.stack>
-              <.input id="handle" name="handle" label="Handle" value="priya shah" errors={["cannot contain a space"]} />
-              <.input id="plan" name="plan" label="Plan" value="Team" help_text="Ask an owner to change it." disabled />
-            </.stack>
+          <.stack>
+            <.input
+              id="handle"
+              name="handle"
+              label="Handle"
+              value="priya shah"
+              errors={["cannot contain a space"]}
+            />
+            <.input
+              id="plan"
+              name="plan"
+              label="Plan"
+              value="Team"
+              help_text="Ask an owner to change it."
+              disabled
+            />
+          </.stack>
           """
 
   @accessibility [

@@ -16,11 +16,17 @@ defmodule LanternDemoWeb.Examples.Radio do
           "Cards",
           "The whole card is the target. Good when each option needs a line of text.",
           ~S"""
-            <.radio id="plan-cards" name="plan" label="Plan" value="team" variant="cards">
-              <:radio value="free" label="Free" description="One project" />
-              <:radio value="team" label="Team" description="Unlimited projects" />
-              <:radio value="business" label="Business" sublabel="Ask us" description="Single sign-on" disabled />
-            </.radio>
+          <.radio id="plan-cards" name="plan" label="Plan" value="team" variant="cards">
+            <:radio value="free" label="Free" description="One project" />
+            <:radio value="team" label="Team" description="Unlimited projects" />
+            <:radio
+              value="business"
+              label="Business"
+              sublabel="Ask us"
+              description="Single sign-on"
+              disabled
+            />
+          </.radio>
           """
 
   example :error, "Error", "Leave the value empty to make people choose.", ~S"""

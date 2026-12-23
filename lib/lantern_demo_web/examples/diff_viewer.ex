@@ -1,0 +1,60 @@
+defmodule LanternDemoWeb.Examples.DiffViewer do
+  @moduledoc false
+  use LanternDemoWeb.Site.Example
+
+  @old """
+  name: web
+  region: frankfurt
+  machines: 2
+  memory: 512
+  port: 4000
+  health: /health
+  timeout: 30
+  retries: 3
+  logs: json
+  """
+  @new @old
+       |> String.replace("machines: 2", "machines: 3")
+       |> String.replace("logs: json", "logs: json\nalerts: on")
+
+  example :unified,
+          "One column",
+          "Pass both texts. Long parts without a change are folded.",
+          ~S"""
+          <.diff_viewer
+            id="config-diff"
+            old={@old}
+            new={@new}
+            context={1}
+            old_label="Live"
+            new_label="Draft"
+          />
+          <div class="row end">
+            <.button size="sm" phx-click="restore">Restore live</.button>
+            <.button size="sm" variant="solid" phx-click="apply">Apply the draft</.button>
+          </div>
+          """
+
+  example :split, "Side by side", "For wide pages. A phone scrolls it sideways.", ~S"""
+  <.diff_viewer
+    id="config-split"
+    mode={:split}
+    old={@live}
+    new={@draft}
+    old_label="Before"
+    new_label="After"
+  />
+  """
+
+  example :same, "Nothing changed", "Equal texts say so.", ~S"""
+  <.diff_viewer id="config-same" old={@live} new={@live} />
+  """
+
+  def init(socket), do: assign(socket, old: @old, new: @new, live: @old, draft: @new)
+
+  def handle_event("restore", _params, socket),
+    do: {:noreply, assign(socket, new: socket.assigns.old)}
+
+  def handle_event("apply", _params, socket),
+    do: {:noreply, assign(socket, old: socket.assigns.new)}
+end

@@ -22,7 +22,13 @@ defmodule LanternDemoWeb.Examples.Popover do
     <:content>
       <form id="columns-form" phx-change="columns" class="pad">
         <.stack gap="sm">
-          <.checkbox :for={c <- ~w(Customer Status Total)} id={"column-#{c}"} name={c} label={c} checked={c in @columns} />
+          <.checkbox
+            :for={c <- ~w(Customer Status Total)}
+            id={"column-#{c}"}
+            name={c}
+            label={c}
+            checked={c in @columns}
+          />
         </.stack>
       </form>
     </:content>
@@ -31,9 +37,15 @@ defmodule LanternDemoWeb.Examples.Popover do
   """
 
   example :placement, "Placement", "It flips by itself when there is no room.", ~S"""
-  <.popover :for={side <- ~w(bottom-start bottom-end top-start top-end)} id={"at-#{side}"} placement={side}>
+  <.popover
+    :for={side <- ~w(bottom-start bottom-end top-start top-end)}
+    id={"at-#{side}"}
+    placement={side}
+  >
     <.button>{side}</.button>
-    <:content><p class="pad">Opens at {side}.</p></:content>
+    <:content>
+      <p class="pad">Opens at {side}.</p>
+    </:content>
   </.popover>
   """
 

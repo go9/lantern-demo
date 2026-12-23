@@ -21,7 +21,8 @@ defmodule LanternDemoWeb.SiteTest do
 
       for %{name: name, source: source} <- examples do
         shown = document |> LazyHTML.query("#code-#{name}") |> LazyHTML.text()
-        assert shown == String.trim(source), "#{component.name} #{name}"
+        assert shown == source, "#{component.name} #{name}"
+        assert source == LanternDemoWeb.Site.Example.format(source), "#{component.name} #{name}"
 
         if name in component.examples.framed() do
           [src] =

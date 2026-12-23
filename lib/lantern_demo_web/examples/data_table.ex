@@ -16,64 +16,71 @@ defmodule LanternDemoWeb.Examples.DataTable do
           "Sort, search, filter and page",
           "The table keeps its state in the address, so people can share a view. Here the rows come from memory. In an app they come from Flop.",
           ~S"""
-            <.data_table
-              id="orders"
-              rows={@rows}
-              meta={@meta}
-              path="/components/data-table"
-              search_field={:customer}
-              search_placeholder="Search customers…"
-              show_checkboxes={false}
-            >
-              <:filter field={:status} label="Status" options={~w(paid shipped refunded)} />
-              <:col :let={order} label="Order" field={:id} sortable>#{order.id}</:col>
-              <:col :let={order} label="Customer" field={:customer} sortable>{order.customer}</:col>
-              <:col :let={order} label="Status" field={:status}><.badge>{order.status}</.badge></:col>
-              <:col :let={order} label="Total" field={:total} sortable>${order.total}</:col>
-              <:empty>No order matches.</:empty>
-            </.data_table>
+          <.data_table
+            id="orders"
+            rows={@rows}
+            meta={@meta}
+            path="/components/data-table"
+            search_field={:customer}
+            search_placeholder="Search customers…"
+            show_checkboxes={false}
+          >
+            <:filter field={:status} label="Status" options={~w(paid shipped refunded)} />
+            <:col :let={order} label="Order" field={:id} sortable>#{order.id}</:col>
+            <:col :let={order} label="Customer" field={:customer} sortable>{order.customer}</:col>
+            <:col :let={order} label="Status" field={:status}>
+              <.badge>{order.status}</.badge>
+            </:col>
+            <:col :let={order} label="Total" field={:total} sortable>${order.total}</:col>
+            <:empty>No order matches.</:empty>
+          </.data_table>
           """
 
   example :select,
           "Select and act",
           "The server keeps the selection. Actions show up when something is selected.",
           ~S"""
-            <.data_table
-              id="invites"
-              rows={@invites}
-              meta={@one_page}
-              path="/components/data-table"
-              pagination={false}
-              selected_ids={@selected}
-            >
-              <:col :let={invite} label="Invite">{invite.email}</:col>
-              <:col :let={invite} label="Role">{invite.role}</:col>
-              <:bulk_action label="Withdraw" icon="trash" event="withdraw" />
-              <:empty>No open invites. <.button size="sm" phx-click="restore">Bring them back</.button></:empty>
-            </.data_table>
+          <.data_table
+            id="invites"
+            rows={@invites}
+            meta={@one_page}
+            path="/components/data-table"
+            pagination={false}
+            selected_ids={@selected}
+          >
+            <:col :let={invite} label="Invite">{invite.email}</:col>
+            <:col :let={invite} label="Role">{invite.role}</:col>
+            <:bulk_action label="Withdraw" icon="trash" event="withdraw" />
+            <:empty>
+              No open invites. <.button size="sm" phx-click="restore">Bring them back</.button>
+            </:empty>
+          </.data_table>
           """
 
   example :row_menu,
           "Actions for one row",
           "Put them behind one button at the end of the row.",
           ~S"""
-            <.data_table
-              id="keys"
-              rows={[%{id: 1, name: "Website", used: "2 minutes ago"}, %{id: 2, name: "Data import", used: "3 days ago"}]}
-              meta={@one_page}
-              path="/components/data-table"
-              pagination={false}
-              show_checkboxes={false}
-            >
-              <:col :let={key} label="API key">{key.name}</:col>
-              <:col :let={key} label="Last used">{key.used}</:col>
-              <:row_action :let={key}>
-                <.row_menu id={"key-#{key.id}"} label={"Actions for #{key.name}"}>
-                  <.dropdown_button phx-click="rename-key">Rename</.dropdown_button>
-                  <.dropdown_button phx-click="revoke-key" data-danger>Revoke</.dropdown_button>
-                </.row_menu>
-              </:row_action>
-            </.data_table>
+          <.data_table
+            id="keys"
+            rows={[
+              %{id: 1, name: "Website", used: "2 minutes ago"},
+              %{id: 2, name: "Data import", used: "3 days ago"}
+            ]}
+            meta={@one_page}
+            path="/components/data-table"
+            pagination={false}
+            show_checkboxes={false}
+          >
+            <:col :let={key} label="API key">{key.name}</:col>
+            <:col :let={key} label="Last used">{key.used}</:col>
+            <:row_action :let={key}>
+              <.row_menu id={"key-#{key.id}"} label={"Actions for #{key.name}"}>
+                <.dropdown_button phx-click="rename-key">Rename</.dropdown_button>
+                <.dropdown_button phx-click="revoke-key" data-danger>Revoke</.dropdown_button>
+              </.row_menu>
+            </:row_action>
+          </.data_table>
           """
 
   @invites [

@@ -6,28 +6,49 @@ defmodule LanternDemoWeb.Examples.Sortable do
           "Between lists",
           "Drag a ticket. The hook reports the drop and the server moves it. The arrow does the same by keyboard and touch.",
           ~S"""
-            <div class="board">
-              <section :for={{key, title, tickets} <- @board} aria-label={title}>
-                <h3>{title}</h3>
-                <.sortable id={"board-#{key}"} key={key} group="board" event="drop" reorder>
-                  <ul>
-                    <li :for={ticket <- tickets} id={"ticket-#{:erlang.phash2(ticket)}"} data-part="item" data-id={ticket} draggable="true">
-                      {ticket}
-                      <.button :if={key != "done"} size="icon-xs" variant="ghost" label={"Move #{ticket} to Done"} phx-click="finish" phx-value-ticket={ticket}>
-                        <.icon name="arrow-right" />
-                      </.button>
-                    </li>
-                  </ul>
-                </.sortable>
-              </section>
-            </div>
+          <div class="board">
+            <section :for={{key, title, tickets} <- @board} aria-label={title}>
+              <h3>{title}</h3>
+              <.sortable id={"board-#{key}"} key={key} group="board" event="drop" reorder>
+                <ul>
+                  <li
+                    :for={ticket <- tickets}
+                    id={"ticket-#{:erlang.phash2(ticket)}"}
+                    data-part="item"
+                    data-id={ticket}
+                    draggable="true"
+                  >
+                    {ticket}
+                    <.button
+                      :if={key != "done"}
+                      size="icon-xs"
+                      variant="ghost"
+                      label={"Move #{ticket} to Done"}
+                      phx-click="finish"
+                      phx-value-ticket={ticket}
+                    >
+                      <.icon name="arrow-right" />
+                    </.button>
+                  </li>
+                </ul>
+              </.sortable>
+            </section>
+          </div>
           """
 
   example :order, "In one list", "Set reorder to drop between items.", ~S"""
   <div class="board">
     <.sortable id="steps" key="steps" group="steps" event="sort-steps" reorder>
       <ol>
-        <li :for={step <- @steps} id={"step-#{step}"} data-part="item" data-id={step} draggable="true">{step}</li>
+        <li
+          :for={step <- @steps}
+          id={"step-#{step}"}
+          data-part="item"
+          data-id={step}
+          draggable="true"
+        >
+          {step}
+        </li>
       </ol>
     </.sortable>
   </div>
@@ -38,16 +59,24 @@ defmodule LanternDemoWeb.Examples.Sortable do
           "Drop area",
           "Without reorder, a drop always adds to the end. The drop area says so.",
           ~S"""
-            <div class="board">
-              <.sortable id="unread" key="unread" group="mail" event="archive">
-                <ul>
-                  <li :for={mail <- @mail} id={"mail-#{mail}"} data-part="item" data-id={mail} draggable="true">{mail}</li>
-                </ul>
-              </.sortable>
-              <.sortable id="archive" key="archive" group="mail" event="archive">
-                <.drop_zone variant="target">Drop here to archive ({3 - length(@mail)})</.drop_zone>
-              </.sortable>
-            </div>
+          <div class="board">
+            <.sortable id="unread" key="unread" group="mail" event="archive">
+              <ul>
+                <li
+                  :for={mail <- @mail}
+                  id={"mail-#{mail}"}
+                  data-part="item"
+                  data-id={mail}
+                  draggable="true"
+                >
+                  {mail}
+                </li>
+              </ul>
+            </.sortable>
+            <.sortable id="archive" key="archive" group="mail" event="archive">
+              <.drop_zone variant="target">Drop here to archive ({3 - length(@mail)})</.drop_zone>
+            </.sortable>
+          </div>
           """
 
   @accessibility [

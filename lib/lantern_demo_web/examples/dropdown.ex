@@ -15,28 +15,28 @@ defmodule LanternDemoWeb.Examples.Dropdown do
           "Your own button",
           "Fill the toggle slot, for example with an icon button.",
           ~S"""
-            <.dropdown id="file-actions" placement="bottom-end">
-              <:toggle>
-                <.button size="icon" variant="ghost" label="File actions">
-                  <.icon name="ellipsis-horizontal" />
-                </.button>
-              </:toggle>
-              <.dropdown_header>report-q4.pdf</.dropdown_header>
-              <.dropdown_button phx-click="download"><.icon name="arrow-down-tray" /> Download</.dropdown_button>
-              <.dropdown_button phx-click="print"><.icon name="printer" /> Print</.dropdown_button>
-            </.dropdown>
+          <.dropdown id="file-actions" placement="bottom-end">
+            <:toggle>
+              <.button size="icon" variant="ghost" label="File actions">
+                <.icon name="ellipsis-horizontal" />
+              </.button>
+            </:toggle>
+            <.dropdown_header>report-q4.pdf</.dropdown_header>
+            <.dropdown_button phx-click="download"><.icon name="arrow-down-tray" /> Download</.dropdown_button>
+            <.dropdown_button phx-click="print"><.icon name="printer" /> Print</.dropdown_button>
+          </.dropdown>
           """
 
   example :links,
           "Links",
           "An item that goes somewhere is a link, so it can open in a new tab.",
           ~S"""
-            <.dropdown id="account" label="Priya Shah">
-              <.dropdown_link navigate="/components">All components</.dropdown_link>
-              <.dropdown_link href="https://hexdocs.pm/lantern_ui">HexDocs</.dropdown_link>
-              <.dropdown_separator />
-              <.dropdown_button phx-click="sign-out">Sign out</.dropdown_button>
-            </.dropdown>
+          <.dropdown id="account" label="Priya Shah">
+            <.dropdown_link navigate="/components">All components</.dropdown_link>
+            <.dropdown_link href="https://hexdocs.pm/lantern_ui">HexDocs</.dropdown_link>
+            <.dropdown_separator />
+            <.dropdown_button phx-click="sign-out">Sign out</.dropdown_button>
+          </.dropdown>
           """
 
   example :choice, "Pick a value", "Show the choice in the label and mark it in the list.", ~S"""

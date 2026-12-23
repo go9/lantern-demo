@@ -15,18 +15,24 @@ defmodule LanternDemoWeb.Examples.Stat do
           "With a trend",
           "Give the line a label, because a screen reader cannot see it.",
           ~S"""
-            <.stat_card
-              id="active-users"
-              label="Active users"
-              value="1,284"
-              subtitle="Up 6% on last week"
-              sparkline_series={[980, 1010, 1100, 1090, 1180, 1284]}
-              sparkline_label="Active users over six weeks, rising"
-            />
+          <.stat_card
+            id="active-users"
+            label="Active users"
+            value="1,284"
+            subtitle="Up 6% on last week"
+            sparkline_series={[980, 1010, 1100, 1090, 1180, 1284]}
+            sparkline_label="Active users over six weeks, rising"
+          />
           """
 
   example :link, "As a link", "The whole card leads to the details.", ~S"""
-  <.stat_card label="Failed deploys" value="2" tone="danger" subtitle="See the timeline" href="/components/timeline" />
+  <.stat_card
+    label="Failed deploys"
+    value="2"
+    tone="danger"
+    subtitle="See the timeline"
+    href="/components/timeline"
+  />
   """
 
   def init(socket), do: assign(socket, revenue: 860, orders: 21)

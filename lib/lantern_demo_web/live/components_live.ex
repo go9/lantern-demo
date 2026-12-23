@@ -12,6 +12,7 @@ defmodule LanternDemoWeb.ComponentsLive do
   # Examples that need two columns of the index. Together they fill every row of six.
   @wide ~w(input textarea slider date-picker data-table table sortable
            charts stat timeline log-view alert toast empty-state skeleton
+           diff-viewer settings split-pane
            modal alert-dialog sheet command popover tooltip app-shell accordion)
 
   def mount(_params, _session, socket), do: {:ok, socket}

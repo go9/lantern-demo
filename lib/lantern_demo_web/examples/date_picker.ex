@@ -5,7 +5,14 @@ defmodule LanternDemoWeb.Examples.DatePicker do
   example :date, "Date", "People can type the date or open the calendar.", ~S"""
   <form id="due-form" phx-submit="due">
     <.stack gap="sm">
-      <.date_picker id="due" name="due" label="Due date" value={@due} min="2026-12-01" week_start={1} />
+      <.date_picker
+        id="due"
+        name="due"
+        label="Due date"
+        value={@due}
+        min="2026-12-01"
+        week_start={1}
+      />
       <div><.button type="submit" size="sm">Save</.button></div>
     </.stack>
   </form>
@@ -16,21 +23,27 @@ defmodule LanternDemoWeb.Examples.DatePicker do
           "Period",
           "Two fields that belong together. The server checks their order when you submit.",
           ~S"""
-            <.form for={@period} id="period-form" phx-submit="period">
-              <.date_range_picker
-                id="period"
-                label="Report for"
-                start_field={@period[:from]}
-                end_field={@period[:to]}
-                week_start={1}
-              />
-              <.button type="submit" size="sm">Count the days</.button>
-            </.form>
-            <p>{@days}</p>
+          <.form for={@period} id="period-form" phx-submit="period">
+            <.date_range_picker
+              id="period"
+              label="Report for"
+              start_field={@period[:from]}
+              end_field={@period[:to]}
+              week_start={1}
+            />
+            <.button type="submit" size="sm">Count the days</.button>
+          </.form>
+          <p>{@days}</p>
           """
 
   example :time, "Date and time", "For moments such as a release or a call.", ~S"""
-  <.date_time_picker id="release" name="release" label="Release at" value={~N[2026-12-24 08:45:00]} week_start={1} />
+  <.date_time_picker
+    id="release"
+    name="release"
+    label="Release at"
+    value={~N[2026-12-24 08:45:00]}
+    week_start={1}
+  />
   """
 
   example :clock, "Time", "For something that happens every day.", ~S"""

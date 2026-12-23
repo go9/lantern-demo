@@ -9,16 +9,25 @@ defmodule LanternDemoWeb.Examples.Tabs do
           <.tabs id="ticket-tabs">
             <.tabs_list id="ticket-tabs-list" active_tab={@tab} variant="underline" aria-label="Ticket">
               <:tab name="activity" phx-click="tab" phx-value-tab="activity">Activity</:tab>
-              <:tab name="files" phx-click="tab" phx-value-tab="files">Files <.badge size="sm">2</.badge></:tab>
+              <:tab name="files" phx-click="tab" phx-value-tab="files">
+                Files
+                <.badge size="sm">2</.badge>
+              </:tab>
             </.tabs_list>
-            <.tabs_panel name="activity" active={@tab == "activity"}>Tom changed the status to Doing.</.tabs_panel>
+            <.tabs_panel name="activity" active={@tab == "activity"}>
+              Tom changed the status to Doing.
+            </.tabs_panel>
             <.tabs_panel name="files" active={@tab == "files"}>report-q4.pdf, logo.svg</.tabs_panel>
           </.tabs>
           """
 
   example :links, "In the address", "With patch, each tab is a link that people can share.", ~S"""
   <.tabs_list id="inbox-tabs" active_tab={@inbox} aria-label="Inbox">
-    <:tab :for={name <- ~w(open snoozed closed)} name={name} patch={"/components/tabs?inbox=#{name}"}>
+    <:tab
+      :for={name <- ~w(open snoozed closed)}
+      name={name}
+      patch={"/components/tabs?inbox=#{name}"}
+    >
       {String.capitalize(name)}
     </:tab>
   </.tabs_list>
@@ -26,9 +35,18 @@ defmodule LanternDemoWeb.Examples.Tabs do
 
   example :switch, "Choose a view", "Without panels, make it a radio group.", ~S"""
   <.tabs_list id="period" size="sm" active_tab={@period} role="radiogroup" aria-label="Period">
-    <:tab :for={period <- ~w(Day Week Month)} name={period} phx-click="period" phx-value-tab={period}>{period}</:tab>
+    <:tab
+      :for={period <- ~w(Day Week Month)}
+      name={period}
+      phx-click="period"
+      phx-value-tab={period}
+    >
+      {period}
+    </:tab>
   </.tabs_list>
-  <p>Orders this {String.downcase(@period)}: {%{"Day" => 21, "Week" => 148, "Month" => 573}[@period]}</p>
+  <p>
+    Orders this {String.downcase(@period)}: {%{"Day" => 21, "Week" => 148, "Month" => 573}[@period]}
+  </p>
   """
 
   @keyboard [

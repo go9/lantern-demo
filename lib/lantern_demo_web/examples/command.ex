@@ -11,7 +11,13 @@ defmodule LanternDemoWeb.Examples.Command do
           <.button phx-click={LanternUI.open_dialog("projects")}>
             Go to a project <.kbd keys={[:command, "J"]} size="xs" />
           </.button>
-          <.command id="projects" label="Go to a project" hotkey="j" on_search="find-project" on_select="go-to">
+          <.command
+            id="projects"
+            label="Go to a project"
+            hotkey="j"
+            on_search="find-project"
+            on_select="go-to"
+          >
             <.command_group :if={@projects != []} label="Projects">
               <.command_item :for={project <- @projects} value={project}>{project}</.command_item>
             </.command_group>

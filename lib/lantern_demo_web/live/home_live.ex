@@ -10,7 +10,7 @@ defmodule LanternDemoWeb.HomeLive do
 
   @template Path.join(__DIR__, "../examples/orders.html.heex")
   @external_resource @template
-  @source File.read!(@template)
+  @source @template |> File.read!() |> LanternDemoWeb.Site.Example.format()
 
   @board [
     {"next", "Next", ["Export to CSV", "Rate limits", "Invite by link"]},

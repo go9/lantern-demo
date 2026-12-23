@@ -6,9 +6,9 @@ defmodule LanternDemoWeb.Examples.Button do
           "Page actions",
           "One solid button for the main action. Everything else stays quieter.",
           ~S"""
-            <.button variant="ghost" phx-click="discard">Discard</.button>
-            <.button phx-click="save-draft">Save draft</.button>
-            <.button variant="solid" phx-click="publish">Publish</.button>
+          <.button variant="ghost" phx-click="discard">Discard</.button>
+          <.button phx-click="save-draft">Save draft</.button>
+          <.button variant="solid" phx-click="publish">Publish</.button>
           """
 
   example :variants, "Variants", "Six surfaces, from loudest to quietest.", ~S"""
@@ -24,11 +24,11 @@ defmodule LanternDemoWeb.Examples.Button do
           "Colors",
           "Color says what the action does, and works with every variant.",
           ~S"""
-            <.button variant="solid" color="primary" phx-click="send-invoice">Send invoice</.button>
-            <.button variant="solid" color="danger" phx-click="delete-account">Delete account</.button>
-            <.button variant="soft" color="success" phx-click="approve">Approve</.button>
-            <.button variant="soft" color="warning" phx-click="pause-billing">Pause billing</.button>
-            <.button variant="soft" color="danger" phx-click="remove">Remove</.button>
+          <.button variant="solid" color="primary" phx-click="send-invoice">Send invoice</.button>
+          <.button variant="solid" color="danger" phx-click="delete-account">Delete account</.button>
+          <.button variant="soft" color="success" phx-click="approve">Approve</.button>
+          <.button variant="soft" color="warning" phx-click="pause-billing">Pause billing</.button>
+          <.button variant="soft" color="danger" phx-click="remove">Remove</.button>
           """
 
   example :sizes, "Sizes", "Pick the size of the controls next to it.", ~S"""
@@ -43,14 +43,14 @@ defmodule LanternDemoWeb.Examples.Button do
           "Icons",
           "An icon-only button needs a label. It becomes the accessible name and the tooltip.",
           ~S"""
-            <.button phx-click="new-ticket"><.icon name="plus" /> New ticket</.button>
-            <.button phx-click="next">Next <.icon name="arrow-right" /></.button>
-            <.button size="icon" label="Filter" kbd="F" phx-click="filter">
-              <.icon name="funnel" />
-            </.button>
-            <.button size="icon" label="Delete" color="danger" variant="ghost" phx-click="delete-ticket">
-              <.icon name="trash" />
-            </.button>
+          <.button phx-click="new-ticket"><.icon name="plus" /> New ticket</.button>
+          <.button phx-click="next">Next <.icon name="arrow-right" /></.button>
+          <.button size="icon" label="Filter" kbd="F" phx-click="filter">
+            <.icon name="funnel" />
+          </.button>
+          <.button size="icon" label="Delete" color="danger" variant="ghost" phx-click="delete-ticket">
+            <.icon name="trash" />
+          </.button>
           """
 
   example :links, "Links", "Give it navigate, patch or href and it renders a link.", ~S"""
@@ -70,31 +70,31 @@ defmodule LanternDemoWeb.Examples.Button do
           "Pending",
           "The button locks itself while the server works. This one takes a second.",
           ~S"""
-            <form id="pending-form" phx-submit="save">
-              <.button type="submit" variant="solid" phx-disable-with="Saving…">
-                Save changes
-              </.button>
-            </form>
+          <form id="pending-form" phx-submit="save">
+            <.button type="submit" variant="solid" phx-disable-with="Saving…">
+              Save changes
+            </.button>
+          </form>
           """
 
   example :confirm,
           "Confirm",
           "Open an alert dialog before anything that cannot be undone.",
           ~S"""
-            <.button color="danger" phx-click={LanternUI.open_dialog("delete-draft")}>
-              Delete draft
-            </.button>
+          <.button color="danger" phx-click={LanternUI.open_dialog("delete-draft")}>
+            Delete draft
+          </.button>
 
-            <.alert_dialog id="delete-draft">
-              <:title>Delete this draft?</:title>
-              <:description>The draft and its comments are removed for everyone.</:description>
-              <:cancel>
-                <.button phx-click={LanternUI.close_dialog("delete-draft")}>Keep it</.button>
-              </:cancel>
-              <:action>
-                <.button variant="solid" color="danger" phx-click="delete">Delete draft</.button>
-              </:action>
-            </.alert_dialog>
+          <.alert_dialog id="delete-draft">
+            <:title>Delete this draft?</:title>
+            <:description>The draft and its comments are removed for everyone.</:description>
+            <:cancel>
+              <.button phx-click={LanternUI.close_dialog("delete-draft")}>Keep it</.button>
+            </:cancel>
+            <:action>
+              <.button variant="solid" color="danger" phx-click="delete">Delete draft</.button>
+            </:action>
+          </.alert_dialog>
           """
 
   @keyboard [

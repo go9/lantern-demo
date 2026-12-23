@@ -6,8 +6,17 @@ defmodule LanternDemoWeb.Examples.Pagination do
           "Pages",
           "You turn a page number into an address. The page change is a patch.",
           ~S"""
-            <.pagination id="tickets-pages" meta={@meta} patch_fn={&"/components/pagination?#{Plug.Conn.Query.encode(&1)}"} />
-            <p>Tickets {@meta.page_size * (@meta.current_page - 1) + 1} to {min(@meta.page_size * @meta.current_page, 248)}</p>
+          <.pagination
+            id="tickets-pages"
+            meta={@meta}
+            patch_fn={&"/components/pagination?#{Plug.Conn.Query.encode(&1)}"}
+          />
+          <p>
+            Tickets {@meta.page_size * (@meta.current_page - 1) + 1} to {min(
+              @meta.page_size * @meta.current_page,
+              248
+            )}
+          </p>
           """
 
   example :short, "Without the page size", "Hide the size when there is only one.", ~S"""

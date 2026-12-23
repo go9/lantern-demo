@@ -4,18 +4,41 @@ defmodule LanternDemoWeb.Examples.Slider do
 
   example :seats, "Pick a number", "The server hears about it when people let go.", ~S"""
   <form id="seats-form" phx-change="seats">
-    <.slider id="seats" name="seats" label="Seats" min={1} max={50} value={@seats} value_text="{value} seats" />
+    <.slider
+      id="seats"
+      name="seats"
+      label="Seats"
+      min={1}
+      max={50}
+      value={@seats}
+      value_text="{value} seats"
+    />
   </form>
   <p>{@seats} seats cost ${@seats * 12} per month.</p>
   """
 
   example :steps, "Steps", "Steps keep the value to amounts you can offer.", ~S"""
-  <.slider id="storage" name="storage" label="Storage" min={0} max={500} step={50} value={200} value_text="{value} GB" />
+  <.slider
+    id="storage"
+    name="storage"
+    label="Storage"
+    min={0}
+    max={500}
+    step={50}
+    value={200}
+    value_text="{value} GB"
+  />
   """
 
   example :states, "Error and disabled", "Say which values work.", ~S"""
   <.stack>
-    <.slider id="limit" name="limit" label="Spending limit" value={95} errors={["is above your plan's limit of 80"]} />
+    <.slider
+      id="limit"
+      name="limit"
+      label="Spending limit"
+      value={95}
+      errors={["is above your plan's limit of 80"]}
+    />
     <.slider id="share" name="share" label="Traffic to the new version" value={25} disabled />
   </.stack>
   """

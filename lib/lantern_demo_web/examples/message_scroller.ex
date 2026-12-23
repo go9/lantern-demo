@@ -8,12 +8,17 @@ defmodule LanternDemoWeb.Examples.MessageScroller do
           ~S"""
           <.message_scroller id="support" label="Support" style="height: 220px">
             <.message_scroller_item :for={{text, i} <- Enum.with_index(@messages)} id={"support-#{i}"}>
-              <.message align={if rem(i, 2) == 0, do: "start", else: "end"} tone={if rem(i, 2) == 0, do: "surface", else: "primary"}>
+              <.message
+                align={if rem(i, 2) == 0, do: "start", else: "end"}
+                tone={if rem(i, 2) == 0, do: "surface", else: "primary"}
+              >
                 {text}
               </.message>
             </.message_scroller_item>
           </.message_scroller>
-          <p><.button size="sm" phx-click="write" disabled={length(@messages) == 12}>Add a message</.button></p>
+          <p>
+            <.button size="sm" phx-click="write" disabled={length(@messages) == 12}>Add a message</.button>
+          </p>
           """
 
   example :top, "Start at the top", "For a transcript that people read from the start.", ~S"""

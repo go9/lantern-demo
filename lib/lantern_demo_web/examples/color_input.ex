@@ -10,7 +10,13 @@ defmodule LanternDemoWeb.Examples.ColorInput do
   """
 
   example :error, "Error", "Check the value on the server like any other field.", ~S"""
-  <.color_input id="accent" name="accent" label="Accent" value="#ffff00" errors={["is too light for white text"]} />
+  <.color_input
+    id="accent"
+    name="accent"
+    label="Accent"
+    value="#ffff00"
+    errors={["is too light for white text"]}
+  />
   """
 
   example :disabled, "Disabled", "Shows the color without letting people change it.", ~S"""

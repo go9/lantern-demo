@@ -13,14 +13,27 @@ defmodule LanternDemoWeb.Examples.DatetimeField do
   """
 
   example :time, "Time", "Set the precision to seconds when they matter.", ~S"""
-  <.datetime_field id="ran-for" name="ran_for" mode={:time} precision={:second} value="00:12:30" aria-label="Run time" />
+  <.datetime_field
+    id="ran-for"
+    name="ran_for"
+    mode={:time}
+    precision={:second}
+    value="00:12:30"
+    aria-label="Run time"
+  />
   """
 
   example :datetime,
           "Date and time",
           "Without a calendar. Use the date picker when people need to see the week.",
           ~S"""
-            <.datetime_field id="logged-at" name="logged_at" mode={:datetime} value="2026-12-24T08:45" aria-label="Logged at" />
+          <.datetime_field
+            id="logged-at"
+            name="logged_at"
+            mode={:datetime}
+            value="2026-12-24T08:45"
+            aria-label="Logged at"
+          />
           """
 
   @keyboard [

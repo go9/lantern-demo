@@ -10,7 +10,11 @@ defmodule LanternDemoWeb.Examples.Charts do
           "Over time",
           "The server draws the lines. Point at the chart or use the arrow keys to read a day.",
           ~S"""
-            <.time_series_chart id="orders-over-time" series={@series} aria_label="Orders and refunds per day" />
+          <.time_series_chart
+            id="orders-over-time"
+            series={@series}
+            aria_label="Orders and refunds per day"
+          />
           """
 
   example :bars, "Bars", "For amounts per day or month. Set the format to show units.", ~S"""
@@ -27,27 +31,40 @@ defmodule LanternDemoWeb.Examples.Charts do
           "In a card",
           "Put the number people look for in front of the chart, and the period next to it.",
           ~S"""
-            <.chart_card id="signups-card" title="Sign-ups" value={@total}>
-              <:range_controls>
-                <.tabs_list id="signups-range" size="sm" active_tab={@range} role="radiogroup" aria-label="Period">
-                  <:tab :for={range <- ~w(7 14)} name={range} phx-click="range" phx-value-tab={range}>{range} days</:tab>
-                </.tabs_list>
-              </:range_controls>
-              <.time_series_chart
-                id="signups-chart"
-                type={:area}
-                height={180}
-                series={@signups}
-                aria_label={"Sign-ups in the last #{@range} days"}
-              />
-            </.chart_card>
+          <.chart_card id="signups-card" title="Sign-ups" value={@total}>
+            <:range_controls>
+              <.tabs_list
+                id="signups-range"
+                size="sm"
+                active_tab={@range}
+                role="radiogroup"
+                aria-label="Period"
+              >
+                <:tab :for={range <- ~w(7 14)} name={range} phx-click="range" phx-value-tab={range}>
+                  {range} days
+                </:tab>
+              </.tabs_list>
+            </:range_controls>
+            <.time_series_chart
+              id="signups-chart"
+              type={:area}
+              height={180}
+              series={@signups}
+              aria_label={"Sign-ups in the last #{@range} days"}
+            />
+          </.chart_card>
           """
 
   example :spark,
           "Sparkline",
           "The shape of a trend, without axes. Say what it shows in the label.",
           ~S"""
-            <.sparkline id="load-spark" series={[8, 12, 9, 15, 14, 21, 18, 24]} height={48} aria_label="Load is rising" />
+          <.sparkline
+            id="load-spark"
+            series={[8, 12, 9, 15, 14, 21, 18, 24]}
+            height={48}
+            aria_label="Load is rising"
+          />
           """
 
   def init(socket) do

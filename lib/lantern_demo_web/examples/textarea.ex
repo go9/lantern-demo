@@ -6,16 +6,16 @@ defmodule LanternDemoWeb.Examples.Textarea do
           "With a limit",
           "Count on the server and say how much is left before it runs out.",
           ~S"""
-            <form id="note-form" phx-change="count">
-              <.textarea
-                id="note"
-                name="note"
-                label="Note for the team"
-                value={@note}
-                errors={if String.length(@note) > 120, do: ["is too long"], else: []}
-                help_text={"#{120 - String.length(@note)} characters left"}
-              />
-            </form>
+          <form id="note-form" phx-change="count">
+            <.textarea
+              id="note"
+              name="note"
+              label="Note for the team"
+              value={@note}
+              errors={if String.length(@note) > 120, do: ["is too long"], else: []}
+              help_text={"#{120 - String.length(@note)} characters left"}
+            />
+          </form>
           """
 
   example :rows, "Height", "Rows set the first height. People can drag the corner.", ~S"""
@@ -23,7 +23,14 @@ defmodule LanternDemoWeb.Examples.Textarea do
   """
 
   example :disabled, "Disabled", "The text stays readable but cannot change.", ~S"""
-  <.textarea id="closed" name="closed" label="Reason" value="Paid twice, one order refunded." rows={2} disabled />
+  <.textarea
+    id="closed"
+    name="closed"
+    label="Reason"
+    value="Paid twice, one order refunded."
+    rows={2}
+    disabled
+  />
   """
 
   def init(socket), do: assign(socket, note: "Customer asked for a call on Monday.")

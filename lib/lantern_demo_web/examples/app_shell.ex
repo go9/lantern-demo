@@ -12,7 +12,9 @@ defmodule LanternDemoWeb.Examples.AppShell do
             <:sidebar>
               <.nav_group label="Workspace">
                 <.nav_item
-                  :for={{page, icon} <- [{"Projects", "folder"}, {"Inbox", "inbox"}, {"Reports", "chart-bar"}]}
+                  :for={
+                    {page, icon} <- [{"Projects", "folder"}, {"Inbox", "inbox"}, {"Reports", "chart-bar"}]
+                  }
                   label={page}
                   icon={icon}
                   active={page == @page}

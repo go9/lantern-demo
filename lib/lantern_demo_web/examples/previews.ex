@@ -580,6 +580,47 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
+  def preview(%{of: "tree"} = assigns) do
+    ~H"""
+    <.tree :let={t} id="p-tree" label="Files" current_id="p-orders" expanded_ids={["p-lib"]}>
+      <.tree_item tree={t} id="p-lib" label="lib">
+        <.tree_item tree={t} id="p-orders" label="orders.ex" />
+        <.tree_item tree={t} id="p-refunds" label="refunds.ex" />
+      </.tree_item>
+      <.tree_item tree={t} id="p-mix" label="mix.exs" />
+    </.tree>
+    """
+  end
+
+  def preview(%{of: "split-pane"} = assigns) do
+    ~H"""
+    <.split_pane id="p-split" label="Width of the list">
+      <:primary><div class="pad">Tickets</div></:primary>
+      <:secondary><div class="pad">Export times out</div></:secondary>
+    </.split_pane>
+    """
+  end
+
+  def preview(%{of: "diff-viewer"} = assigns) do
+    ~H"""
+    <.diff_viewer
+      id="p-diff"
+      old={"region: frankfurt\nmachines: 2\nport: 4000"}
+      new={"region: frankfurt\nmachines: 3\nport: 4000"}
+    />
+    """
+  end
+
+  def preview(%{of: "settings"} = assigns) do
+    ~H"""
+    <.danger_zone>
+      <.danger_zone_item title="Delete the project" description="Its tickets are gone for good.">
+        <:action><.button variant="solid" color="danger">Delete</.button></:action>
+      </.danger_zone_item>
+    </.danger_zone>
+    """
+  end
+
   # Theme and icons
 
   def preview(%{of: "icon"} = assigns) do

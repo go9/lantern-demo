@@ -4,7 +4,11 @@ defmodule LanternDemoWeb.Examples.Card do
 
   example :basic, "Title, content and actions", "One card for one thing.", ~S"""
   <.card title="Website" description="Deployed 2 hours ago">
-    <:actions><.badge color={if @paused, do: "neutral", else: "success"}>{if @paused, do: "Paused", else: "Live"}</.badge></:actions>
+    <:actions>
+      <.badge color={if @paused, do: "neutral", else: "success"}>
+        {if @paused, do: "Paused", else: "Live"}
+      </.badge>
+    </:actions>
     1,284 people visited it today.
     <:footer>
       <.button size="sm" phx-click="pause">{if @paused, do: "Resume", else: "Pause"}</.button>
@@ -21,7 +25,11 @@ defmodule LanternDemoWeb.Examples.Card do
 
   example :grid, "In a grid", "The grid fits as many as there is room for.", ~S"""
   <.card_grid min="12rem">
-    <.card :for={{name, count} <- [{"Website", 12}, {"Mobile app", 7}, {"Billing", 3}]} title={name} icon="folder">
+    <.card
+      :for={{name, count} <- [{"Website", 12}, {"Mobile app", 7}, {"Billing", 3}]}
+      title={name}
+      icon="folder"
+    >
       {count} open tickets
     </.card>
   </.card_grid>

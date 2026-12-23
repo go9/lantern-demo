@@ -21,32 +21,38 @@ defmodule LanternDemoWeb.Examples.Autocomplete do
           "Search on the server",
           "The server gets what people type and sends the options back.",
           ~S"""
-            <.autocomplete
-              id="customer"
-              name="customer"
-              label="Customer"
-              options={@customers}
-              on_search="find-customer"
-              placeholder="Try “an”"
-              clearable
-            />
+          <.autocomplete
+            id="customer"
+            name="customer"
+            label="Customer"
+            options={@customers}
+            on_search="find-customer"
+            placeholder="Try “an”"
+            clearable
+          />
           """
 
   example :static,
           "Search in the browser",
           "Pass all options when there are few. No request is made.",
           ~S"""
-            <.autocomplete
-              id="assignee"
-              name="assignee"
-              label="Assignee"
-              options={[{"Priya Shah", 1}, {"Tom Becker", 2}, {"Lena Fischer", 3}]}
-              open_on_focus
-            />
+          <.autocomplete
+            id="assignee"
+            name="assignee"
+            label="Assignee"
+            options={[{"Priya Shah", 1}, {"Tom Becker", 2}, {"Lena Fischer", 3}]}
+            open_on_focus
+          />
           """
 
   example :empty, "Nothing found", "Use the empty slot to offer a way on.", ~S"""
-  <.autocomplete id="tag" name="tag" label="Tag" options={~w(billing design urgent)} placeholder="Type “legal”">
+  <.autocomplete
+    id="tag"
+    name="tag"
+    label="Tag"
+    options={~w(billing design urgent)}
+    placeholder="Type “legal”"
+  >
     <:empty_state>
       <p class="pad">No such tag. <.button size="sm" phx-click="create-tag">Create it</.button></p>
     </:empty_state>

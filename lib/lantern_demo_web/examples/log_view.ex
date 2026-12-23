@@ -15,7 +15,9 @@ defmodule LanternDemoWeb.Examples.LogView do
       Could not send the receipt
       <:detail>connection refused: smtp.example.com:587</:detail>
     </.log_line>
-    <.log_line at="14:02:14" channel="mail" severity={:success} meta="96 ms">Receipt sent</.log_line>
+    <.log_line at="14:02:14" channel="mail" severity={:success} meta="96 ms">
+      Receipt sent
+    </.log_line>
   </.log_view>
   """
 
@@ -23,11 +25,11 @@ defmodule LanternDemoWeb.Examples.LogView do
           "Long lines",
           "A long line scrolls inside the view. Set wrap to break it instead.",
           ~S"""
-            <.log_view id="build-log" label="build" wrap>
-              <.log_line at="14:00:51">
-                docker build --pull --platform linux/amd64 --build-arg VERSION=4f1c2ab --tag registry.example.com/web:4f1c2ab --file Dockerfile .
-              </.log_line>
-            </.log_view>
+          <.log_view id="build-log" label="build" wrap>
+            <.log_line at="14:00:51">
+              docker build --pull --platform linux/amd64 --build-arg VERSION=4f1c2ab --tag registry.example.com/web:4f1c2ab --file Dockerfile .
+            </.log_line>
+          </.log_view>
           """
 
   def init(socket) do

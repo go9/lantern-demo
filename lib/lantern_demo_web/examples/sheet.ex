@@ -8,7 +8,13 @@ defmodule LanternDemoWeb.Examples.Sheet do
   <.sheet id="filters" title="Filters">
     <form id="filters-form" phx-change="filter">
       <.stack gap="sm">
-        <.checkbox :for={s <- ~w(open closed)} id={"show-#{s}"} name={s} label={String.capitalize(s)} checked={s in @show} />
+        <.checkbox
+          :for={s <- ~w(open closed)}
+          id={"show-#{s}"}
+          name={s}
+          label={String.capitalize(s)}
+          checked={s in @show}
+        />
       </.stack>
     </form>
     <:footer><.button phx-click={LanternUI.close_dialog("filters")}>Done</.button></:footer>
@@ -27,7 +33,12 @@ defmodule LanternDemoWeb.Examples.Sheet do
 
   example :sides, "Other sides", "Left for navigation, bottom for actions on a phone.", ~S"""
   <.button :for={side <- ~w(left top bottom)} phx-click={LanternUI.open_dialog("sheet-#{side}")}>{side}</.button>
-  <.sheet :for={side <- ~w(left top bottom)} id={"sheet-#{side}"} title={"From the #{side}"} placement={side}>
+  <.sheet
+    :for={side <- ~w(left top bottom)}
+    id={"sheet-#{side}"}
+    title={"From the #{side}"}
+    placement={side}
+  >
     Press Escape to close it.
   </.sheet>
   """

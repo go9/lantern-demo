@@ -37,7 +37,9 @@ defmodule LanternDemoWeb.Examples.Theme do
           ~S"""
           <div data-lantern-theme="shadcn">
             <.card title="Website">
-              <:actions><.badge color="accent">New</.badge></:actions>
+              <:actions>
+                <.badge color="accent">New</.badge>
+              </:actions>
               <.button variant="solid" phx-click="open-project">Open</.button>
             </.card>
           </div>

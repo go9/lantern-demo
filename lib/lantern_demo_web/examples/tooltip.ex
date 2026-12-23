@@ -12,7 +12,12 @@ defmodule LanternDemoWeb.Examples.Tooltip do
           """
 
   example :sides, "Sides", "Pick the side where nothing important is covered.", ~S"""
-  <.tooltip :for={side <- ~w(top right bottom left)} id={"tip-#{side}"} value={"On the #{side}"} placement={side}>
+  <.tooltip
+    :for={side <- ~w(top right bottom left)}
+    id={"tip-#{side}"}
+    value={"On the #{side}"}
+    placement={side}
+  >
     <.button phx-click={side}>{side}</.button>
   </.tooltip>
   """

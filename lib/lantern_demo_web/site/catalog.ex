@@ -51,6 +51,8 @@ defmodule LanternDemoWeb.Site.Catalog do
        {C.ListRow, "List row", "One dense, clickable line in a list.", "item inbox issue row"},
        {C.DescriptionList, "Description list", "Labels and values for one record.",
         "details properties key value show page"},
+       {C.Tree, "Tree", "Items inside items, such as files in folders.",
+        "folders files nested hierarchy navigation outline"},
        {C.Pagination, "Pagination", "Move through pages of results.", "pager next previous page"}
      ]},
     {"Charts and activity",
@@ -62,6 +64,8 @@ defmodule LanternDemoWeb.Site.Catalog do
         "history activity feed log steps"},
        {C.LogView, "Log view", "Timestamped log lines with a severity.",
         "logs console terminal output"},
+       {C.DiffViewer, "Diff viewer", "What changed between two texts.",
+        "compare changes code revision version"},
        {C.Progress, "Progress", "How much of a task is done, as a bar or ring.",
         "bar ring percent loading completion meter gauge usage quota"}
      ]},
@@ -100,6 +104,10 @@ defmodule LanternDemoWeb.Site.Catalog do
      [
        {C.Layout, "App shell", "Top bar, sidebar and page header around an app.",
         "layout sidebar navigation header page stack"},
+       {C.Settings, "Settings", "A page of forms that save on their own, and a danger zone.",
+        "preferences account options danger zone form page"},
+       {C.SplitPane, "Split pane", "Two columns that people can resize.",
+        "resizable columns panels master detail divider"},
        {C.Tabs, "Tabs", "Switch between views of the same thing.",
         "segmented control pills views"},
        {C.Breadcrumb, "Breadcrumb", "The path from the top of the app to this page.",
@@ -151,7 +159,7 @@ defmodule LanternDemoWeb.Site.Catalog do
 
   # Functions the library will fold into another one or remove. New code should not learn them.
   @leaving ~w(dropdown_custom line_chart area_chart bar_chart chart_settings page_header
-              state_glyph run_glyph sync_glyph source_glyph)a
+              state_glyph run_glyph sync_glyph source_glyph form_actions form_group)a
 
   @doc "All components, by name."
   def all, do: Enum.sort_by(entries(), & &1.name)

@@ -3,20 +3,33 @@ defmodule LanternDemoWeb.Examples.Breadcrumb do
   use LanternDemoWeb.Site.Example
 
   example :items, "Path", "The last step is the page people are on, so it is not a link.", ~S"""
-  <.breadcrumb home="/" items={[%{label: "Components", path: "/components"}, %{label: "Breadcrumb", path: nil}]} />
+  <.breadcrumb
+    home="/"
+    items={[%{label: "Components", path: "/components"}, %{label: "Breadcrumb", path: nil}]}
+  />
   """
 
   example :slots, "Folders", "Use the item slot when a step runs an event.", ~S"""
   <.breadcrumb aria_label="Folder">
-    <:item :for={{name, depth} <- Enum.with_index(@path, 1)} current={depth == length(@path)} phx-click="open" phx-value-prefix={depth}>
+    <:item
+      :for={{name, depth} <- Enum.with_index(@path, 1)}
+      current={depth == length(@path)}
+      phx-click="open"
+      phx-value-prefix={depth}
+    >
       {name}
     </:item>
   </.breadcrumb>
-  <p><.button size="sm" phx-click="deeper" disabled={length(@path) == 4}>Open the next folder</.button></p>
+  <p>
+    <.button size="sm" phx-click="deeper" disabled={length(@path) == 4}>Open the next folder</.button>
+  </p>
   """
 
   example :separator, "Separator", "Change the sign between the steps.", ~S"""
-  <.breadcrumb separator="/" items={[%{label: "acme", path: "/components"}, %{label: "website", path: nil}]} />
+  <.breadcrumb
+    separator="/"
+    items={[%{label: "acme", path: "/components"}, %{label: "website", path: nil}]}
+  />
   """
 
   @folders ["Files", "Invoices", "2026", "December"]

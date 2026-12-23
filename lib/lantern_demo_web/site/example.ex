@@ -44,11 +44,15 @@ defmodule LanternDemoWeb.Site.Example do
         name: unquote(name),
         title: unquote(title),
         about: unquote(about),
-        source: unquote(source)
+        source: unquote(format(source))
       }
       def example(unquote(name), var!(assigns)), do: unquote(template)
     end
   end
+
+  @doc "The template as `mix format` writes it."
+  def format(source),
+    do: source |> Phoenix.LiveView.HTMLFormatter.format([]) |> String.trim()
 
   defmacro __before_compile__(_env) do
     quote do

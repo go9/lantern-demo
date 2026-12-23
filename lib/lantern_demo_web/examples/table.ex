@@ -13,7 +13,9 @@ defmodule LanternDemoWeb.Examples.Table do
       <.table_row :for={{service, version, color, status} <- @services}>
         <:cell>{service}</:cell>
         <:cell><code>{version}</code></:cell>
-        <:cell><.badge color={color}>{status}</.badge></:cell>
+        <:cell>
+          <.badge color={color}>{status}</.badge>
+        </:cell>
       </.table_row>
     </.table_body>
   </.table>
@@ -27,7 +29,10 @@ defmodule LanternDemoWeb.Examples.Table do
       <:col><span class="lui-sr-only">Action</span></:col>
     </.table_head>
     <.table_body>
-      <.table_row :for={{region, time} <- [{"Frankfurt", "18 ms"}, {"Paris", "24 ms"}, {"London", "31 ms"}]} selected={region == @region}>
+      <.table_row
+        :for={{region, time} <- [{"Frankfurt", "18 ms"}, {"Paris", "24 ms"}, {"London", "31 ms"}]}
+        selected={region == @region}
+      >
         <:cell>{region}</:cell>
         <:cell>{time}</:cell>
         <:cell>
@@ -48,7 +53,13 @@ defmodule LanternDemoWeb.Examples.Table do
       <:col class="number">Per month</:col>
     </.table_head>
     <.table_body>
-      <.table_row :for={{plan, seats, price} <- [{"Free", 3, "$0"}, {"Team", 20, "$240"}, {"Business", 150, "$2,100"}]}>
+      <.table_row :for={
+        {plan, seats, price} <- [
+          {"Free", 3, "$0"},
+          {"Team", 20, "$240"},
+          {"Business", 150, "$2,100"}
+        ]
+      }>
         <:cell>{plan}</:cell>
         <:cell class="number">{seats}</:cell>
         <:cell class="number">{price}</:cell>

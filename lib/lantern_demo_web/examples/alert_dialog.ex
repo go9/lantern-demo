@@ -12,8 +12,12 @@ defmodule LanternDemoWeb.Examples.AlertDialog do
           <.alert_dialog id="delete-project">
             <:title>Delete Website?</:title>
             <:description>Its 12 tickets are deleted too. This cannot be undone.</:description>
-            <:cancel><.button phx-click={LanternUI.close_dialog("delete-project")}>Keep it</.button></:cancel>
-            <:action><.button variant="solid" color="danger" phx-click="delete-project">Delete</.button></:action>
+            <:cancel>
+              <.button phx-click={LanternUI.close_dialog("delete-project")}>Keep it</.button>
+            </:cancel>
+            <:action>
+              <.button variant="solid" color="danger" phx-click="delete-project">Delete</.button>
+            </:action>
           </.alert_dialog>
           """
 
@@ -26,7 +30,9 @@ defmodule LanternDemoWeb.Examples.AlertDialog do
             <:title>You are the last admin</:title>
             <:description>Make someone else an admin first.</:description>
             <:cancel><.button phx-click={LanternUI.close_dialog("last-admin")}>Stay</.button></:cancel>
-            <:action><.button variant="solid" navigate="/components/radio">Choose an admin</.button></:action>
+            <:action>
+              <.button variant="solid" navigate="/components/radio">Choose an admin</.button>
+            </:action>
           </.alert_dialog>
           """
 

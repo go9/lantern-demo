@@ -35,11 +35,15 @@ defmodule LanternDemoWeb.Examples.Accordion do
           <.accordion id="checkout">
             <.accordion_item id="checkout-address" expanded>
               <:header>1. Address</:header>
-              <:panel><.button size="sm" phx-click="step" phx-value-section="payment">Use this address</.button></:panel>
+              <:panel>
+                <.button size="sm" phx-click="step" phx-value-section="payment">Use this address</.button>
+              </:panel>
             </.accordion_item>
             <.accordion_item id="checkout-payment">
               <:header>2. Payment</:header>
-              <:panel><.button size="sm" phx-click="step" phx-value-section="address">Back to the address</.button></:panel>
+              <:panel>
+                <.button size="sm" phx-click="step" phx-value-section="address">Back to the address</.button>
+              </:panel>
             </.accordion_item>
           </.accordion>
           """
