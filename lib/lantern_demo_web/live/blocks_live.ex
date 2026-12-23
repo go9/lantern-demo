@@ -400,7 +400,7 @@ defmodule LanternDemoWeb.BlocksLive do
     </.app_shell>
     <style>
       .blocks-topbar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center;
-        gap: 0.75rem; margin: 0 -1.5rem 1.25rem; padding: 0.5rem 1.5rem;
+        gap: 0.75rem; margin: 0 calc(-1 * var(--lui-page-gutter)) 1.25rem; padding: 0.5rem var(--lui-page-gutter);
         background: var(--lantern-surface); border-bottom: 1px solid var(--lantern-border); }
       .blocks-topbar-back { font-size: 0.82rem; font-weight: 600; text-decoration: none;
         color: var(--lantern-fg-muted); }
@@ -412,7 +412,7 @@ defmodule LanternDemoWeb.BlocksLive do
 
   def render(assigns) do
     ~H"""
-    <Shell.shell current={"/blocks/#{@block}"} open_groups={@open_groups}>
+    <Shell.shell current={"/blocks/#{@block}"}>
       <.toast_group id="blocks-toasts" flash={@flash} />
       <h1 :if={@block in ["list", "form"]} class="lui-sr-only">{Map.fetch!(@labels, @block)} block</h1>
       <article :if={@block == "dashboard"}>
