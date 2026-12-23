@@ -5,50 +5,53 @@ defmodule LanternDemoWeb.HomeLive do
   import LanternDemoWeb.Site.Code
   import LanternDemoWeb.Site.Shell
 
-  alias LanternDemoWeb.Examples.{Harbour, Previews}
+  alias LanternDemoWeb.Examples.{Orders, Previews}
   alias LanternDemoWeb.Site.Catalog
 
-  @template Path.join(__DIR__, "../examples/harbour.html.heex")
+  @template Path.join(__DIR__, "../examples/orders.html.heex")
   @external_resource @template
   @source File.read!(@template)
 
   @board [
-    {"next", "Next", ["Order lamp oil", "Chart the new buoy", "Call the harbour master"]},
-    {"doing", "Doing", ["Survey Long Ledge", "Train the new keeper"]},
-    {"done", "Done", ["Renew radio licence"]}
+    {"next", "Next", ["Export to CSV", "Rate limits", "Invite by link"]},
+    {"doing", "Doing", ["Refund retries", "New checkout page"]},
+    {"done", "Done", ["Dark mode"]}
   ]
 
   def mount(_params, _session, socket),
     do: {:ok, assign(socket, source: @source, board: @board, moved: nil)}
 
-  def handle_params(params, _uri, socket), do: {:noreply, assign(socket, light: params["light"])}
+  def handle_params(params, _uri, socket), do: {:noreply, assign(socket, order: params["order"])}
 
   def handle_event("drop", %{"ids" => ids, "to" => to, "before_id" => before}, socket),
-    do: {:noreply, update(socket, :board, &put_jobs(&1, ids, to, before))}
+    do: {:noreply, update(socket, :board, &put_tickets(&1, ids, to, before))}
 
-  def handle_event("move", %{"job" => job}, socket) do
-    to = if job in elem(hd(socket.assigns.board), 2), do: "doing", else: "done"
-    {:noreply, socket |> assign(moved: job) |> update(:board, &put_jobs(&1, [job], to, nil))}
+  def handle_event("move", %{"ticket" => ticket}, socket) do
+    to = if ticket in elem(hd(socket.assigns.board), 2), do: "doing", else: "done"
+
+    {:noreply,
+     socket |> assign(moved: ticket) |> update(:board, &put_tickets(&1, [ticket], to, nil))}
   end
 
-  defp put_jobs(board, ids, to, before) do
-    ids = for {_, _, jobs} <- board, job <- jobs, job in ids, do: job
+  defp put_tickets(board, ids, to, before) do
+    ids = for {_, _, tickets} <- board, ticket <- tickets, ticket in ids, do: ticket
 
-    for {key, title, jobs} <- board do
-      {ahead, rest} = Enum.split_while(jobs, &(&1 != before))
-      jobs = if key == to, do: (ahead -- ids) ++ ids ++ (rest -- ids), else: jobs -- ids
-      {key, title, jobs}
+    for {key, title, tickets} <- board do
+      {ahead, rest} = Enum.split_while(tickets, &(&1 != before))
+      tickets = if key == to, do: (ahead -- ids) ++ ids ++ (rest -- ids), else: tickets -- ids
+      {key, title, tickets}
     end
   end
 
   def render(assigns) do
     ~H"""
-    <.shell current="/" nav={false}>
+    <.landing>
       <section class="intro">
         <h1>Phoenix LiveView components for software people work in all day</h1>
         <div class="install">
           <code id="install">{~S({:lantern_ui, "~> 0.10"})}</code>
           <.copy id="install" />
+          <.link href="/docs/getting-started/installation">Installation guide</.link>
         </div>
         <p>
           Works without Tailwind, draws charts on the server, and starts at about 31 KB of compressed JavaScript.
@@ -57,18 +60,17 @@ defmodule LanternDemoWeb.HomeLive do
 
       <section class="show">
         <p>
-          Six harbour lights run on batteries. Change a setting and the forecast is worked out again on the
-          server, in Elixir.
+          An orders page made of these components. Ship an order or refund one: the server updates the numbers and draws the chart again.
         </p>
-        <.live_component module={Harbour} id="harbour" light={@light} />
+        <.live_component module={Orders} id="orders" order={@order} />
         <details>
           <summary>The template for this screen, {length(String.split(@source, "\n", trim: true))} lines</summary>
-          <.code id="harbour-code" source={@source} />
+          <.code id="orders-code" source={@source} />
         </details>
       </section>
 
       <section class="gallery" aria-labelledby="gallery">
-        <h2 id="gallery">Drag a job, pick a day, open a question</h2>
+        <h2 id="gallery">Drag a ticket, pick a day, open a question</h2>
 
         <.piece of="table" />
         <.piece of="calendar" />
@@ -91,7 +93,7 @@ defmodule LanternDemoWeb.HomeLive do
 
         <p><.link navigate="/components">See all {length(Catalog.all())} components</.link></p>
       </section>
-    </.shell>
+    </.landing>
     """
   end
 

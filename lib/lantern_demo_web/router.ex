@@ -13,6 +13,8 @@ defmodule LanternDemoWeb.Router do
     plug(:put_secure_browser_headers)
   end
 
+  @nav_session {LanternDemoWeb.Site.Shell, :session, []}
+
   pipeline(:site, do: plug(:assign, frame: :site))
   pipeline(:legacy, do: plug(:assign, frame: :legacy))
 
@@ -44,7 +46,7 @@ defmodule LanternDemoWeb.Router do
   scope "/", LanternDemoWeb do
     pipe_through([:browser, :site])
 
-    live_session :site do
+    live_session :site, session: @nav_session, on_mount: LanternDemoWeb.Site.Shell do
       live("/", HomeLive)
       live("/components", ComponentsLive, :index)
       live("/components/:slug", ComponentsLive, :show)
@@ -55,7 +57,7 @@ defmodule LanternDemoWeb.Router do
   scope "/", LanternDemoWeb do
     pipe_through([:browser, :legacy])
 
-    live_session :legacy do
+    live_session :legacy, session: @nav_session, on_mount: LanternDemoWeb.Site.Shell do
       live("/db", DemoLive)
       live("/storage", S3DemoLive)
       live("/livecode", LiveCodeDemoLive)

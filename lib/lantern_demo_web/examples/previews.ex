@@ -20,12 +20,12 @@ defmodule LanternDemoWeb.Examples.Previews do
   attr :of, :string, required: true, doc: "Slug of the component."
 
   attr :board, :list,
-    default: [{"next", "Next", ["Clean lens", "Test horn"]}, {"done", "Done", ["Refuel"]}],
-    doc: "Columns of the sortable board: `{key, title, jobs}`."
+    default: [{"next", "Next", ["Export to CSV", "Rate limits"]}, {"done", "Done", ["Dark mode"]}],
+    doc: "Columns of the sortable board: `{key, title, tickets}`."
 
   attr :moved, :string,
     default: nil,
-    doc: "The job that just moved by button. It takes the focus."
+    doc: "The ticket that just moved by button. It takes the focus."
 
   def preview(assigns)
 
@@ -54,7 +54,7 @@ defmodule LanternDemoWeb.Examples.Previews do
 
   def preview(%{of: "menu"} = assigns) do
     ~H"""
-    <.menubar id="p-menu" label="Chart">
+    <.menubar id="p-menu" label="Document">
       <.menubar_menu id="p-menu-file" label="File">
         <.menu_item>Open</.menu_item>
       </.menubar_menu>
@@ -83,10 +83,10 @@ defmodule LanternDemoWeb.Examples.Previews do
   def preview(%{of: "command"} = assigns) do
     ~H"""
     <.command id="p-command" placeholder="Search…" open>
-      <.command_group label="Lights">
-        <.command_item value="gull-rock">Gull Rock</.command_item>
-        <.command_item value="long-ledge">Long Ledge</.command_item>
-        <.command_item value="tern-head">Tern Head</.command_item>
+      <.command_group label="Projects">
+        <.command_item value="website">Website</.command_item>
+        <.command_item value="mobile">Mobile app</.command_item>
+        <.command_item value="billing">Billing</.command_item>
       </.command_group>
     </.command>
     """
@@ -104,19 +104,19 @@ defmodule LanternDemoWeb.Examples.Previews do
 
   def preview(%{of: "input"} = assigns) do
     ~H"""
-    <.input id="p-input" name="p-input" label="Light name" value="Gull Rock" help_text="As printed on the chart" />
+    <.input id="p-input" name="p-input" label="Project name" value="Website" help_text="Shown on every invoice" />
     """
   end
 
   def preview(%{of: "textarea"} = assigns) do
     ~H"""
-    <.textarea id="p-textarea" name="p-textarea" label="Notes" rows={3} value="Lens cleaned, gasket still tight." />
+    <.textarea id="p-textarea" name="p-textarea" label="Notes" rows={3} value="Customer asked for a call on Monday." />
     """
   end
 
   def preview(%{of: "select"} = assigns) do
     ~H"""
-    <.select id="p-select" name="p-select" label="Rhythm" options={~w(Flashing Isophase Fixed)} value="Flashing" />
+    <.select id="p-select" name="p-select" label="Role" options={~w(Admin Member Viewer)} value="Member" />
     """
   end
 
@@ -125,8 +125,8 @@ defmodule LanternDemoWeb.Examples.Previews do
     <.autocomplete
       id="p-autocomplete"
       name="p-autocomplete"
-      label="Harbour"
-      options={["Port Elia", "Saltmarsh"]}
+      label="Assignee"
+      options={["Priya Shah", "Tom Becker"]}
       placeholder="Type to search"
     />
     """
@@ -135,17 +135,17 @@ defmodule LanternDemoWeb.Examples.Previews do
   def preview(%{of: "checkbox"} = assigns) do
     ~H"""
     <.stack gap="sm">
-      <.checkbox id="p-checkbox-1" name="p-checkbox-1" label="Fog horn" checked />
-      <.checkbox id="p-checkbox-2" name="p-checkbox-2" label="Radar beacon" />
+      <.checkbox id="p-checkbox-1" name="p-checkbox-1" label="Email me" checked />
+      <.checkbox id="p-checkbox-2" name="p-checkbox-2" label="Send a weekly report" />
     </.stack>
     """
   end
 
   def preview(%{of: "radio"} = assigns) do
     ~H"""
-    <.radio id="p-radio" name="p-radio" label="Power" value="solar">
-      <:radio value="solar" label="Solar" />
-      <:radio value="mains" label="Mains" />
+    <.radio id="p-radio" name="p-radio" label="Billing" value="monthly">
+      <:radio value="monthly" label="Monthly" />
+      <:radio value="yearly" label="Yearly" />
     </.radio>
     """
   end
@@ -153,21 +153,21 @@ defmodule LanternDemoWeb.Examples.Previews do
   def preview(%{of: "switch"} = assigns) do
     ~H"""
     <.stack gap="sm">
-      <.switch id="p-switch-1" name="p-switch-1" label="Lamp" checked />
-      <.switch id="p-switch-2" name="p-switch-2" label="Horn" />
+      <.switch id="p-switch-1" name="p-switch-1" label="Two-factor sign-in" checked />
+      <.switch id="p-switch-2" name="p-switch-2" label="Public profile" />
     </.stack>
     """
   end
 
   def preview(%{of: "slider"} = assigns) do
     ~H"""
-    <.slider id="p-slider" name="p-slider" label="Brightness" value={65} value_text="65%" />
+    <.slider id="p-slider" name="p-slider" label="Storage limit" value={65} value_text="65%" />
     """
   end
 
   def preview(%{of: "color-input"} = assigns) do
     ~H"""
-    <.color_input id="p-color" name="p-color" label="Lens color" value="#b3126d" />
+    <.color_input id="p-color" name="p-color" label="Brand color" value="#e8590c" />
     """
   end
 
@@ -181,7 +181,7 @@ defmodule LanternDemoWeb.Examples.Previews do
 
   def preview(%{of: "date-picker"} = assigns) do
     ~H"""
-    <.date_picker id="p-date-picker" name="p-date-picker" label="Next visit" value={~D[2026-12-24]} />
+    <.date_picker id="p-date-picker" name="p-date-picker" label="Due date" value={~D[2026-12-24]} />
     """
   end
 
@@ -203,12 +203,12 @@ defmodule LanternDemoWeb.Examples.Previews do
     assigns =
       assign(assigns,
         rows: [
-          %{id: 1, light: "Tern Head", job: "Replace gasket"},
-          %{id: 2, light: "Gull Rock", job: "Clean lens"},
-          %{id: 3, light: "North Mole", job: "Test horn"}
+          %{id: 1, name: "Tom Becker", role: "Member"},
+          %{id: 2, name: "Priya Shah", role: "Admin"},
+          %{id: 3, name: "Lena Fischer", role: "Viewer"}
         ],
         meta: %{
-          flop: %{page_size: 10, order_by: ["light"], order_directions: ["desc"]},
+          flop: %{page_size: 10, order_by: ["name"], order_directions: ["desc"]},
           params: %{},
           current_page: 1,
           total_pages: 1,
@@ -219,8 +219,8 @@ defmodule LanternDemoWeb.Examples.Previews do
 
     ~H"""
     <.data_table id="p-data-table" rows={@rows} meta={@meta} path="/" pagination={false} selected_ids={[2]}>
-      <:col :let={row} label="Light" field={:light} sortable>{row.light}</:col>
-      <:col :let={row} label="Job" field={:job} sortable>{row.job}</:col>
+      <:col :let={row} label="Name" field={:name} sortable>{row.name}</:col>
+      <:col :let={row} label="Role" field={:role} sortable>{row.role}</:col>
     </.data_table>
     """
   end
@@ -229,26 +229,26 @@ defmodule LanternDemoWeb.Examples.Previews do
     ~H"""
     <.table>
       <.table_head>
-        <:col>Job</:col>
-        <:col class="roomy">Light</:col>
-        <:col class="roomy">Keeper</:col>
-        <:col>Due</:col>
+        <:col>Service</:col>
+        <:col class="roomy">Change</:col>
+        <:col class="roomy">By</:col>
+        <:col>When</:col>
         <:col>Status</:col>
       </.table_head>
       <.table_body>
         <.table_row :for={
-          {job, light, keeper, due, color, status} <- [
-            {"Fit second battery", "Kestrel Point", "Jonas Thiel", "Today", "warning", "Under way"},
-            {"Replace door gasket", "Tern Head", "Mina Oduya", "24 Dec", "neutral", "Open"},
-            {"Test the fog horn", "North Mole", "Ada Kerr", "28 Dec", "neutral", "Open"},
-            {"Refuel the generator", "Long Ledge", "Ada Kerr", "30 Dec", "neutral", "Open"},
-            {"Clean the lens", "Gull Rock", "Mina Oduya", "19 Dec", "success", "Done"}
+          {service, change, by, at, color, status} <- [
+            {"web", "New checkout page", "Priya Shah", "14:20", "info", "Deploying"},
+            {"api", "Retry failed refunds", "Tom Becker", "13:41", "success", "Live"},
+            {"worker", "Faster CSV export", "Lena Fischer", "11:06", "success", "Live"},
+            {"api", "Rate limit per token", "Tom Becker", "10:32", "danger", "Failed"},
+            {"web", "Dark mode for emails", "Priya Shah", "09:15", "success", "Live"}
           ]
         }>
-          <:cell>{job}</:cell>
-          <:cell class="roomy">{light}</:cell>
-          <:cell class="roomy">{keeper}</:cell>
-          <:cell>{due}</:cell>
+          <:cell>{service}</:cell>
+          <:cell class="roomy">{change}</:cell>
+          <:cell class="roomy">{by}</:cell>
+          <:cell>{at}</:cell>
           <:cell><.badge color={color}>{status}</.badge></:cell>
         </.table_row>
       </.table_body>
@@ -258,11 +258,11 @@ defmodule LanternDemoWeb.Examples.Previews do
 
   def preview(%{of: "list-row"} = assigns) do
     ~H"""
-    <.list_row identifier="HL-41" title="Replace gasket">
+    <.list_row identifier="#241" title="Export times out">
       <:leading><.status_glyph status="in_progress" /></:leading>
       <:trailing>24 Dec</:trailing>
     </.list_row>
-    <.list_row identifier="HL-38" title="Clean lens">
+    <.list_row identifier="#238" title="Fix login redirect">
       <:leading><.status_glyph status="done" /></:leading>
       <:trailing>19 Dec</:trailing>
     </.list_row>
@@ -272,8 +272,8 @@ defmodule LanternDemoWeb.Examples.Previews do
   def preview(%{of: "resource-list"} = assigns) do
     ~H"""
     <.resource_list>
-      <.resource_list_item title="gull-rock" subtitle="Lit, 78% charged" />
-      <.resource_list_item title="tern-head" subtitle="Lit, 88% charged" />
+      <.resource_list_item title="api" subtitle="3 machines, healthy" />
+      <.resource_list_item title="web" subtitle="2 machines, healthy" />
     </.resource_list>
     """
   end
@@ -281,20 +281,20 @@ defmodule LanternDemoWeb.Examples.Previews do
   def preview(%{of: "description-list"} = assigns) do
     ~H"""
     <.description_list columns={1} layout="inline">
-      <:item label="Built">1871</:item>
-      <:item label="Height">31 m</:item>
-      <:item label="Range">18 nm</:item>
+      <:item label="Plan">Team</:item>
+      <:item label="Seats">12</:item>
+      <:item label="Renews">1 March</:item>
     </.description_list>
     """
   end
 
   def preview(%{of: "inspector"} = assigns) do
     ~H"""
-    <.inspector aria-label="Gull Rock">
-      <.inspector_section title="Light">
+    <.inspector aria-label="Ticket">
+      <.inspector_section title="Ticket">
         <.description_list layout="dense">
-          <:item label="Status"><.badge color="success">Lit</.badge></:item>
-          <:item label="Keeper">M. Oduya</:item>
+          <:item label="Status"><.badge color="success">Done</.badge></:item>
+          <:item label="Owner">Priya Shah</:item>
         </.description_list>
       </.inspector_section>
     </.inspector>
@@ -304,27 +304,27 @@ defmodule LanternDemoWeb.Examples.Previews do
   def preview(%{of: "sortable"} = assigns) do
     ~H"""
     <div class="board">
-      <section :for={{key, title, jobs} <- @board} aria-label={title}>
+      <section :for={{key, title, tickets} <- @board} aria-label={title}>
         <h4>{title}</h4>
         <.sortable id={"board-#{key}"} key={key} group="board" event="drop" reorder>
           <ul>
             <li
-              :for={job <- jobs}
-              id={"job-#{key}-#{:erlang.phash2(job)}"}
+              :for={ticket <- tickets}
+              id={"ticket-#{key}-#{:erlang.phash2(ticket)}"}
               data-part="item"
-              data-id={job}
+              data-id={ticket}
               draggable="true"
               tabindex="-1"
-              phx-mounted={job == @moved && Phoenix.LiveView.JS.focus()}
+              phx-mounted={ticket == @moved && Phoenix.LiveView.JS.focus()}
             >
-              {job}
+              {ticket}
               <.button
                 :if={key != "done"}
                 size="icon-xs"
                 variant="ghost"
-                label={"Move #{job} on"}
+                label={"Move #{ticket} on"}
                 phx-click="move"
-                phx-value-job={job}
+                phx-value-ticket={ticket}
               >
                 <.icon name="arrow-right" />
               </.button>
@@ -339,13 +339,13 @@ defmodule LanternDemoWeb.Examples.Previews do
   def preview(%{of: "price-grid"} = assigns) do
     ~H"""
     <.price_grid
-      label="Spare lamps"
+      label="Plans"
       columns={[
-        %{key: "glass", label: "Glass"},
-        %{key: "led", label: "LED"},
-        %{key: "long", label: "Long life"}
+        %{key: "glass", label: "Starter"},
+        %{key: "led", label: "Team"},
+        %{key: "long", label: "Scale"}
       ]}
-      rows={[%{key: "35", label: "35 W"}, %{key: "70", label: "70 W"}, %{key: "150", label: "150 W"}]}
+      rows={[%{key: "35", label: "5 seats"}, %{key: "70", label: "20 seats"}, %{key: "150", label: "50 seats"}]}
       cells={
         %{
           {"35", "glass"} => %{price: "$12"},
@@ -378,9 +378,9 @@ defmodule LanternDemoWeb.Examples.Previews do
   def preview(%{of: "charts"} = assigns) do
     ~H"""
     <.bar_chart
-      id="fog"
+      id="signups"
       height={220}
-      aria_label="Hours of fog per month, July to December"
+      aria_label="Sign-ups per month, July to December"
       series={[
         %{label: "Jul", value: 14},
         %{label: "Aug", value: 22},
@@ -397,7 +397,7 @@ defmodule LanternDemoWeb.Examples.Previews do
     ~H"""
     <.stat_card
       id="p-stat"
-      label="Ships guided in"
+      label="Active users"
       value="1,284"
       subtitle="Up 6% on last week"
     />
@@ -406,27 +406,27 @@ defmodule LanternDemoWeb.Examples.Previews do
 
   def preview(%{of: "meter"} = assigns) do
     ~H"""
-    <div class="caption">Fuel at Long Ledge <span>34 of 100 litres</span></div>
-    <.meter label="Fuel at Long Ledge" value={34} low={40} high={70} optimum={100} value_text="34 of 100 litres" />
+    <div class="caption">Storage <span>82 of 100 GB</span></div>
+    <.meter label="Storage" value={82} low={70} high={90} optimum={10} value_text="82 of 100 GB" />
     """
   end
 
   def preview(%{of: "progress"} = assigns) do
     ~H"""
-    <div class="caption">Lens survey <span>68%</span></div>
-    <.progress label="Lens survey" value={68} />
+    <div class="caption">Importing contacts <span>68%</span></div>
+    <.progress label="Importing contacts" value={68} />
     """
   end
 
   def preview(%{of: "timeline"} = assigns) do
     ~H"""
     <.timeline>
-      <.timeline_item status={:danger} label="Failed" at="Mon 02:14" title="Lamp out at Kestrel Point" open>
-        <:detail>The battery reached 0% six hours before sunrise.</:detail>
+      <.timeline_item status={:danger} label="Failed" at="10:32" title="Deploy of api stopped" open>
+        <:detail>The health check did not answer within 30 seconds.</:detail>
       </.timeline_item>
-      <.timeline_item status={:done} label="Done" at="Mon 09:30" title="Battery swapped" />
-      <.timeline_item status={:active} label="Now" at="Today" title="Watching the first night" />
-      <.timeline_item status={:pending} label="Next" at="Thu 08:45" title="Supply boat with a spare" />
+      <.timeline_item status={:done} label="Done" at="10:34" title="Rolled back to the last version" />
+      <.timeline_item status={:active} label="Now" at="13:41" title="Fix is live, watching errors" />
+      <.timeline_item status={:pending} label="Next" at="Tomorrow" title="Write down what happened" />
     </.timeline>
     """
   end
@@ -434,24 +434,24 @@ defmodule LanternDemoWeb.Examples.Previews do
   def preview(%{of: "waterfall"} = assigns) do
     ~H"""
     <.waterfall
-      label="Relight"
+      label="Deploy"
       ticks={for {s, pct} <- [{0, 0}, {20, 25}, {40, 50}, {60, 75}], do: %{label: "#{s} s", pct: pct}}
     >
-      <.waterfall_lane label="Notice the dark" status={:done} left={0.0} width={5.0} bar_label="4 s" />
-      <.waterfall_lane label="Start generator" status={:done} left={5.0} width={28.0} bar_label="22 s" />
-      <.waterfall_lane label="Strike the lamp" status={:warning} left={33.0} width={39.0} bar_label="31 s" />
-      <.waterfall_lane label="Turn the lens" status={:active} left={52.0} width={42.0} bar_label="34 s" />
-      <.waterfall_lane label="Tell the harbour" status={:pending} queued bar_label="Waiting" />
+      <.waterfall_lane label="Fetch code" status={:done} left={0.0} width={5.0} bar_label="4 s" />
+      <.waterfall_lane label="Install" status={:done} left={5.0} width={28.0} bar_label="22 s" />
+      <.waterfall_lane label="Run tests" status={:warning} left={33.0} width={39.0} bar_label="31 s" />
+      <.waterfall_lane label="Build image" status={:active} left={52.0} width={42.0} bar_label="34 s" />
+      <.waterfall_lane label="Release" status={:pending} queued bar_label="Waiting" />
     </.waterfall>
     """
   end
 
   def preview(%{of: "log-view"} = assigns) do
     ~H"""
-    <.log_view label="Kestrel Point">
-      <.log_line at="02:13:58" severity={:warning}>battery 1%</.log_line>
-      <.log_line at="02:14:07" severity={:error}>lamp out</.log_line>
-      <.log_line at="02:14:11" severity={:info}>keeper called</.log_line>
+    <.log_view label="api">
+      <.log_line at="14:02:07" severity={:info}>GET /orders 200 in 18 ms</.log_line>
+      <.log_line at="14:02:09" severity={:error}>POST /refunds 502 from payments</.log_line>
+      <.log_line at="14:02:11" severity={:warning}>retrying in 2 s</.log_line>
     </.log_view>
     """
   end
@@ -461,10 +461,10 @@ defmodule LanternDemoWeb.Examples.Previews do
   def preview(%{of: "badge"} = assigns) do
     ~H"""
     <div class="row">
-      <.badge color="success">Lit</.badge>
-      <.badge color="warning">Low</.badge>
-      <.badge color="danger">Dark</.badge>
-      <.badge>Retired</.badge>
+      <.badge color="success">Active</.badge>
+      <.badge color="warning">Trial</.badge>
+      <.badge color="danger">Past due</.badge>
+      <.badge>Archived</.badge>
     </div>
     """
   end
@@ -481,21 +481,21 @@ defmodule LanternDemoWeb.Examples.Previews do
 
   def preview(%{of: "alert"} = assigns) do
     ~H"""
-    <.alert id="p-alert" color="warning" title="Gale warning until 04:00" hide_close>
-      Supply boats stay in harbour.
+    <.alert id="p-alert" color="warning" title="Your card expires this month" hide_close>
+      Add a new one to keep the Team plan.
     </.alert>
     """
   end
 
   def preview(%{of: "toast"} = assigns) do
     ~H"""
-    <.toast_group id="p-toast" flash={%{"info" => "Tern Head is back in service."}} />
+    <.toast_group id="p-toast" flash={%{"info" => "Changes saved."}} />
     """
   end
 
   def preview(%{of: "empty-state"} = assigns) do
     ~H"""
-    <.empty_state icon="inbox" title="No jobs today">Every light is in order.</.empty_state>
+    <.empty_state icon="inbox" title="No open tickets">New ones show up here.</.empty_state>
     """
   end
 
@@ -521,9 +521,9 @@ defmodule LanternDemoWeb.Examples.Previews do
 
   def preview(%{of: "modal"} = assigns) do
     ~H"""
-    <.modal id="p-modal" aria_label="Rename light" open>
+    <.modal id="p-modal" aria_label="Rename project" open>
       <.stack>
-        <.input id="p-modal-name" name="p-modal-name" label="New name" value="Gull Rock" />
+        <.input id="p-modal-name" name="p-modal-name" label="New name" value="Website" />
         <div class="row end"><.button variant="solid">Rename</.button></div>
       </.stack>
     </.modal>
@@ -533,10 +533,10 @@ defmodule LanternDemoWeb.Examples.Previews do
   def preview(%{of: "alert-dialog"} = assigns) do
     ~H"""
     <.alert_dialog id="p-alert-dialog" open>
-      <:title>Turn off the light?</:title>
-      <:description>Ships will not see Gull Rock.</:description>
-      <:cancel><.button>Keep it lit</.button></:cancel>
-      <:action><.button variant="solid" color="danger">Turn off</.button></:action>
+      <:title>Delete this project?</:title>
+      <:description>Its tickets are deleted too.</:description>
+      <:cancel><.button>Keep it</.button></:cancel>
+      <:action><.button variant="solid" color="danger">Delete</.button></:action>
     </.alert_dialog>
     """
   end
@@ -545,8 +545,8 @@ defmodule LanternDemoWeb.Examples.Previews do
     ~H"""
     <.sheet id="p-sheet" title="Filters" open>
       <.stack gap="sm">
-        <.checkbox id="p-sheet-1" name="p-sheet-1" label="Lit" checked />
-        <.checkbox id="p-sheet-2" name="p-sheet-2" label="Out of service" />
+        <.checkbox id="p-sheet-1" name="p-sheet-1" label="Open" checked />
+        <.checkbox id="p-sheet-2" name="p-sheet-2" label="Closed" />
       </.stack>
     </.sheet>
     """
@@ -555,15 +555,15 @@ defmodule LanternDemoWeb.Examples.Previews do
   def preview(%{of: "popover"} = assigns) do
     ~H"""
     <.popover id="p-popover" open>
-      <.button>Tide</.button>
-      <:content><p class="pad">High water 14:20, 4.1 m</p></:content>
+      <.button>Usage</.button>
+      <:content><p class="pad">8,200 of 10,000 requests</p></:content>
     </.popover>
     """
   end
 
   def preview(%{of: "tooltip"} = assigns) do
     ~H"""
-    <.tooltip id="p-tooltip" value="Copy position" open>
+    <.tooltip id="p-tooltip" value="Copy the invite link" open>
       <.button>Copy</.button>
     </.tooltip>
     """
@@ -574,42 +574,42 @@ defmodule LanternDemoWeb.Examples.Previews do
   def preview(%{of: "app-shell"} = assigns) do
     ~H"""
     <.app_shell id="p-app-shell">
-      <:brand>Harbour</:brand>
+      <:brand>Acme</:brand>
       <:sidebar>
-        <.nav_group label="Watch">
-          <.nav_item label="Lights" icon="map-pin" active />
-          <.nav_item label="Jobs" icon="inbox" badge="4" />
+        <.nav_group label="Workspace">
+          <.nav_item label="Projects" icon="folder" active />
+          <.nav_item label="Inbox" icon="inbox" badge="4" />
           <.nav_item label="Reports" icon="chart-bar" />
         </.nav_group>
       </:sidebar>
-      <h4>Lights</h4>
-      <p>Six in service</p>
+      <h4>Projects</h4>
+      <p>Six active</p>
     </.app_shell>
     """
   end
 
   def preview(%{of: "breadcrumb"} = assigns) do
     ~H"""
-    <.breadcrumb items={[%{label: "Lights", path: "/"}, %{label: "Gull Rock", path: nil}]} />
+    <.breadcrumb items={[%{label: "Projects", path: "/"}, %{label: "Website", path: nil}]} />
     """
   end
 
   def preview(%{of: "tabs"} = assigns) do
     ~H"""
     <.tabs_list id="p-tabs" active_tab="log" variant="underline">
-      <:tab name="log">Log</:tab>
-      <:tab name="jobs">Jobs</:tab>
-      <:tab name="chart">Chart</:tab>
+      <:tab name="log">Activity</:tab>
+      <:tab name="jobs">Tickets</:tab>
+      <:tab name="chart">Usage</:tab>
     </.tabs_list>
     """
   end
 
   def preview(%{of: "navlist"} = assigns) do
     ~H"""
-    <.navlist aria-label="Lights" heading="Lights">
-      <.navlink active>Gull Rock</.navlink>
-      <.navlink>Long Ledge</.navlink>
-      <.navlink>Tern Head</.navlink>
+    <.navlist aria-label="Settings" heading="Settings">
+      <.navlink active>Profile</.navlink>
+      <.navlink>Team</.navlink>
+      <.navlink>Billing</.navlink>
     </.navlist>
     """
   end
@@ -618,16 +618,16 @@ defmodule LanternDemoWeb.Examples.Previews do
     ~H"""
     <.accordion id="p-accordion">
       <.accordion_item id="p-accordion-1" expanded>
-        <:header>What does isophase mean?</:header>
-        <:panel>Light and dark last equally long.</:panel>
+        <:header>Can I change plans later?</:header>
+        <:panel>Yes. The price changes from the next invoice.</:panel>
       </.accordion_item>
       <.accordion_item id="p-accordion-2">
-        <:header>Who may change a light?</:header>
-        <:panel>The keeper on watch. Everyone else can read.</:panel>
+        <:header>Who can invite people?</:header>
+        <:panel>Admins. Members can ask an admin.</:panel>
       </.accordion_item>
       <.accordion_item id="p-accordion-3">
-        <:header>How far does it reach?</:header>
-        <:panel>Gull Rock reaches 18 nautical miles in clear air.</:panel>
+        <:header>What happens when I cancel?</:header>
+        <:panel>You keep access until the period you paid for ends.</:panel>
       </.accordion_item>
     </.accordion>
     """
@@ -635,9 +635,9 @@ defmodule LanternDemoWeb.Examples.Previews do
 
   def preview(%{of: "card"} = assigns) do
     ~H"""
-    <.card title="Gull Rock">
-      <:actions><.badge color="success">Lit</.badge></:actions>
-      Last visited on 19 December.
+    <.card title="Website">
+      <:actions><.badge color="success">Active</.badge></:actions>
+      Deployed 2 hours ago.
     </.card>
     """
   end
@@ -649,9 +649,9 @@ defmodule LanternDemoWeb.Examples.Previews do
       <.side_panel id="p-side" open>
         <div class="pad">
           <.description_list layout="dense">
-            <:item label="Keeper">M. Oduya</:item>
-            <:item label="Range">18 nm</:item>
-            <:item label="Built">1871</:item>
+            <:item label="Owner">Priya Shah</:item>
+            <:item label="Priority">High</:item>
+            <:item label="Due">24 Dec</:item>
           </.description_list>
         </div>
       </.side_panel>
@@ -661,8 +661,8 @@ defmodule LanternDemoWeb.Examples.Previews do
 
   def preview(%{of: "scroll-area"} = assigns) do
     ~H"""
-    <.scroll_area label="Lights" style="height: 96px">
-      <p :for={name <- ["Gull Rock", "Kestrel Point", "Long Ledge", "North Mole", "Saltmarsh", "Tern Head"]}>
+    <.scroll_area label="Projects" style="height: 96px">
+      <p :for={name <- ["Website", "Mobile app", "Billing", "Data import", "Help center", "Status page"]}>
         {name}
       </p>
     </.scroll_area>
@@ -684,7 +684,7 @@ defmodule LanternDemoWeb.Examples.Previews do
   def preview(%{of: "avatar"} = assigns) do
     ~H"""
     <div class="row">
-      <.avatar initials="MO" size="lg" /><.avatar initials="JT" /><.avatar initials="AK" size="sm" />
+      <.avatar initials="PS" size="lg" /><.avatar initials="TB" /><.avatar initials="LF" size="sm" />
     </div>
     """
   end
@@ -693,14 +693,14 @@ defmodule LanternDemoWeb.Examples.Previews do
     ~H"""
     <.stack gap="sm">
       <.message>
-        <:avatar><.avatar initials="MO" size="sm" /></:avatar>
-        <:header>Mina, Tern Head</:header>
-        Fog coming in from the west. Horn on?
+        <:avatar><.avatar initials="PS" size="sm" /></:avatar>
+        <:header>Priya, Support</:header>
+        The export works again. Can you check?
         <:footer>17:52</:footer>
       </.message>
       <.message align="end" tone="primary">
         <:header>You</:header>
-        Yes, and keep it on until six.
+        Just tried it, all good. Thanks!
         <:footer>17:53</:footer>
       </.message>
     </.stack>
@@ -709,11 +709,11 @@ defmodule LanternDemoWeb.Examples.Previews do
 
   def preview(%{of: "message-scroller"} = assigns) do
     ~H"""
-    <.message_scroller id="p-scroller" label="Watch channel" style="height: 130px">
-      <.message_scroller_item id="p-scroller-1"><.message>Gull Rock is lit.</.message></.message_scroller_item>
-      <.message_scroller_item id="p-scroller-2"><.message>Long Ledge is lit.</.message></.message_scroller_item>
+    <.message_scroller id="p-scroller" label="Support" style="height: 130px">
+      <.message_scroller_item id="p-scroller-1"><.message>Is the export fixed?</.message></.message_scroller_item>
+      <.message_scroller_item id="p-scroller-2"><.message>Yes, since this morning.</.message></.message_scroller_item>
       <.message_scroller_item id="p-scroller-3">
-        <.message align="end" tone="primary">Thanks, all.</.message>
+        <.message align="end" tone="primary">Great, thanks.</.message>
       </.message_scroller_item>
     </.message_scroller>
     """
@@ -722,15 +722,15 @@ defmodule LanternDemoWeb.Examples.Previews do
   def preview(%{of: "media-tile"} = assigns) do
     ~H"""
     <.media_tile aspect_ratio="4 / 3">
-      <img src="/images/light.svg" alt="A lighthouse at night" width="100%" />
-      <:caption>Gull Rock</:caption>
+      <.sparkline id="p-media" series={[8, 12, 9, 15, 14, 21]} height={90} />
+      <:caption>report-q4.pdf</:caption>
     </.media_tile>
     """
   end
 
   def preview(%{of: "thumbnail"} = assigns) do
     ~H"""
-    <.thumbnail id="p-thumbnail" src="/images/light.svg" alt="A lighthouse at night" />
+    <.thumbnail id="p-thumbnail" src="/favicon.svg" alt="Lantern logo" />
     """
   end
 
@@ -748,7 +748,7 @@ defmodule LanternDemoWeb.Examples.Previews do
     ~H"""
     <div class="row">
       <.button
-        :for={accent <- ~w(#b3126d #14587f #1a7a45)}
+        :for={accent <- ~w(#e8590c #1d4ed8 #15803d)}
         variant="solid"
         style={"--lantern-primary: #{accent}; --lantern-primary-fg: #fff"}
       >

@@ -120,7 +120,7 @@ defmodule LanternDemoWeb.DataTableDemo do
 
   def render(assigns) do
     ~H"""
-    <LanternDemoWeb.Site.Shell.shell current="/docs/data-display/data-table">
+    <LanternDemoWeb.Site.Shell.shell current="/docs/data-display/data-table" open_groups={@open_groups}>
       <article class="docs-body docs-body-wide">
         <h1>Data table</h1>
         <p>

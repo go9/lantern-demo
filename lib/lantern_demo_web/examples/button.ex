@@ -48,4 +48,8 @@ defmodule LanternDemoWeb.Examples.Button do
      |> LanternUI.close_dialog("delete-draft")
      |> LanternUI.send_toast(:success, "Draft deleted.")}
   end
+
+  # Every other button only shows that its click reached the server.
+  def handle_event(event, _params, socket),
+    do: {:noreply, LanternUI.send_toast(socket, :info, ~s(The server got "#{event}".))}
 end

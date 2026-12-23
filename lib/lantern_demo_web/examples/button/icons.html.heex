@@ -1,8 +1,8 @@
-<.button><.icon name="plus" /> New ticket</.button>
-<.button>Next <.icon name="arrow-right" /></.button>
-<.button size="icon" label="Filter" kbd="F">
+<.button phx-click="new-ticket"><.icon name="plus" /> New ticket</.button>
+<.button phx-click="next">Next <.icon name="arrow-right" /></.button>
+<.button size="icon" label="Filter" kbd="F" phx-click="filter">
   <.icon name="funnel" />
 </.button>
-<.button size="icon" label="Delete" color="danger" variant="ghost">
+<.button size="icon" label="Delete" color="danger" variant="ghost" phx-click="delete-ticket">
   <.icon name="trash" />
 </.button>

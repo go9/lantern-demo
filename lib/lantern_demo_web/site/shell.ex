@@ -1,60 +1,107 @@
 defmodule LanternDemoWeb.Site.Shell do
-  @moduledoc "The frame around every page: header, search and the list of components."
+  @moduledoc """
+  The two frames of the site. `shell/1` is Lantern's own app shell, around everything under
+  Components. `landing/1` is the top bar of the home page.
+
+  The sidebar's open groups travel in the `nav` cookie, written by `site.js`. A full page load
+  reads it from the request and a live navigation gets it as a connect param.
+  """
   use Phoenix.Component
   use LanternUI
 
   alias LanternDemoWeb.Site.{Catalog, Search}
 
   @github "https://github.com/go9/lantern-ui"
+  @icons %{
+    "Actions" => "cursor-arrow-rays",
+    "Forms" => "pencil-square",
+    "Dates" => "calendar",
+    "Lists and records" => "view-columns",
+    "Charts and activity" => "chart-bar",
+    "Status and feedback" => "check-circle",
+    "Overlays" => "window",
+    "Navigation and layout" => "map-pin",
+    "Chat, media and theme" => "photo",
+    "Guides" => "information-circle",
+    "Blocks" => "document",
+    "Tools" => "folder"
+  }
 
-  attr :current, :string, required: true, doc: "Path of the page, to mark it in the navigation."
+  @doc "The session of the live sessions that use `shell/1`."
+  def session(conn), do: %{"nav" => conn.cookies["nav"]}
 
-  attr :nav, :boolean,
-    default: true,
-    doc: "Show the component list beside the page on wide screens."
+  def on_mount(:default, _params, session, socket) do
+    nav = Phoenix.LiveView.get_connect_params(socket)["nav"] || session["nav"] || ""
+    {:cont, assign(socket, open_groups: String.split(nav, "."))}
+  end
 
+  attr :current, :string, required: true, doc: "Path of the page, to mark it in the sidebar."
+  attr :open_groups, :list, required: true, doc: "Names of the sidebar groups that are open."
   slot :inner_block, required: true
 
   def shell(assigns) do
+    assigns = assign(assigns, github: @github, groups: Catalog.purposes() ++ Catalog.groups())
+
+    ~H"""
+    <a class="skip" href="#main">Skip to content</a>
+    <.app_shell id="site">
+      <:brand><.brand /></:brand>
+      <:actions><.search_button /><.theme_button /></:actions>
+      <:sidebar>
+        <nav aria-label="Components">
+          <.nav_item
+            label="Overview"
+            icon="squares-2x2"
+            navigate="/components"
+            active={@current == "/components"}
+          />
+          <.nav_item
+            :for={{group, entries} <- @groups}
+            label={group}
+            icon={group_icon(group)}
+            active={Enum.any?(entries, &current?(&1, @current))}
+            expanded={String.replace(group, ~r/\W+/, "-") in @open_groups or Enum.any?(entries, &current?(&1, @current))}
+          >
+            <:subnav>
+              <.nav_item
+                :for={entry <- entries}
+                label={entry.name}
+                active={current?(entry, @current)}
+                {link_to(entry.path)}
+              />
+            </:subnav>
+          </.nav_item>
+        </nav>
+      </:sidebar>
+      <:sidebar_footer>
+        <.nav_link label="Changelog" href={"#{@github}/blob/main/CHANGELOG.md"} />
+        <.nav_link label="GitHub" href={@github} />
+        <.nav_link label="Hex" href="https://hex.pm/packages/lantern_ui" />
+      </:sidebar_footer>
+      <div id="main" tabindex="-1">{render_slot(@inner_block)}</div>
+    </.app_shell>
+    <.live_component module={Search} id="site-search" />
+    """
+  end
+
+  slot :inner_block, required: true
+
+  def landing(assigns) do
     assigns = assign(assigns, github: @github)
 
     ~H"""
     <a class="skip" href="#main">Skip to content</a>
-    <header class="site-header">
-      <.link href="/" class="brand"><.mark /> Lantern</.link>
-      <nav aria-label="Site">
-        <.link href="/components">Components</.link>
-        <.link href="/docs/getting-started/installation">Install</.link>
-      </nav>
-      <.button class="site-search" phx-click={LanternUI.open_dialog("search")}>
-        <.icon name="magnifying-glass" /> Search
-      </.button>
-      <nav aria-label="Project">
-        <.link href={"#{@github}/blob/main/CHANGELOG.md"}>Changelog</.link>
-        <.link href={@github}>GitHub</.link>
-        <.link href="https://hex.pm/packages/lantern_ui">Hex</.link>
-      </nav>
-      <.button variant="ghost" data-theme-toggle>
-        Theme<span class="lui-sr-only on-light">: light</span><span class="lui-sr-only on-dark">: dark</span>
-      </.button>
-      <button class="menu-button" aria-label="Menu" popovertarget="site-nav"><.icon name="bars-3" /></button>
+    <header class="top">
+      <.brand />
+      <nav aria-label="Site"><.link navigate="/components">Components</.link></nav>
+      <.search_button /><.theme_button />
     </header>
-    <div class={["site-body", @nav && "with-nav"]}>
-      <div id="site-nav" class="site-nav" popover>
-        <.navlist aria-label="Components" heading="Components">
-          <.navlink :for={c <- Catalog.all()} {link_to(c.path)} active={c.path == @current}>{c.name}</.navlink>
-        </.navlist>
-        <.navlist :for={{group, pages} <- Catalog.groups()} aria-label={group} heading={group}>
-          <.navlink :for={p <- pages} {link_to(p.path)} active={p.path == @current}>{p.name}</.navlink>
-        </.navlist>
-        <.navlist aria-label="Project" heading="Project" class="narrow">
-          <.navlink href={"#{@github}/blob/main/CHANGELOG.md"}>Changelog</.navlink>
-          <.navlink href={@github}>GitHub</.navlink>
-          <.navlink href="https://hex.pm/packages/lantern_ui">Hex</.navlink>
-        </.navlist>
-      </div>
-      <main id="main" tabindex="-1">{render_slot(@inner_block)}</main>
-    </div>
+    <main id="main" tabindex="-1">{render_slot(@inner_block)}</main>
+    <footer>
+      <.link href={"#{@github}/blob/main/CHANGELOG.md"}>Changelog</.link>
+      <.link href={@github}>GitHub</.link>
+      <.link href="https://hex.pm/packages/lantern_ui">Hex</.link>
+    </footer>
     <.live_component module={Search} id="site-search" />
     """
   end
@@ -63,13 +110,28 @@ defmodule LanternDemoWeb.Site.Shell do
   def link_to("/components" <> _ = path), do: %{navigate: path}
   def link_to(path), do: %{href: path}
 
-  # A light as nautical charts print it: a position dot and a magenta flare.
-  defp mark(assigns) do
+  # Some old pages show several components, so the part after # does not count.
+  defp current?(%{path: path}, current), do: hd(String.split(path, "#")) == current
+
+  defp group_icon(group), do: Map.fetch!(@icons, group)
+
+  defp brand(assigns) do
     ~H"""
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-      <circle cx="6" cy="18" r="3.25" fill="currentColor" />
-      <path d="M8.6 15.4C8.8 9.500 13 4 21.5 2.5 20 11 14.5 15.2 8.6 15.4z" fill="var(--lantern-accent)" />
-    </svg>
+    <.link href="/" class="brand"><img src="/favicon.svg" alt="" width="22" height="22" /> Lantern</.link>
+    """
+  end
+
+  defp search_button(assigns) do
+    ~H"""
+    <.button phx-click={LanternUI.open_dialog("search")}><.icon name="magnifying-glass" /> Search</.button>
+    """
+  end
+
+  defp theme_button(assigns) do
+    ~H"""
+    <.button variant="ghost" data-theme-toggle>
+      Theme<span class="lui-sr-only on-light">: light</span><span class="lui-sr-only on-dark">: dark</span>
+    </.button>
     """
   end
 end

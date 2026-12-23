@@ -129,7 +129,7 @@ defmodule LanternDemoWeb.LiveCodeDemoLive do
   @impl true
   def render(assigns) do
     ~H"""
-    <LanternDemoWeb.Site.Shell.shell current="/livecode">
+    <LanternDemoWeb.Site.Shell.shell current="/livecode" open_groups={@open_groups}>
       <div class="demo-shell">
         <section class="demo-hero">
           <p class="demo-eyebrow">LiveCode</p>

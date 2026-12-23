@@ -9,7 +9,7 @@ defmodule LanternDemoWeb.Layouts do
   def root(assigns) do
     ~H"""
     <!DOCTYPE html>
-    <html lang="en" class={@frame != :app && "site"}>
+    <html lang="en">
       <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -28,7 +28,6 @@ defmodule LanternDemoWeb.Layouts do
             document.documentElement.classList.add(dark ? "dark" : "light")
           })()
         </script>
-        <link rel="preload" href={Endpoint.static_path("/fonts/next.woff2")} as="font" type="font/woff2" crossorigin />
         <link rel="stylesheet" href={Endpoint.static_path("/assets/css/site.css")} />
         <link :if={@frame != :site} rel="stylesheet" href={Endpoint.static_path("/assets/css/legacy.css")} />
         <script type="module" src={Endpoint.static_path("/assets/js/#{if @frame == :site, do: "site", else: "legacy"}.js")}>

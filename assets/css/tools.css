@@ -136,14 +136,9 @@
 .demo-btn:hover { border-color: var(--demo-coral); }
 
 .demo-btn-primary {
-  background: var(--demo-coral);
-  border-color: var(--demo-coral);
-  color: var(--lantern-accent-fg);
-}
-
-.demo-btn-primary:hover {
-  background: var(--demo-ember);
-  border-color: var(--demo-ember);
+  background: var(--lantern-primary);
+  border-color: var(--lantern-primary);
+  color: var(--lantern-primary-fg);
 }
 
 .demo-btn-sm { padding: 0.35rem 0.65rem; font-size: 0.8rem; }

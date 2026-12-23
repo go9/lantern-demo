@@ -63,41 +63,35 @@ defmodule LanternDemoWeb.SiteTest do
     assert_push_event(view, "lantern:toast", %{})
   end
 
-  test "changing a setting on the home page changes the forecast" do
-    {:ok, view, html} = live(build_conn(), "/?light=kestrel-point")
-    assert html =~ "Below reserve at"
+  test "shipping and refunding an order on the home page changes the numbers" do
+    {:ok, view, html} = live(build_conn(), "/?order=1047")
+    assert html =~ "$1,021"
+    stats = fn -> view |> element("#orders .lui-stat-grid") |> render() end
 
-    form = form(view, "#settings-kestrel-point")
-    refute render_change(form, %{"brightness" => "10"}) =~ "Below reserve at"
-    assert render_change(form, %{"brightness" => "100", "horn" => "true"}) =~ "Below reserve at"
-    assert render_change(form, %{"brightness" => ""}) =~ "Harbour lights"
+    view |> element("#orders button", "Mark as shipped") |> render_click()
+    refute has_element?(view, "#orders button", "Mark as shipped")
+    assert stats.() =~ "$1,021"
+
+    chart = view |> element("#orders-chart") |> render()
+    view |> element("#orders-refund button[phx-click=refund]") |> render_click()
+    assert stats.() =~ "$592"
+    assert chart != view |> element("#orders-chart") |> render()
   end
 
-  test "the forecast on the home page starts with two different lines" do
-    [before, yours] =
-      page("/")
-      |> LazyHTML.from_document()
-      |> LazyHTML.query("#harbour-chart path[stroke]")
-      |> LazyHTML.attribute("d")
-      |> Enum.take(2)
-
-    assert before != yours
-  end
-
-  test "jobs move between the lists by drop and by button" do
+  test "tickets move between the lists by drop and by button" do
     {:ok, view, _} = live(build_conn(), "/")
     list = fn key -> view |> element("#board-#{key}") |> render() end
 
-    drop = %{"ids" => ["Order lamp oil"], "from" => "next", "to" => "doing"}
-    render_hook(view, "drop", Map.put(drop, "before_id", "Survey Long Ledge"))
-    assert list.("doing") =~ ~r/Order lamp oil.*Survey Long Ledge/s
-    refute list.("next") =~ "Order lamp oil"
+    drop = %{"ids" => ["Export to CSV"], "from" => "next", "to" => "doing"}
+    render_hook(view, "drop", Map.put(drop, "before_id", "Refund retries"))
+    assert list.("doing") =~ ~r/Export to CSV.*Refund retries/s
+    refute list.("next") =~ "Export to CSV"
 
-    view |> element("button[phx-value-job='Order lamp oil']") |> render_click()
-    assert list.("done") =~ "Order lamp oil"
+    view |> element("button[phx-value-ticket='Export to CSV']") |> render_click()
+    assert list.("done") =~ "Export to CSV"
 
-    render_hook(view, "drop", %{drop | "ids" => ["not a job"]} |> Map.put("before_id", nil))
-    refute render(view) =~ "not a job"
+    render_hook(view, "drop", %{drop | "ids" => ["not a ticket"]} |> Map.put("before_id", nil))
+    refute render(view) =~ "not a ticket"
   end
 
   test "the index shows every component once, in one group" do
@@ -108,6 +102,43 @@ defmodule LanternDemoWeb.SiteTest do
 
     for tile <- tiles, do: assert(tile |> LazyHTML.query("*") |> Enum.count() > 1)
     refute LazyHTML.to_html(tiles) =~ "phx-hook"
+  end
+
+  test "the sidebar marks the page, opens its group and remembers the others" do
+    groups = fn html ->
+      for group <-
+            html |> LazyHTML.from_document() |> LazyHTML.query("#site-sidebar [data-expanded]"),
+          do: group |> LazyHTML.attribute("title") |> hd()
+    end
+
+    sidebar = fn path, nav ->
+      build_conn() |> put_req_cookie("nav", nav) |> get(path) |> html_response(200)
+    end
+
+    assert groups.(page("/components")) == []
+    assert groups.(page("/components/button")) == ["Actions"]
+
+    assert groups.(sidebar.("/components/button", "Lists-and-records.Tools")) == [
+             "Actions",
+             "Lists and records",
+             "Tools"
+           ]
+
+    assert groups.(sidebar.("/docs/forms/slider", "%zz")) == ["Forms"]
+
+    marked =
+      "/components/button"
+      |> page()
+      |> LazyHTML.from_document()
+      |> LazyHTML.query("[aria-current=page]")
+
+    assert LazyHTML.text(marked) =~ "Button"
+
+    for path <- ["/", "/app/login"], do: refute(page(path) =~ "site-sidebar")
+  end
+
+  test "the site changes nothing about the theme Lantern ships" do
+    refute File.read!("assets/css/site.css") =~ ~r/--lantern-[a-z-]+\s*:|@font-face|\.lui-/
   end
 
   test "the frame does not show the version of the library this site is built with" do
@@ -143,7 +174,6 @@ defmodule LanternDemoWeb.SiteTest do
   test "each kind of page gets its own styles" do
     refute page("/") =~ "legacy.css"
     assert page("/docs/forms/select") =~ "legacy.css"
-    refute page("/app/login") =~ ~s(class="site")
   end
 
   test "pages load nothing from other hosts" do

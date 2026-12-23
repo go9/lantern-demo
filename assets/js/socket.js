@@ -7,7 +7,7 @@ export function connect({ hooks = {}, uploaders = {} } = {}) {
   const liveSocket = new LiveSocket("/live", Socket, {
     hooks: { ...LanternUIHooks, ...hooks },
     uploaders,
-    params: { _csrf_token: csrf },
+    params: () => ({ _csrf_token: csrf, nav: document.cookie.match(/(?:^|; )nav=([^;]*)/)?.[1] }),
   })
   liveSocket.connect()
   window.liveSocket = liveSocket
@@ -36,11 +36,16 @@ document.addEventListener("click", async ({ target }) => {
   }
 })
 
-// The list of components keeps its place from page to page.
-const nav = () => document.getElementById("site-nav")
-const keep = () => nav() && store("sessionStorage", "nav", nav().scrollTop)
-const restore = () => nav() && (nav().scrollTop = store("sessionStorage", "nav") || 0)
-addEventListener("pagehide", keep)
-addEventListener("phx:page-loading-start", keep)
-addEventListener("phx:page-loading-stop", restore)
-restore()
+// Remember which sidebar groups are open. The shell keeps its own collapsed state.
+document.addEventListener(
+  "click",
+  ({ target }) => {
+    if (!target.closest('[data-part="nav-disclosure"]')) return
+    setTimeout(() => {
+      const open = document.querySelectorAll('[data-part="nav-disclosure"][data-expanded]')
+      const names = Array.from(open, (group) => group.title.replace(/\W+/g, "-")).join(".")
+      document.cookie = `nav=${names}; path=/; max-age=31536000; samesite=lax`
+    })
+  },
+  true // The shell stops this click when the sidebar is collapsed.
+)

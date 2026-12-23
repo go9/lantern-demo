@@ -13,7 +13,7 @@
 /* app bar */
 .acme-search-btn { min-width: 11rem; justify-content: space-between; gap: .5rem; }
 .acme-kbd { font-family: var(--lantern-font-mono); font-size: .7rem; padding: 0 .35em; border: 1px solid var(--lantern-border);
-  border-radius: 4px; color: var(--lantern-fg-subtle); }
+  border-radius: 4px; color: var(--lantern-fg-muted); }
 .acme-bell { position: relative; }
 .acme-bell-dot { position: absolute; top: -5px; right: -5px; min-width: 1rem; height: 1rem; padding: 0 .25rem; border-radius: 999px;
   background: var(--lantern-danger); color: var(--lantern-danger-fg); font-size: .65rem; font-weight: 700; display: grid; place-items: center; line-height: 1; }

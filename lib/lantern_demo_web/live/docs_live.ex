@@ -496,7 +496,7 @@ defmodule LanternDemoWeb.DocsLive do
     assigns = assign(assigns, :titles, @member_titles)
 
     ~H"""
-    <Shell.shell current={Nav.path(@page, @section)}>
+    <Shell.shell current={Nav.path(@page, @section)} open_groups={@open_groups}>
       <%= if @page.kind == :static do %>
         {Guides.page(assigns)}
       <% else %>

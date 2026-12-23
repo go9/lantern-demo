@@ -38,7 +38,7 @@ defmodule LanternDemoWeb.ComponentsLive do
     assigns = assign(assigns, wide: @wide)
 
     ~H"""
-    <.shell current="/components" nav={false}>
+    <.shell current="/components" open_groups={@open_groups}>
       <div class="index">
         <h1>Components</h1>
         <p class="lede">See them work together in <.link href="/app">a small ticket app</.link>.</p>
@@ -68,7 +68,7 @@ defmodule LanternDemoWeb.ComponentsLive do
 
   def render(assigns) do
     ~H"""
-    <.shell current={@component.path}>
+    <.shell current={@component.path} open_groups={@open_groups}>
       <article class="component">
         <h1>{@component.name}</h1>
         <p class="lede">{@component.summary}</p>
