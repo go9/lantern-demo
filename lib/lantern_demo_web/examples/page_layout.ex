@@ -65,7 +65,4 @@ defmodule LanternDemoWeb.Examples.PageLayout do
     found = Enum.filter(@projects, &String.contains?(String.downcase(&1), String.downcase(q)))
     {:noreply, assign(socket, q: q, projects: found)}
   end
-
-  def handle_event(event, _params, socket),
-    do: {:noreply, LanternUI.send_toast(socket, :info, "The server got #{event}.")}
 end
