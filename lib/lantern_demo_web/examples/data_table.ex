@@ -77,7 +77,7 @@ defmodule LanternDemoWeb.Examples.DataTable do
             <:row_action :let={key}>
               <.row_menu id={"key-#{key.id}"} label={"Actions for #{key.name}"}>
                 <.dropdown_button phx-click="rename-key">Rename</.dropdown_button>
-                <.dropdown_button phx-click="revoke-key" data-danger>Revoke</.dropdown_button>
+                <.dropdown_button phx-click="revoke-key" color="danger">Revoke</.dropdown_button>
               </.row_menu>
             </:row_action>
           </.data_table>

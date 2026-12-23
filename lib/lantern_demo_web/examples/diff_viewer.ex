@@ -41,7 +41,7 @@ defmodule LanternDemoWeb.Examples.DiffViewer do
   example :split, "Side by side", "For wide pages. A phone scrolls it sideways.", ~S"""
   <.diff_viewer
     id="config-split"
-    mode={:split}
+    mode="split"
     old={@live}
     new={@draft}
     old_label="Before"
