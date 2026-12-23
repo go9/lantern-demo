@@ -971,6 +971,31 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
+  def preview(%{of: "activity-feed"} = assigns) do
+    ~H"""
+    <.activity_feed id="p-activity-feed" label="Activity">
+      <.activity_item icon="document" at="2m ago">Read the order</.activity_item>
+      <.activity_item icon="check" color="success" at="now">Packed box 1</.activity_item>
+    </.activity_feed>
+    """
+  end
+
+  def preview(%{of: "gantt"} = assigns) do
+    assigns = assign(assigns, :now, ~U[2026-12-01 12:00:00Z])
+
+    ~H"""
+    <.gantt id="p-gantt" label="Jobs" now={@now} from={~U[2026-11-30 10:00:00Z]}>
+      <.gantt_row
+        :for={{title, from, hours, color} <- [{"Count", -20, 8, "success"}, {"Print", -10, 6, "accent"}]}
+        from={~U[2026-11-30 10:00:00Z]}
+        id={"p-gantt-#{title}"}
+        title={title}
+        bars={[%{from: DateTime.add(@now, from, :hour), to: DateTime.add(@now, from + hours, :hour), color: color}]}
+      />
+    </.gantt>
+    """
+  end
+
   def preview(%{of: "toggle-group"} = assigns) do
     ~H"""
     <.toggle_group name="p-days" label="Open on" value={["mon"]}>
