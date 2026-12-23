@@ -1098,6 +1098,12 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
+  def preview(%{of: "browser-storage"} = assigns) do
+    ~H"""
+    <.checkbox name="p-storage" id="p-storage" label="Do not show this again" checked />
+    """
+  end
+
   def preview(%{of: "shortcut"} = assigns) do
     ~H"""
     <.kbd keys="C" /> New task

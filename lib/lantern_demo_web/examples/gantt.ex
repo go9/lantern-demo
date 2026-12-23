@@ -49,6 +49,21 @@ defmodule LanternDemoWeb.Examples.Gantt do
           </.gantt>
           """
 
+  example :people,
+          "Who is where",
+          "Rows can be people, rooms or machines. A bar that is a link opens its page.",
+          ~S"""
+          <.gantt id="people" label="Visits today" now={@now} from={ago(@now, 12)}>
+            <.gantt_row
+              :for={{name, bars} <- @visits}
+              from={ago(@now, 12)}
+              id={"visits-#{name}"}
+              title={name}
+              bars={bars}
+            />
+          </.gantt>
+          """
+
   example :empty, "Nothing yet", "Say what will be here.", ~S"""
   <.gantt id="none" label="Jobs" now={@now} from={ago(@now, 24)}>
     <:empty>Start a job and it shows up here.</:empty>
@@ -91,6 +106,20 @@ defmodule LanternDemoWeb.Examples.Gantt do
             %{label: "Review", from: ago(now, 0.6)}
           ]
         )
+      ],
+      visits: [
+        {"Mira",
+         [
+           bar(now, 10, 8, "Bakery", "Bakery\n2 h",
+             color: "success",
+             navigate: "/components/gantt#bakery"
+           ),
+           bar(now, 3, nil, "Harbor, on site", "Harbor\nOn site for 3 h",
+             color: "accent",
+             live: true
+           )
+         ]},
+        {"Jonas", [bar(now, 7, 2, "School", "School\n5 h", color: "success")]}
       ],
       print: [
         bar(now, 16, 13, "Labels, done", "Labels\nDone in 3 h", color: "success"),

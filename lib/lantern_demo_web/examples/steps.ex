@@ -13,16 +13,32 @@ defmodule LanternDemoWeb.Examples.Steps do
   </.stack>
   """
 
-  example :states, "Every state", "Color is not the only sign: a screen reader hears the state too.", ~S"""
-  <.steps label="Every state">
-    <:step state="done">Done</:step>
-    <:step state="current">Current</:step>
-    <:step state="waiting">Waiting</:step>
-    <:step state="failed">Failed</:step>
-    <:step state="stopped">Stopped</:step>
-    <:step>To do</:step>
-  </.steps>
-  """
+  example :states,
+          "Every state",
+          "Color is not the only sign: a screen reader hears the state too.",
+          ~S"""
+          <.steps label="Every state">
+            <:step state="done">Done</:step>
+            <:step state="current">Current</:step>
+            <:step state="waiting">Waiting</:step>
+            <:step state="failed">Failed</:step>
+            <:step state="stopped">Stopped</:step>
+            <:step>To do</:step>
+          </.steps>
+          """
+
+  example :card,
+          "In a card",
+          "Three steps fit beside a title. In a narrow box they go on the next line.",
+          ~S"""
+          <.card title="Return of order 1032">
+            <.steps label="Progress of the return">
+              <:step state="done">Received</:step>
+              <:step state="waiting">Checked by a person</:step>
+              <:step>Refunded</:step>
+            </.steps>
+          </.card>
+          """
 
   @accessibility ["The step where it stands is the current step for a screen reader."]
 

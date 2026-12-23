@@ -140,6 +140,63 @@ defmodule LanternDemoWeb.Examples.Table do
   </.table>
   """
 
+  example :press,
+          "Choose a cell",
+          "A column title and a cell can be the thing to press. Depth puts a row below another one, and colspan lets one cell speak for several columns.",
+          ~S"""
+          <.table>
+            <.table_head>
+              <:col>Room</:col>
+              <:col
+                :for={slot <- ~w(Morning Afternoon Evening)}
+                selected={@column == slot}
+                on_click={JS.push("column", value: %{name: slot})}
+              >
+                {slot}
+              </:col>
+            </.table_head>
+            <.table_body>
+              <.table_row
+                :for={{room, depth, slots} <- @rooms}
+                depth={depth}
+                selected={@cell && elem(@cell, 0) == room}
+              >
+                <:cell>{room}</:cell>
+                <:cell
+                  :for={{slot, state} <- slots}
+                  selected={@cell == {room, slot}}
+                  on_click={JS.push("cell", value: %{room: room, slot: slot})}
+                >
+                  <.status_dot color={if state == "Free", do: "success", else: "neutral"} /> {state}
+                </:cell>
+                <:cell :if={slots == []} colspan={3}>Closed this week</:cell>
+              </.table_row>
+            </.table_body>
+          </.table>
+          """
+
+  example :sticky,
+          "Rows and columns that stay",
+          "For data you know only when it arrives. The first column stays, and the header too once the frame has a height.",
+          ~S"""
+          <.table sticky tabindex="0" role="region" aria-label="Readings" style="max-height: 15rem">
+            <.table_head>
+              <:col>Station</:col>
+              <:col :for={n <- 1..9} numeric>Hour {n}</:col>
+              <:col>Note</:col>
+            </.table_head>
+            <.table_body>
+              <.table_row :for={n <- 1..14}>
+                <:cell>Station {n}</:cell>
+                <:cell :for={hour <- 1..9} numeric>{rem(n * hour * 7, 31)}°</:cell>
+                <:cell truncate>
+                  Sensor checked by hand, cleaned and put back at the north side of the hut
+                </:cell>
+              </.table_row>
+            </.table_body>
+          </.table>
+          """
+
   @accessibility [
     "It is a real table with column headers, so a screen reader says the column with each cell.",
     "Give a column without a title hidden text, as in “Marked row”.",
@@ -166,6 +223,14 @@ defmodule LanternDemoWeb.Examples.Table do
   def init(socket) do
     assign(socket,
       region: "Paris",
+      column: nil,
+      cell: {"Oak", "Morning"},
+      rooms: [
+        {"First floor", 0, []},
+        {"Oak", 1, [{"Morning", "Free"}, {"Afternoon", "Taken"}, {"Evening", "Free"}]},
+        {"Birch", 1, [{"Morning", "Taken"}, {"Afternoon", "Free"}, {"Evening", "Free"}]},
+        {"Garden", 0, [{"Morning", "Free"}, {"Afternoon", "Free"}, {"Evening", "Taken"}]}
+      ],
       guests: ["Aiko Mori", "Dan Weiss"],
       services: [
         {"web", "4f1c2ab", "info", "Deploying"},
@@ -177,6 +242,12 @@ defmodule LanternDemoWeb.Examples.Table do
 
   def handle_event("region", %{"name" => name}, socket),
     do: {:noreply, assign(socket, region: name)}
+
+  def handle_event("column", %{"name" => name}, socket),
+    do: {:noreply, assign(socket, column: if(socket.assigns.column != name, do: name))}
+
+  def handle_event("cell", %{"room" => room, "slot" => slot}, socket),
+    do: {:noreply, assign(socket, cell: {room, slot})}
 
   def handle_event("add-guest", _params, socket),
     do: {:noreply, update(socket, :guests, &(&1 ++ ["Guest #{length(&1) + 1}"]))}

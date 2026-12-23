@@ -43,6 +43,17 @@ defmodule LanternDemoWeb.Examples.FilterBar do
   </.filter_bar>
   """
 
+  example :one, "One filter", "With a single value the list closes after the choice.", ~S"""
+  <.filter_bar id="shifts" on_change="filter">
+    <:filter
+      key="shift"
+      label="Shift"
+      options={[{"Early", "early"}, {"Late", "late"}, {"Night", "night"}]}
+      value={@filters["shift"]}
+    />
+  </.filter_bar>
+  """
+
   @keyboard [
     {["↑", "↓"], "Move through the list. Typing filters it."},
     {["Enter"], "Open the filter, or choose the value."},
@@ -54,13 +65,15 @@ defmodule LanternDemoWeb.Examples.FilterBar do
     "The button of a chip says which filter it removes, and the focus goes on to the bar."
   ]
 
-  def init(socket), do: assign(socket, filters: %{"status" => ["Open", "Waiting"]})
+  def init(socket),
+    do: assign(socket, filters: %{"status" => ["Open", "Waiting"], "shift" => ["late"]})
 
   def handle_event("filter", %{"key" => key, "value" => ""}, socket),
     do: {:noreply, update(socket, :filters, &Map.delete(&1, key))}
 
-  def handle_event("filter", %{"key" => "owner", "value" => value}, socket),
-    do: {:noreply, update(socket, :filters, &Map.put(&1, "owner", [value]))}
+  def handle_event("filter", %{"key" => key, "value" => value}, socket)
+      when key in ~w(owner shift),
+      do: {:noreply, update(socket, :filters, &Map.put(&1, key, [value]))}
 
   def handle_event("filter", %{"key" => key, "value" => value}, socket) do
     values = socket.assigns.filters[key] || []

@@ -21,6 +21,8 @@ defmodule LanternDemoWeb.Site.Catalog do
         "api key token recovery codes copy once password"},
        {C.ActionBar, "Action bar", "The buttons of a page, and a menu for the rest.",
         "toolbar actions overflow more menu buttons notice"},
+       {C.BrowserStorage, "Browser storage", "Keeps a small value of a page in the browser.",
+        "local storage remember dismiss persist"},
        {C.Shortcut, "Shortcut", "One key that does something from anywhere on the page.",
         "keyboard hotkey keybinding keys list navigation j k"},
        {C.Menu, "Menubar", "A row of menus for a screen with many commands.",

@@ -34,6 +34,23 @@ defmodule LanternDemoWeb.Examples.ActivityFeed do
   </.activity_feed>
   """
 
+  example :day,
+          "A finished day",
+          "Without follow it is a log to read, from the first line.",
+          ~S"""
+          <.activity_feed id="day" label="Deliveries of Monday">
+            <.activity_section label="Morning">
+              <:trailing>2 stops</:trailing>
+              <.activity_item icon="check" color="success" at={ago(29_000)}>Bakery in Mill Lane</.activity_item>
+              <.activity_item icon="x-mark" color="danger" at={ago(27_000)}>Nobody at 12 Harbor Street</.activity_item>
+            </.activity_section>
+            <.activity_section label="Afternoon">
+              <:trailing>1 stop</:trailing>
+              <.activity_item icon="check" color="success" at={ago(12_000)}>12 Harbor Street, second try</.activity_item>
+            </.activity_section>
+          </.activity_feed>
+          """
+
   @accessibility [
     "With follow, a screen reader hears each new line when it has time.",
     "The feed takes the focus, so the arrow keys scroll it."
