@@ -10,7 +10,7 @@ defmodule LanternDemoWeb.Examples.Shortcut do
             New task <.kbd keys="C" size="xs" />
           </.button>
           <.shortcut key="c" phx-click={JS.dispatch("click", to: "#new-task")} />
-          <.input name="note" value="" label="Note" />
+          <.input id="note" name="note" value="" label="Note" />
           <p>{@tasks} tasks made</p>
           """
 
