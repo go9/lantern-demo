@@ -19,16 +19,18 @@ defmodule LanternDemoWeb.Site.Shell do
     "Overlays" => "window",
     "Navigation and layout" => "map-pin",
     "Chat and theme" => "photo",
+    "Agent" => "sparkles",
     "Guides" => "information-circle",
     "Blocks" => "document",
     "Tools" => "folder"
   }
 
   attr :current, :string, required: true, doc: "Path of the page, to mark it in the sidebar."
+  attr :look, :string, default: nil, doc: "Look of the agent pages, kept from one to the next."
   slot :inner_block, required: true
 
   def shell(assigns) do
-    assigns = assign(assigns, github: @github, groups: Catalog.purposes() ++ Catalog.groups())
+    assigns = assign(assigns, github: @github, groups: Catalog.sidebar())
 
     ~H"""
     <a class="skip" href="#main">Skip to content</a>
@@ -55,7 +57,7 @@ defmodule LanternDemoWeb.Site.Shell do
                 :for={entry <- entries}
                 label={entry.name}
                 active={entry.path == @current}
-                {link_to(entry.path)}
+                {link_to(entry.path <> look(group, @look))}
               />
             </:subnav>
           </.nav_item>
@@ -97,6 +99,9 @@ defmodule LanternDemoWeb.Site.Shell do
   @doc "All pages but the tools share one live session. A tool is a normal page load."
   def link_to(path) when path in ["/db", "/storage", "/livecode"], do: %{href: path}
   def link_to(path), do: %{navigate: path}
+
+  defp look("Agent", look) when is_binary(look), do: "?look=#{look}"
+  defp look(_group, _look), do: ""
 
   defp group_icon(group), do: Map.fetch!(@icons, group)
 

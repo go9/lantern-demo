@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 126">
+  <style>
+    path { animation: drift 6s ease-in-out infinite alternate }
+    path + path { animation-duration: 4s; animation-direction: alternate-reverse }
+    @keyframes drift { to { transform: translateX(-56px) } }
+    @media (prefers-reduced-motion: reduce) { path { animation: none } }
+  </style>
+  <rect width="224" height="126" fill="#fde2c4"/>
+  <circle cx="164" cy="44" r="18" fill="#f28c5b"/>
+  <path fill="#7fb8c9" d="M0 78q28-16 56 0t56 0 56 0 56 0 56 0v60H0z"/>
+  <path fill="#2f6f8f" d="M0 94q28-14 56 0t56 0 56 0 56 0 56 0v60H0z"/>
+</svg>
