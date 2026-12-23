@@ -49,6 +49,7 @@ defmodule LanternDemoWeb.Examples.Agent.SidebarNav do
               </:item>
               <:chat
                 :for={{id, title} <- @sidebar.chats}
+                id={"chat-" <> id}
                 label={title}
                 active={id == @sidebar.at}
                 on_click={JS.push("go", value: %{to: id})}
