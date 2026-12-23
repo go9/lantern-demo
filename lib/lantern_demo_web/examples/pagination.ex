@@ -7,7 +7,6 @@ defmodule LanternDemoWeb.Examples.Pagination do
           "You turn a page number into an address. The page change is a patch.",
           ~S"""
           <.pagination
-            id="tickets-pages"
             meta={@meta}
             patch_fn={&"/components/pagination?#{Plug.Conn.Query.encode(&1)}"}
           />
@@ -21,7 +20,6 @@ defmodule LanternDemoWeb.Examples.Pagination do
 
   example :short, "Without the page size", "Hide the size when there is only one.", ~S"""
   <.pagination
-    id="short-pages"
     meta={@meta}
     patch_fn={&"/components/pagination?#{Plug.Conn.Query.encode(&1)}"}
     show_page_size={false}
@@ -30,7 +28,6 @@ defmodule LanternDemoWeb.Examples.Pagination do
 
   example :siblings, "More page numbers", "Show more neighbours when people jump around.", ~S"""
   <.pagination
-    id="wide-pages"
     meta={@meta}
     patch_fn={&"/components/pagination?#{Plug.Conn.Query.encode(&1)}"}
     show_page_size={false}
