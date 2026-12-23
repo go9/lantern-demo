@@ -63,13 +63,14 @@ defmodule LanternDemoWeb.Examples.Command do
 
   example :page,
           "An answer in its place",
-          "Choose the first item. The answer takes the place of the list, and Back returns to what you typed.",
+          "Type something and press Tab, or choose the first item. The answer takes the place of the list, and Back returns to what you typed.",
           ~S"""
           <.button phx-click={LanternUI.open("help")}>Help</.button>
-          <.command id="help" label="Help" hotkey={nil} on_search="help" on_select={nil}>
+          <.command id="help" label="Help" hotkey={nil} on_search="help" on_select={nil} on_tab="ask">
             <.command_item keep_open phx-click="ask">
               <:icon><.icon name="sparkles" /></:icon>
               Ask “{@question}”
+              <:shortcut>Tab</:shortcut>
             </.command_item>
             <.command_item>Open the guide</.command_item>
             <:page :if={@answer}>
@@ -83,6 +84,7 @@ defmodule LanternDemoWeb.Examples.Command do
     {["⌘", "K"], "Open or close it. The hotkey attribute sets the letter."},
     {["↓"], "Go to the next item. The first one is marked when it opens."},
     {["Enter"], "Run the marked item."},
+    {["Tab"], "With on_tab: do something else with the text."},
     {["Esc"], "Close it. Focus goes back to where it was."}
   ]
 
