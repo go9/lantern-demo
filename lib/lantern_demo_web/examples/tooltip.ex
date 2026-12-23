@@ -22,6 +22,15 @@ defmodule LanternDemoWeb.Examples.Tooltip do
   </.tooltip>
   """
 
+  example :disabled,
+          "Why it is disabled",
+          "A disabled button takes no focus, so the tooltip does.",
+          ~S"""
+          <.tooltip id="publish-hint" value="Only admins can publish">
+            <.button disabled>Publish</.button>
+          </.tooltip>
+          """
+
   example :content, "With a shortcut", "Use the content slot for more than text.", ~S"""
   <.tooltip id="search-hint">
     <.button phx-click={LanternUI.open_dialog("search")}>Search</.button>

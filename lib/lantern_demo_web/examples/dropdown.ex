@@ -2,14 +2,18 @@ defmodule LanternDemoWeb.Examples.Dropdown do
   @moduledoc false
   use LanternDemoWeb.Site.Example, stage: "row"
 
-  example :actions, "Actions", "The most common use: the less used actions of a page.", ~S"""
-  <.dropdown id="project-actions" label="Actions">
-    <.dropdown_button phx-click="rename">Rename</.dropdown_button>
-    <.dropdown_button phx-click="duplicate">Duplicate</.dropdown_button>
-    <.dropdown_separator />
-    <.dropdown_button phx-click="archive" data-danger>Archive</.dropdown_button>
-  </.dropdown>
-  """
+  example :actions,
+          "Actions",
+          "The less used actions of a page. An item that is not possible now stays in view, dimmed.",
+          ~S"""
+          <.dropdown id="project-actions" label="Actions">
+            <.dropdown_button phx-click="rename">Rename</.dropdown_button>
+            <.dropdown_button phx-click="duplicate">Duplicate</.dropdown_button>
+            <.dropdown_button phx-click="transfer" disabled>Transfer</.dropdown_button>
+            <.dropdown_separator />
+            <.dropdown_button color="danger" phx-click="archive">Archive</.dropdown_button>
+          </.dropdown>
+          """
 
   example :toggle,
           "Your own button",
@@ -50,6 +54,7 @@ defmodule LanternDemoWeb.Examples.Dropdown do
 
   @keyboard [
     {["Enter"], "Open the list, or run the marked item."},
+    {["A–Z"], "Go to the item that starts with that letter."},
     {["↓"], "Open the list, or go to the next item."},
     {["↑"], "Go to the previous item."},
     {["Esc"], "Close the list and go back to the button."}
