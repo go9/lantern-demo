@@ -8,7 +8,7 @@ defmodule LanternDemoWeb.Examples.Theme do
           ~S"""
           <.theme storage_key="accent-demo" />
           <.stack>
-            <div class="row">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
               <.button :for={name <- ~w(Blue Green)} phx-click="accent" phx-value-name={name}>{name}</.button>
               <.button variant="ghost" phx-click="reset">Reset</.button>
             </div>
@@ -23,7 +23,7 @@ defmodule LanternDemoWeb.Examples.Theme do
           ~S"""
           <.theme storage_key="density-demo" />
           <.stack>
-            <div class="row">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
               <.button phx-click="roomy">Round and roomy</.button>
               <.button variant="ghost" phx-click="reset">Reset</.button>
             </div>

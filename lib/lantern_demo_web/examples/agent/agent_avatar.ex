@@ -9,13 +9,16 @@ defmodule LanternDemoWeb.Examples.Agent.AgentAvatar do
   }
 
   example :states, "States", "Idle, at work, and waiting for you.", ~S"""
-  <div class="faces">
-    <div :for={{size, pixels} <- [sm: 28, md: 44, xl: 104]}>
-      <.agent_avatar id={"states-#{size}"} name="Scoop Ops" size={to_string(size)} state={@states.state} />
-      <small>{pixels}</small>
-    </div>
+  <div style="display: flex; flex-wrap: wrap; align-items: end; gap: 12px 20px; margin-bottom: 12px">
+    <.agent_avatar
+      :for={size <- ~w(sm md xl)}
+      id={"states-#{size}"}
+      name="Scoop Ops"
+      size={size}
+      state={@states.state}
+    />
     <p>
-      <strong>Scoop Ops</strong><br /> {@labels[@states.state]}<br /> Pistachio marble
+      <strong>Scoop Ops</strong><br /> {@labels[@states.state]}
     </p>
   </div>
   <.tabs_list id="state" size="sm" active_tab={@states.state} role="radiogroup" aria-label="State">
@@ -28,8 +31,8 @@ defmodule LanternDemoWeb.Examples.Agent.AgentAvatar do
   script(:states, [{0, state: "idle"}, {3200, state: "working"}, {3200, state: "waiting"}])
 
   example :roster, "Names", "Each name grows its own marble.", ~S"""
-  <div class="roster">
-    <div :for={{name, state} <- @roster}>
+  <div style="display: flex; flex-wrap: wrap; gap: 12px 24px">
+    <div :for={{name, state} <- @roster} style="display: grid; justify-items: center; gap: 8px">
       <.agent_avatar id={"roster-#{name}"} name={name} state={state} />
       <span>{name}</span>
     </div>
@@ -37,7 +40,7 @@ defmodule LanternDemoWeb.Examples.Agent.AgentAvatar do
   """
 
   example :seed, "Seed", "Another seed is another marble. The name stays.", ~S"""
-  <div class="row">
+  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
     <.agent_avatar id="seed" name="Scoop Ops" seed={"scoop-#{@seed}"} size="lg" />
     <.button size="sm" class="lui-agent-btn" phx-click="shuffle">Shuffle</.button>
   </div>

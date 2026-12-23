@@ -6,9 +6,9 @@ defmodule LanternDemoWeb.Examples.Loading do
           "While the server works",
           "Show it only while the server works. This takes two seconds.",
           ~S"""
-          <.button phx-click={JS.push("export", loading: "#export-busy")}>Export</.button>
-          <span id="export-busy" class="busy"><.loading size="sm" label="Exporting" /></span>
-          <span role="status">{@exported}</span>
+          <.button phx-click="export">Export</.button>
+          <.loading :if={@exported == :busy} size="sm" label="Exporting" />
+          <span role="status">{if @exported == :done, do: "57 orders exported."}</span>
           """
 
   example :variants, "Variants", "Pick one and use it everywhere.", ~S"""
@@ -22,7 +22,9 @@ defmodule LanternDemoWeb.Examples.Loading do
   def init(socket), do: assign(socket, exported: nil)
 
   def handle_event("export", _params, socket) do
-    Process.sleep(2000)
-    {:noreply, assign(socket, exported: "57 orders exported.")}
+    Process.send_after(self(), "exported", 2000)
+    {:noreply, assign(socket, exported: :busy)}
   end
+
+  def handle_event("exported", _params, socket), do: {:noreply, assign(socket, exported: :done)}
 end

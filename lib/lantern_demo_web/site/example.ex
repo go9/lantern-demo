@@ -83,9 +83,28 @@ defmodule LanternDemoWeb.Site.Example do
       socket
       |> attach_hook(:play, :handle_info, &played/2)
       |> attach_hook(:replay, :handle_event, &replay(examples, &1, &2, &3))
+      |> keep_files()
 
     Enum.reduce(examples.scripts(), socket, &play(&2, &1, examples.script(&1)))
   end
+
+  # The uploader `Demo` in app.js only counts to 100: no file leaves the browser. That of the
+  # sample with "Try again" stops halfway.
+  defp keep_files(%{assigns: %{uploads: uploads}} = socket) do
+    uploads =
+      Map.new(uploads, fn
+        {name, %Phoenix.LiveView.UploadConfig{} = config} ->
+          meta = %{uploader: "Demo", fail: name == :backup}
+          {name, %{config | external: fn _entry, socket -> {:ok, meta, socket} end}}
+
+        other ->
+          other
+      end)
+
+    put_in(socket.assigns.uploads, uploads)
+  end
+
+  defp keep_files(socket), do: socket
 
   @doc "Plays frames on what `@name` is now. What was still playing there stops."
   def play(socket, name, [{0, change} | frames]) do
@@ -125,8 +144,9 @@ defmodule LanternDemoWeb.Site.Example do
   def format(source),
     do: source |> Phoenix.LiveView.HTMLFormatter.format([]) |> String.trim()
 
-  defmacro __before_compile__(_env) do
+  defmacro __before_compile__(env) do
     quote do
+      def source, do: unquote(File.read!(env.file))
       def examples, do: Enum.reverse(@examples)
       def scripts, do: @scripts
       def keyboard, do: @keyboard

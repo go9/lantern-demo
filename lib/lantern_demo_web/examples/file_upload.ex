@@ -84,17 +84,11 @@ defmodule LanternDemoWeb.Examples.FileUpload do
 
   def init(socket) do
     socket
-    |> allow(:photos, accept: ~w(image/*), max_entries: 5)
-    |> allow(:backup, accept: :any, max_entries: 3)
-    |> allow(:logo, accept: ~w(image/*), max_entries: 1)
-    |> allow(:papers, accept: :any, max_entries: 5)
-    |> allow(:contract, accept: ~w(.pdf), max_entries: 1, max_file_size: 1_000_000)
-  end
-
-  defp allow(socket, name, opts) do
-    # The uploader in the browser only counts to 100: no file leaves it.
-    presign = fn _entry, socket -> {:ok, %{uploader: "Demo", fail: name == :backup}, socket} end
-    allow_upload(socket, name, [auto_upload: true, external: presign] ++ opts)
+    |> allow_upload(:photos, accept: ~w(image/*), max_entries: 5, auto_upload: true)
+    |> allow_upload(:backup, accept: :any, max_entries: 3, auto_upload: true)
+    |> allow_upload(:logo, accept: ~w(image/*), max_entries: 1, auto_upload: true)
+    |> allow_upload(:papers, accept: :any, max_entries: 5, auto_upload: true)
+    |> allow_upload(:contract, accept: ~w(.pdf), max_file_size: 1_000_000, auto_upload: true)
   end
 
   def handle_event("validate", _params, socket), do: {:noreply, socket}

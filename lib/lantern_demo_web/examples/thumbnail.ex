@@ -26,7 +26,7 @@ defmodule LanternDemoWeb.Examples.Thumbnail do
           """
 
   example :sizes, "Sizes", "Small for a table, medium for a list with more air.", ~S"""
-  <div class="row">
+  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
     <.thumbnail id="size-sm" src="/pictures/mug.svg" alt="Blue mug" size="sm" />
     <.thumbnail id="size-md" src="/pictures/mug.svg" alt="Blue mug" />
   </div>
@@ -36,7 +36,7 @@ defmodule LanternDemoWeb.Examples.Thumbnail do
           "No picture",
           "Nothing to show, and a file that is gone: both are an icon, never a broken image.",
           ~S"""
-          <div class="row">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
             <.thumbnail id="empty" />
             <.thumbnail id="broken" src="/pictures/gone.svg" alt="Teapot" />
           </div>

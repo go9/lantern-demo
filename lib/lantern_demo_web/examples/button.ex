@@ -147,7 +147,7 @@ defmodule LanternDemoWeb.Examples.Button do
     "Name a group with aria-label."
   ]
 
-  def init(socket), do: Phoenix.Component.assign(socket, watching: true, saved: false, unread: 3)
+  def init(socket), do: assign(socket, watching: true, saved: false, unread: 3)
 
   def handle_event("save", _params, socket) do
     Process.sleep(1000)

@@ -6,9 +6,9 @@ defmodule LanternDemoWeb.Examples.Meter do
           "Storage",
           "Empty is best here, so the bar turns yellow and then red. Press the buttons.",
           ~S"""
-          <div class="caption">Storage <span>{@used} of 100 GB</span></div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 8px">Storage <span style="color: var(--lantern-fg-muted)">{@used} of 100 GB</span></div>
           <.meter value={@used} low={60} high={85} optimum={0} label="Storage" value_text={"#{@used} GB"} />
-          <p class="row">
+          <p style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
             <.button size="sm" phx-click="use" phx-value-gb="-15" disabled={@used == 0}>Remove 15 GB</.button>
             <.button size="sm" phx-click="use" phx-value-gb="15" disabled={@used == 100}>Add 15 GB</.button>
           </p>
@@ -19,7 +19,7 @@ defmodule LanternDemoWeb.Examples.Meter do
           "With the optimum at the other end, a low value is the bad one.",
           ~S"""
           <div :for={{room, charge} <- [{"Door", 92}, {"Window", 41}, {"Garage", 12}]}>
-            <div class="caption">{room} <span>{charge}%</span></div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 8px">{room} <span style="color: var(--lantern-fg-muted)">{charge}%</span></div>
             <.meter value={charge} low={20} high={60} optimum={100} label={"Battery of #{room}"} />
           </div>
           """
@@ -28,7 +28,7 @@ defmodule LanternDemoWeb.Examples.Meter do
           "Only an amount",
           "Without low and high the bar has one color. It can have other ends than 0 and 100.",
           ~S"""
-          <div class="caption">Acidity <span>pH 6.4</span></div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 8px">Acidity <span style="color: var(--lantern-fg-muted)">pH 6.4</span></div>
           <.meter value={6.4} min={0} max={14} label="Acidity" value_text="pH 6.4" size="sm" />
           """
 

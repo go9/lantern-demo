@@ -153,11 +153,14 @@ defmodule LanternDemoWeb.Examples.Charts do
     do: {:noreply, assign(socket, :opened, "#{day}: $#{revenue}")}
 
   defp days(socket, days) do
-    signups = series("Sign-ups", Enum.take(@orders, -days), Enum.take(@days, -days))
+    signups = series("Sign-ups", Enum.take(@orders, -days))
     total = signups.points |> Enum.map(& &1.y) |> Enum.sum()
     assign(socket, days: days, total: total, signups: [signups])
   end
 
-  defp series(label, values, days \\ @days),
-    do: %{id: label, label: label, points: Enum.zip_with(days, values, &%{x: &1, y: &2})}
+  # The values end today.
+  defp series(label, values) do
+    days = Enum.take(@days, -length(values))
+    %{id: label, label: label, points: Enum.zip_with(days, values, &%{x: &1, y: &2})}
+  end
 end

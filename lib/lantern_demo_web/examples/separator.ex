@@ -19,7 +19,7 @@ defmodule LanternDemoWeb.Examples.Separator do
   """
 
   example :vertical, "Vertical", "Between items on one line.", ~S"""
-  <div class="row">
+  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
     <span>Website</span>
     <.separator vertical />
     <span>12 open tickets</span>

@@ -6,7 +6,7 @@ defmodule LanternDemoWeb.GuidesLive do
   import LanternDemoWeb.Site.Code
   import LanternDemoWeb.Site.Shell
 
-  alias LanternDemoWeb.Site.Catalog
+  alias LanternDemoWeb.Site.{Catalog, Readme}
 
   @colors [
     {"Surfaces", ~w(surface surface-raised surface-sunken surface-hover)},
@@ -40,65 +40,7 @@ defmodule LanternDemoWeb.GuidesLive do
     """
   end
 
-  defp guide(%{path: "/docs/getting-started/installation"} = assigns) do
-    ~H"""
-    <section>
-      <h2>1. Add the dependency</h2>
-      <p>Add Lantern to <code>mix.exs</code> and run <code>mix deps.get</code>.</p>
-      <div class="example"><.code id="install-deps" source={~S'{:lantern_ui, "~> 0.10"}'} /></div>
-    </section>
-    <section>
-      <h2>2. Load the styles and the hooks</h2>
-      <p>Your app's own Tailwind and esbuild read them from <code>deps</code>.</p>
-      <div class="example">
-        <.code
-          id="install-css"
-          source={~S'''
-          /* assets/css/app.css, after @import "tailwindcss" */
-          @import "../../deps/lantern_ui/priv/static/lantern_ui_theme.css";
-          @import "../../deps/lantern_ui/priv/static/lantern_ui.css";
-          '''}
-        />
-        <.code
-          id="install-js"
-          source={~S'''
-          // assets/js/app.js
-          import LanternUIHooks from "../../deps/lantern_ui/priv/static/lantern_ui_hooks.js"
-
-          // add ...LanternUIHooks to the hooks your LiveSocket already has
-          hooks: {...colocatedHooks, ...LanternUIHooks},
-          '''}
-        />
-      </div>
-    </section>
-    <section>
-      <h2>3. Import the components</h2>
-      <p>
-        A new Phoenix app defines some of the same names in <code>CoreComponents</code>. Leave those
-        out here and call them by their full name.
-      </p>
-      <div class="example">
-        <.code
-          id="install-use"
-          source={~S'''
-          # lib/my_app_web.ex, in html_helpers, below import MyAppWeb.CoreComponents
-          use LanternUI, except: [button: 1, icon: 1, input: 1, table: 1, translate_error: 1]
-
-          # in a template
-          <LanternUI.Components.Button.button>Save</LanternUI.Components.Button.button>
-          '''}
-        />
-      </div>
-    </section>
-    <section>
-      <h2>4. Add the theme</h2>
-      <p>Put it once in the <code>head</code> of <code>root.html.heex</code>. It turns on dark mode.</p>
-      <div class="example">
-        <.code id="install-theme" source="<LanternUI.Components.Theme.theme />" />
-      </div>
-    </section>
-    """
-  end
+  defp guide(%{path: "/docs/getting-started/installation"} = assigns), do: Readme.install(assigns)
 
   defp guide(%{path: "/docs/getting-started/ai"} = assigns) do
     ~H"""

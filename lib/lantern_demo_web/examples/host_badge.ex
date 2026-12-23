@@ -22,7 +22,7 @@ defmodule LanternDemoWeb.Examples.HostBadge do
           """
 
   example :plain, "The badge", "Any name will do.", ~S"""
-  <div class="row">
+  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
     <.host_badge host="Our own server" />
     <.host_badge host="Hetzner" coming_soon />
   </div>

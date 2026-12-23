@@ -2,8 +2,32 @@ defmodule LanternDemoWeb.Examples.Agent.RecordsTable do
   @moduledoc false
   use LanternDemoWeb.Site.Example
 
-  alias LanternDemoWeb.Examples.Agent.Companies
-
+  @rows [
+    {"aurora", "Aurora Scoops — Reykjavík", ~w(Gelato Seasonal), "9 days ago", :strong,
+     "aurora-scoops.example.com"},
+    {"kumo", "Kumo Creamery — Tokyo", ~w(B2C Cafe Vegan), "3 weeks ago", :strong,
+     "kumo-creamery.example.com"},
+    {"sol-nieve", "Sol y Nieve — Buenos Aires", ~w(Gelato Local), "2 months ago", :weak,
+     "sol-y-nieve.example.com"},
+    {"maple-orbit", "Maple Orbit — Montréal", ~w(B2B Wholesale Seasonal), "15 days ago", :weak,
+     "maple-orbit.example.com"},
+    {"blue-fig", "Blue Fig Gelato — Florence", ~w(Gelato Cafe), "over 1 year ago", :veryweak,
+     "blue-fig.example.com"},
+    {"sahara-swirl", "Sahara Swirl — Marrakech", ~w(Sorbet Local), "5 months ago", :veryweak,
+     nil},
+    {"cloudberry", "Cloudberry Cone — Helsinki", ~w(Dairy-free Seasonal), "No contact", :none,
+     "cloudberry-cone.example.com"},
+    {"palm-sugar", "Palm Sugar Creamery — Bangkok", ~w(B2C Vegan), "3 months ago", :veryweak,
+     "palm-sugar.example.com"},
+    {"cape-vanilla", "Cape Vanilla Co. — Cape Town", ~w(Wholesale Imports), "over 1 year ago",
+     :veryweak, "cape-vanilla.example.com"},
+    {"andes-snow", "Andes Snow Creamery — Quito", ~w(Gelato Catering), "almost 2 years ago",
+     :veryweak, nil},
+    {"tasman-sea", "Tasman Sea Gelato — Hobart", ~w(Gelato Local), "2 months ago", :weak,
+     "tasman-sea.example.com"},
+    {"silk-road", "Silk Road Sorbet — Tbilisi", ~w(Sorbet Imports), "about 1 month ago", :weak,
+     "silk-road.example.com"}
+  ]
   @tags %{
     "Gelato" => 4,
     "Sorbet" => 5,
@@ -187,7 +211,7 @@ defmodule LanternDemoWeb.Examples.Agent.RecordsTable do
 
   def init(socket) do
     assign(socket,
-      companies: Enum.sort_by(Companies.all(), & &1.name),
+      companies: companies(),
       sort_by: "name",
       sort_dir: "asc",
       selected: [],
@@ -280,6 +304,20 @@ defmodule LanternDemoWeb.Examples.Agent.RecordsTable do
       end
 
     {:noreply, assign(socket, companies: companies, left: left)}
+  end
+
+  defp companies do
+    for {id, name, tags, last, strength, website} <- @rows do
+      %{
+        id: id,
+        name: name,
+        tags: tags,
+        last: last,
+        strength: strength,
+        website: website,
+        rivals: nil
+      }
+    end
   end
 
   def waits(left, key), do: &(&1.id in Map.get(left, key, []))

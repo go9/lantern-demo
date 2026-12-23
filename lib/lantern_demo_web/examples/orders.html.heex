@@ -1,4 +1,4 @@
-<section id={@id} class="orders" aria-label="Orders">
+<section id={@id} style="display: grid; gap: 16px" aria-label="Orders">
   <.stat_grid>
     <:stat :for={{label, value} <- @stats} label={label} value={value} />
   </.stat_grid>

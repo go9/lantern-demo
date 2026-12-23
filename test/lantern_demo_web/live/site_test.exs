@@ -266,4 +266,19 @@ defmodule LanternDemoWeb.SiteTest do
       for [url] <- loaded, do: assert(String.starts_with?(url, "/"), url)
     end
   end
+
+  test "the install steps, the version and the size are those of the README" do
+    readme = File.read!("deps/lantern_ui/README.md")
+    [requirement] = Regex.run(~r/{:lantern_ui, "[^"]+"}/, readme)
+
+    {:ok, _view, html} = live(build_conn(), "/docs/getting-started/installation")
+    page = html |> LazyHTML.from_fragment() |> LazyHTML.query("article") |> LazyHTML.text()
+    for code <- [requirement, "--format=esm --splitting", ~s(type="module")], do: assert(page =~ code)
+
+    {:ok, _view, home} = live(build_conn(), "/")
+    assert LazyHTML.text(LazyHTML.from_fragment(home)) =~ requirement
+
+    written = for file <- Path.wildcard("lib/**/*.*ex"), File.read!(file) =~ ~r/{:lantern_ui, "~>/, do: file
+    assert written == []
+  end
 end

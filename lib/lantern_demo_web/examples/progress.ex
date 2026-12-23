@@ -3,7 +3,7 @@ defmodule LanternDemoWeb.Examples.Progress do
   use LanternDemoWeb.Site.Example
 
   example :bar, "Bar", "The label is for screen readers. Show the number next to the bar.", ~S"""
-  <div class="caption">Importing contacts <span>{@done}%</span></div>
+  <div style="display: flex; justify-content: space-between; margin-bottom: 8px">Importing contacts <span style="color: var(--lantern-fg-muted)">{@done}%</span></div>
   <.progress label="Importing contacts" value={@done} />
   <p><.button size="sm" phx-click="import" disabled={@done == 100}>Import more</.button></p>
   """
@@ -42,7 +42,7 @@ defmodule LanternDemoWeb.Examples.Progress do
   """
 
   example :ring, "Ring", "For steps that are done, where there is little room.", ~S"""
-  <div class="row">
+  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
     <.progress shape="ring" value={7} max={19} label="Tests done">7/19</.progress>
     <.progress shape="ring" value={19} max={19} label="Tests done" color="success">19</.progress>
   </div>
@@ -53,7 +53,7 @@ defmodule LanternDemoWeb.Examples.Progress do
   """
 
   example :quota, "Quota", "Change the color before the limit is reached.", ~S"""
-  <div class="caption">Storage <span>82 of 100 GB</span></div>
+  <div style="display: flex; justify-content: space-between; margin-bottom: 8px">Storage <span style="color: var(--lantern-fg-muted)">82 of 100 GB</span></div>
   <.progress label="Storage" value={82} max={100} color="warning" size="sm" />
   """
 

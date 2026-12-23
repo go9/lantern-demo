@@ -6,7 +6,7 @@ defmodule LanternDemoWeb.Examples.Popover do
   <.popover id="columns">
     <.button><.icon name="view-columns" /> Columns ({length(@columns)})</.button>
     <:content>
-      <form id="columns-form" phx-change="columns" class="pad">
+      <form id="columns-form" phx-change="columns" style="padding: 8px 12px">
         <.stack gap="sm">
           <.checkbox
             :for={c <- ~w(Customer Status Total)}
@@ -26,7 +26,7 @@ defmodule LanternDemoWeb.Examples.Popover do
   <.popover id="usage">
     <.button>Usage</.button>
     <:content>
-      <div class="pad">
+      <div style="padding: 8px 12px">
         <.stack gap="sm">
           <span>8,200 of 10,000 requests</span>
           <.progress label="Requests" value={82} color="warning" size="sm" />
@@ -110,7 +110,7 @@ defmodule LanternDemoWeb.Examples.Popover do
   >
     <.button>{side}</.button>
     <:content>
-      <p class="pad">Opens at {side}.</p>
+      <p style="padding: 8px 12px">Opens at {side}.</p>
     </:content>
   </.popover>
   """

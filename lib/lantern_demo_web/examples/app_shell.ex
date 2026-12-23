@@ -53,7 +53,7 @@ defmodule LanternDemoWeb.Examples.AppShell do
           """
 
   example :groups, "Groups that open", "This site's sidebar is made of these.", ~S"""
-  <nav aria-label="Settings" class="side">
+  <nav aria-label="Settings" style="max-width: 240px">
     <.nav_item label="Team" icon="folder" open>
       <:subnav>
         <.nav_item label="People" href="#example-groups" active />

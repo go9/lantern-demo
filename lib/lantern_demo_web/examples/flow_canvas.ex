@@ -18,7 +18,7 @@ defmodule LanternDemoWeb.Examples.FlowCanvas do
             on_disconnect="disconnect"
           >
             <:node :let={node}>
-              <span class="service"><.icon name={node.icon} /> {node.label}</span>
+              <span style="display: flex; align-items: center; gap: 6px; font-weight: 600"><.icon name={node.icon} /> {node.label}</span>
               <small>{node.kind}</small>
             </:node>
           </.flow_canvas>
@@ -28,10 +28,10 @@ defmodule LanternDemoWeb.Examples.FlowCanvas do
               <.stack>
                 <h3 id="join-title">Connect {@join.source} to {@join.target}</h3>
                 <.input id="join-name" name="name" label="Name" value={@join.name} errors={@errors} autofocus />
-                <div class="row end">
+                <.form_actions>
                   <.button type="button" phx-click={LanternUI.close("join")}>Cancel</.button>
                   <.button variant="solid">Connect</.button>
-                </div>
+                </.form_actions>
               </.stack>
             </form>
           </.modal>
