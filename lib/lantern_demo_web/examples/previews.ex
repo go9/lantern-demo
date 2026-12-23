@@ -379,7 +379,7 @@ defmodule LanternDemoWeb.Examples.Previews do
 
   def preview(%{of: "alert"} = assigns) do
     ~H"""
-    <.alert id="p-alert" color="warning" title="Your card expires this month" hide_close>
+    <.alert id="p-alert" color="warning" title="Your card expires this month">
       Add a new one to keep the Team plan.
     </.alert>
     """
