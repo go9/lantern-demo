@@ -11,11 +11,11 @@ defmodule LanternDemoWeb.Examples.LogView do
 
   example :detail, "With details", "Fold a stack trace under its line.", ~S"""
   <.log_view id="worker-log" label="worker">
-    <.log_line at="14:02:09" channel="mail" severity={:error} meta="412 ms">
+    <.log_line at="14:02:09" channel="mail" severity="error" meta="412 ms">
       Could not send the receipt
       <:detail>connection refused: smtp.example.com:587</:detail>
     </.log_line>
-    <.log_line at="14:02:14" channel="mail" severity={:success} meta="96 ms">
+    <.log_line at="14:02:14" channel="mail" severity="success" meta="96 ms">
       Receipt sent
     </.log_line>
   </.log_view>
@@ -35,15 +35,15 @@ defmodule LanternDemoWeb.Examples.LogView do
   def init(socket) do
     assign(socket,
       lines: [
-        {"14:02:07", :info, "GET /orders 200 in 18 ms"},
-        {"14:02:09", :error, "POST /refunds 502 from payments"}
+        {"14:02:07", "info", "GET /orders 200 in 18 ms"},
+        {"14:02:09", "error", "POST /refunds 502 from payments"}
       ]
     )
   end
 
   # Repeated clicks do not grow the list without end.
   def handle_event("retry", _params, socket) do
-    line = {"14:02:11", :success, "POST /refunds 200 in 240 ms"}
+    line = {"14:02:11", "success", "POST /refunds 200 in 240 ms"}
     {:noreply, update(socket, :lines, &Enum.uniq(&1 ++ [line]))}
   end
 end
