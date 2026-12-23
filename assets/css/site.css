@@ -124,7 +124,6 @@ iframe { display: block; width: 100%; height: 260px; border: 0; }
 .framed > :not(#acme) { padding: 24px; }
 .service { display: flex; align-items: center; gap: 6px; font-weight: 600; }
 .service + small { color: var(--lantern-fg-muted); }
-.under { min-height: 28px; margin-top: 12px; }
 .still[data-of="flow-canvas"] > * { height: 200px; }
 .side { max-width: 240px; }
 .glyph { display: flex; align-items: center; gap: 8px; width: 170px; font-size: 13px; }

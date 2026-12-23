@@ -4,7 +4,7 @@ defmodule LanternDemoWeb.Examples.FlowCanvas do
 
   example :connect,
           "Connect services",
-          "Drag from the dot of a box to another box. The ones that take it light up. Let go on the empty canvas to add a new one.",
+          "Drag from the dot of a box to another box. The ones that take it light up. Let go on the empty canvas to add a new one. Press a line to remove it.",
           ~S"""
           <.flow_canvas
             id="services"
@@ -15,26 +15,13 @@ defmodule LanternDemoWeb.Examples.FlowCanvas do
             on_select="select"
             on_connect="connect"
             on_connect_empty="new-from"
+            on_disconnect="disconnect"
           >
             <:node :let={node}>
               <span class="service"><.icon name={node.icon} /> {node.label}</span>
               <small>{node.kind}</small>
             </:node>
           </.flow_canvas>
-
-          <div class="row under">
-            <span :if={!@selected}>Press a box to see its lines.</span>
-            <.button
-              :for={edge <- @edges}
-              :if={@selected in [edge.source, edge.target]}
-              size="sm"
-              phx-click="disconnect"
-              phx-value-source={edge.source}
-              phx-value-target={edge.target}
-            >
-              Remove {edge.label}
-            </.button>
-          </div>
 
           <.modal id="join" aria_labelledby="join-title" initial_focus="#join-name">
             <form :if={@join} id="join-form" phx-submit="join">
@@ -97,7 +84,7 @@ defmodule LanternDemoWeb.Examples.FlowCanvas do
 
   example :large,
           "Larger than the screen",
-          "It never starts smaller than you can read. start_at names the boxes to begin with.",
+          "It never starts smaller than you can read, and start_at names the boxes to begin with. With readonly nobody moves or joins them.",
           ~S"""
           <.flow_canvas
             id="packages"
@@ -105,6 +92,7 @@ defmodule LanternDemoWeb.Examples.FlowCanvas do
             nodes={@packages}
             edges={@needs}
             start_at={["phoenix"]}
+            readonly
           />
           """
 
@@ -114,6 +102,7 @@ defmodule LanternDemoWeb.Examples.FlowCanvas do
     {["↑"], "Move the box, or pan when the canvas has the focus. With Shift it goes further."},
     {["+"], "Zoom in, and - zooms out. Ctrl or ⌘ with the wheel does both."},
     {["0"], "Show everything."},
+    {["Delete"], "Remove the selected line. Tab reaches the lines after the zoom buttons."},
     {["Esc"], "Stop the line, or clear the selection."}
   ]
 
