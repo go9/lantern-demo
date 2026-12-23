@@ -30,7 +30,7 @@ defmodule LanternDemoWeb.Examples.Accordion do
 
   example :server,
           "The server opens the next one",
-          "Give value, and only your assign decides what is open.",
+          "Give value. People still open and close sections, and your next change wins.",
           ~S"""
           <.accordion id="checkout" value={@open} on_change="toggle">
             <.accordion_item id="checkout-address" expanded={"checkout-address" in @open}>
