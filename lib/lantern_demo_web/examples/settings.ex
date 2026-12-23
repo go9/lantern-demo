@@ -2,6 +2,32 @@ defmodule LanternDemoWeb.Examples.Settings do
   @moduledoc false
   use LanternDemoWeb.Site.Example
 
+  example :page,
+          "A page",
+          "With tabs for separate areas. Read-only values fit in a section too.",
+          ~S"""
+          <.settings_page title="Workspace" subtitle="For everyone in Acme.">
+            <:tabs>
+              <.tabs_list active_tab={@tab} aria-label="Workspace settings">
+                <:tab :for={tab <- ~w(General Billing)} name={tab} phx-click="tab">
+                  {tab}
+                </:tab>
+              </.tabs_list>
+            </:tabs>
+            <.settings_section :if={@tab == "General"} title="Address" description="Used in links.">
+              acme.example.com
+            </.settings_section>
+            <.settings_section
+              :if={@tab == "Billing"}
+              title="Plan"
+              description="Billed on the first of the month."
+            >
+              Team, 12 seats
+              <:actions><.button phx-click="change-plan">Change the plan</.button></:actions>
+            </.settings_section>
+          </.settings_page>
+          """
+
   example :form,
           "One form",
           "Save stays off until something changes, and each form saves on its own.",
@@ -45,28 +71,16 @@ defmodule LanternDemoWeb.Examples.Settings do
           </.alert_dialog>
           """
 
-  example :page,
-          "A page",
-          "With tabs for separate areas. Read-only values fit in a section too.",
+  example :areas,
+          "Separate areas",
+          "A list of areas beside the panel, for when there are too many for one page.",
           ~S"""
-          <.settings_page title="Workspace" subtitle="For everyone in Acme.">
-            <:tabs>
-              <.tabs_list id="workspace-tabs" active_tab={@tab} aria-label="Workspace settings">
-                <:tab :for={tab <- ~w(General Billing)} name={tab} phx-click="tab" phx-value-tab={tab}>
-                  {tab}
-                </:tab>
-              </.tabs_list>
-            </:tabs>
-            <.settings_section :if={@tab == "General"} title="Address" description="Used in links.">
-              acme.example.com
-            </.settings_section>
-            <.settings_section
-              :if={@tab == "Billing"}
-              title="Plan"
-              description="Billed on the first of the month."
-            >
-              Team, 12 seats
-              <:actions><.button phx-click="change-plan">Change the plan</.button></:actions>
+          <.settings_page layout="stacked" title="Project">
+            <:nav :for={area <- ~w(General Members)} patch={"/components/settings?area=#{area}"} active={area == @area}>
+              {area}
+            </:nav>
+            <.settings_section title={@area} description="Changes apply to the whole project.">
+              {if @area == "General", do: "Website, created in March.", else: "Priya, Tom and 10 more."}
             </.settings_section>
           </.settings_page>
           """
@@ -75,6 +89,9 @@ defmodule LanternDemoWeb.Examples.Settings do
     do:
       assign(socket, dirty: false, archived: false, tab: "General", saved: "Priya Shah")
       |> profile("Priya Shah")
+
+  def params(params, socket),
+    do: assign(socket, area: if(params["area"] == "Members", do: "Members", else: "General"))
 
   def handle_event("edit", %{"profile" => %{"name" => name}}, socket),
     do: {:noreply, socket |> profile(name) |> assign(dirty: name != socket.assigns.saved)}
