@@ -25,6 +25,9 @@ if config_env() == :prod do
     cache_static_manifest: "priv/static/cache_manifest.json"
 end
 
+# The keys of the credential_setup page stay out of the log.
+config :phoenix, :filter_parameters, ["password", "token", "secret"]
+
 config :esbuild,
   version: "0.25.4",
   site: [
