@@ -146,7 +146,7 @@ defmodule LanternDemoWeb.LooksLive do
           </.nav_group>
         </:sidebar>
         <:sidebar_footer>
-          <.nav_link label="All components" href="/components" />
+          <.nav_link label="All components" icon="arrow-right" href="/components" />
         </:sidebar_footer>
         <h1 class="lui-sr-only">{@title}</h1>
         <.page {assigns} />
