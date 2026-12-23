@@ -777,6 +777,34 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
+  def preview(%{of: "automation-sentence"} = assigns) do
+    ~H"""
+    <.automation_sentence id="p-automation-sentence" value="When {order}, {reply}." on_change="none">
+      <:option value="order" label="an order ships" kind="trigger" />
+      <:option value="reply" label="draft a reply" kind="action" />
+    </.automation_sentence>
+    """
+  end
+
+  def preview(%{of: "fine-tune-card"} = assigns) do
+    ~H"""
+    <.fine_tune_card id="p-fine-tune-card" title="Flavor card" state="edited" on_change="none">
+      <:number name="width" label="Width" short="W" value={280} default={324} max={999} />
+      <:number name="height" label="Height" short="H" value={96} max={999} />
+      <:select name="type" label="Type" value="Classic" options={["Classic", "Limited"]} />
+    </.fine_tune_card>
+    """
+  end
+
+  def preview(%{of: "flowchart"} = assigns) do
+    ~H"""
+    <.flowchart id="p-flowchart" label="What happens to a new order">
+      <:step id="order" kind="Trigger" title="New order" icon="inbox" width={180} />
+      <:step id="ship" title="Pack and ship" icon="check" width={180} />
+    </.flowchart>
+    """
+  end
+
   def preview(%{of: "code-block"} = assigns) do
     assigns = assign(assigns, old: "timeout: 14\nretries: 3", code: "timeout: 16\nretries: 3")
 
