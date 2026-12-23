@@ -18,7 +18,8 @@ defmodule LanternDemoWeb.Examples.Agent.AutomationSentence do
     %{id: "flavors", kind: "channel", label: "#flavor-lab", hint: "6 people"},
     %{id: "weekdays", kind: "schedule", label: "every weekday at 9 am", hint: "Monday to Friday"},
     %{id: "daily", kind: "schedule", label: "every day at 8 am", hint: "Daily"},
-    %{id: "monday", kind: "schedule", label: "every Monday at 9 am", hint: "Weekly"}
+    %{id: "monday", kind: "schedule", label: "every Monday at 9 am", hint: "Weekly"},
+    %{id: "friday", kind: "schedule", label: "every Friday at 4 pm", hint: "Weekly"}
   ]
 
   example :rule,
@@ -29,7 +30,7 @@ defmodule LanternDemoWeb.Examples.Agent.AutomationSentence do
             id="rule"
             value={@rule.value}
             writing={@rule.writing}
-            ready={@rule.ready}
+            ready={ready?(@rule.value)}
             enabled={@rule.enabled}
             on_change="write"
             on_toggle="toggle"
@@ -47,7 +48,7 @@ defmodule LanternDemoWeb.Examples.Agent.AutomationSentence do
 
   script(
     :rule,
-    [{0, value: "", writing: true, ready: false, enabled: nil}]
+    [{0, value: "", writing: true, enabled: nil}]
     |> write("", "When a r", 600)
     |> write("When {review} ", "", 900)
     |> write("When {review} ", "mentioning mel", 350)
@@ -66,7 +67,7 @@ defmodule LanternDemoWeb.Examples.Agent.AutomationSentence do
       ".",
       600
     )
-    |> Kernel.++([{0, ready: true}, {1100, enabled: true, writing: false}])
+    |> Kernel.++([{1100, enabled: true, writing: false}])
   )
 
   example :logo, "Your own icons", "A logo in place of the icon, and no switch.", ~S"""
@@ -95,17 +96,20 @@ defmodule LanternDemoWeb.Examples.Agent.AutomationSentence do
   def init(socket),
     do: assign(socket, options: @options, logo: "When {waves}, {mail} ")
 
-  def handle_event("write", %{"value" => value}, socket) do
-    kinds = for %{id: id, kind: kind} <- @options, value =~ "{#{id}}", do: kind
-    ready = "trigger" in kinds and "action" in kinds
-    {:noreply, play(socket, :rule, [{0, value: value, writing: false, ready: ready}])}
-  end
+  def handle_event("write", %{"value" => value}, socket),
+    do: {:noreply, play(socket, :rule, [{0, value: value, writing: false}])}
 
   def handle_event("toggle", %{"enabled" => enabled}, socket),
     do: {:noreply, play(socket, :rule, [{0, writing: false, enabled: enabled}])}
 
   def handle_event("logo", %{"value" => value}, socket),
     do: {:noreply, assign(socket, logo: value)}
+
+  # It needs something that starts it and something to do.
+  defp ready?(value) do
+    kinds = for %{id: id, kind: kind} <- @options, value =~ "{#{id}}", do: kind
+    "trigger" in kinds and "action" in kinds
+  end
 
   # One letter after the other. Without letters, the sentence as it is after a tag.
   defp write(frames, before, "", wait), do: frames ++ [{wait, value: before}]
