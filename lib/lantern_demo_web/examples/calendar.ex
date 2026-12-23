@@ -7,22 +7,26 @@ defmodule LanternDemoWeb.Examples.Calendar do
   <p>Delivery on {Calendar.strftime(@day, "%A, %B %-d")}.</p>
   """
 
-  example :limits, "Limits", "Days outside min and max cannot be picked.", ~S"""
-  <.calendar
-    id="sprint"
-    min={~D[2026-12-07]}
-    max={~D[2026-12-18]}
-    month={~D[2026-12-01]}
-    on_change="pick-sprint-day"
-  />
-  """
+  example :limits,
+          "Limits",
+          "Only the days, months and years between min and max can be picked.",
+          ~S"""
+          <.calendar
+            id="sprint"
+            min={~D[2026-12-07]}
+            max={~D[2026-12-18]}
+            month={~D[2026-12-01]}
+            on_change="pick-sprint-day"
+          />
+          """
 
   example :week, "Start on Monday", "Sunday is 0, Monday is 1.", ~S"""
   <.calendar id="from-monday" month={~D[2026-12-01]} week_start={1} on_change="pick-from-monday" />
   """
 
   @keyboard [
-    {["Tab"], "Go to the picked day, or today. The other days are not tab stops."},
+    {["Tab"],
+     "Go through the arrows and lists above, then to the picked day. The other days are not tab stops."},
     {["←", "→"], "Previous or next day."},
     {["↑", "↓"], "Same day of the previous or next week."},
     {["Home", "End"], "First or last day of the week."},

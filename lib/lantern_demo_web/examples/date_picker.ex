@@ -43,7 +43,7 @@ defmodule LanternDemoWeb.Examples.DatePicker do
 
   example :range,
           "Period",
-          "Two fields that belong together. The server checks their order.",
+          "The first click is the first day, the second the last.",
           ~S"""
           <.form for={@period} id="period-form" phx-change="period">
             <.date_range_picker
@@ -55,22 +55,38 @@ defmodule LanternDemoWeb.Examples.DatePicker do
           <p>{@days}</p>
           """
 
+  example :format,
+          "Another order, 24 hours",
+          "Set it once for the whole app in its config, or for one field with format.",
+          ~S"""
+          <.date_time_picker
+            id="train"
+            name="train"
+            label="Train leaves at"
+            value={~N[2026-12-24 14:30:00]}
+            format="dd.mm.yyyy 24h"
+            week_start={1}
+          />
+          """
+
   example :disabled, "Disabled", "It is dimmed, and the form leaves it out.", ~S"""
   <.date_picker id="signed" name="signed" label="Signed on" value={~D[2026-12-01]} disabled />
   """
 
   @keyboard [
-    {["Tab"], "Go to the field, and out of it again."},
+    {["Tab"], "Go to the field, then to the calendar button."},
     {["Alt", "↓"], "Open the calendar."},
     {["←", "→"], "In the field: previous or next part. In the calendar: day."},
     {["↑", "↓"], "In the field: raise or lower the part. In the calendar: week."},
+    {["Home", "End"],
+     "In the field: smallest or largest value. In the calendar: ends of the week."},
     {["PageUp", "PageDown"], "In the calendar: previous or next month. With Shift: year."},
     {["Enter"], "In the calendar: pick the day and close."},
     {["Esc"], "Close the calendar."}
   ]
 
   @accessibility [
-    "The whole field is one tab stop. Everything the calendar does can be typed too.",
+    "The parts of a field are one tab stop. Everything the calendar does can be typed or pasted too.",
     "The label names the group of parts. An error is announced with it.",
     "The calendar is a dialog: it keeps the focus until it closes, then gives it back."
   ]
@@ -112,7 +128,7 @@ defmodule LanternDemoWeb.Examples.DatePicker do
       with {:ok, from} <- Date.from_iso8601(params["from"] || ""),
            {:ok, to} <- Date.from_iso8601(params["to"] || "") do
         if Date.after?(from, to),
-          do: "The start is after the end.",
+          do: "The first day is after the last.",
           else: "#{Date.diff(to, from) + 1} days"
       else
         _ -> "Choose both days."

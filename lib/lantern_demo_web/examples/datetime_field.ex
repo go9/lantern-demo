@@ -36,10 +36,26 @@ defmodule LanternDemoWeb.Examples.DatetimeField do
   />
   """
 
+  example :format,
+          "Another order, 24 hours",
+          "Set it once for the whole app in its config, or for one field with format.",
+          ~S"""
+          <.datetime_field
+            id="departs"
+            name="departs"
+            mode="datetime"
+            format="dd.mm.yyyy 24h"
+            value={~N[2026-12-24 14:30:00]}
+            aria-label="Departs at"
+          />
+          """
+
   @keyboard [
     {["Tab"], "Go to the field, and out of it again."},
     {["←", "→"], "Go to the previous or next part."},
     {["↑", "↓"], "Raise or lower the part."},
+    {["Home", "End"], "Smallest or largest value of the part."},
+    {["⌘", "V"], "Paste a whole date, such as 2027-03-15."},
     {["Backspace"], "Empty the part, then go to the one before it."}
   ]
 
