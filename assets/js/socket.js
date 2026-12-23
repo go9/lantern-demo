@@ -1,11 +1,12 @@
 import { Socket } from "phoenix"
 import { LiveSocket } from "phoenix_live_view"
 import LanternUIHooks from "lantern_ui/priv/static/lantern_ui_hooks.js"
+import LanternUIAgentHooks from "lantern_ui/priv/static/lantern_ui_agent.js"
 
 export function connect({ hooks = {}, uploaders = {} } = {}) {
   const csrf = document.querySelector("meta[name='csrf-token']").content
   const liveSocket = new LiveSocket("/live", Socket, {
-    hooks: { ...LanternUIHooks, ...hooks },
+    hooks: { ...LanternUIHooks, ...LanternUIAgentHooks, ...hooks },
     uploaders,
     params: () => ({ _csrf_token: csrf, nav: document.cookie.match(/(?:^|; )nav=([^;]*)/)?.[1] }),
   })

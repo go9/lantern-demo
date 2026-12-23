@@ -5,6 +5,7 @@ defmodule LanternDemoWeb.Examples.Previews do
   """
   use Phoenix.Component
   use LanternUI
+  use LanternUI.Agent
 
   @doc "The example as markup that stays as it is: no hooks, so 50 of them load no scripts."
   def still(slug) do
@@ -618,6 +619,29 @@ defmodule LanternDemoWeb.Examples.Previews do
         <:action><.button variant="solid" color="danger">Delete</.button></:action>
       </.danger_zone_item>
     </.danger_zone>
+    """
+  end
+
+  # Agent
+
+  def preview(%{of: "loading-state"} = assigns) do
+    ~H"""
+    <.loading_state id="p-loading-state" label="Reading 12 files" />
+    """
+  end
+
+  def preview(%{of: "thinking"} = assigns) do
+    ~H"""
+    <.thinking id="p-thinking">
+      <:step>Reading the briefs</:step>
+      <:step detail="6 flavors">Comparing notes</:step>
+    </.thinking>
+    """
+  end
+
+  def preview(%{of: "text"} = assigns) do
+    ~H"""
+    <p>Order from <.entity_chip name="Cedar Farms" color="success" /> in <.pill>7 days</.pill>.</p>
     """
   end
 

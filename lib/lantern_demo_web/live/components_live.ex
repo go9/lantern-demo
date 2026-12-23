@@ -7,7 +7,8 @@ defmodule LanternDemoWeb.ComponentsLive do
   import LanternDemoWeb.Site.Shell
 
   alias LanternDemoWeb.Examples.Previews
-  alias LanternDemoWeb.Site.Catalog
+  alias LanternDemoWeb.Site.{Catalog, Example}
+  alias Phoenix.LiveView.JS
 
   # Examples that need two columns of the index. Together they fill every row of six.
   @wide ~w(input textarea slider date-picker data-table table sortable
@@ -19,8 +20,17 @@ defmodule LanternDemoWeb.ComponentsLive do
 
   def handle_params(%{"slug" => slug} = params, _uri, socket) do
     case Catalog.get(slug) do
-      nil -> {:noreply, push_navigate(socket, to: "/components")}
-      component -> {:noreply, component.examples.params(params, show(socket, component))}
+      nil ->
+        {:noreply, push_navigate(socket, to: "/components")}
+
+      %{ready: false} = component ->
+        {:noreply,
+         assign(socket, component: component, page_title: "#{component.name} · Lantern")}
+
+      component ->
+        look = if component.purpose == "Agent" and params["look"] == "beautiful", do: "beautiful"
+        socket = socket |> assign(look: look) |> show(component)
+        {:noreply, component.examples.params(params, socket)}
     end
   end
 
@@ -34,6 +44,7 @@ defmodule LanternDemoWeb.ComponentsLive do
     socket
     |> assign(component: component, page_title: "#{component.name} · Lantern")
     |> component.examples.init()
+    |> Example.run(component.examples)
   end
 
   # Events come from the examples, so the examples module answers them.
@@ -54,7 +65,7 @@ defmodule LanternDemoWeb.ComponentsLive do
         <section :for={{purpose, components} <- Catalog.purposes()}>
           <h2>{purpose}</h2>
           <ul class="tiles">
-            <li :for={c <- components} class={c.slug in @wide && "wide"}>
+            <li :for={c <- components} class={(c.slug in @wide or purpose == "Agent") && "wide"}>
               <.link {link_to(c.path)}>{c.name}</.link>
               <p>{c.summary}</p>
               <div class="still" data-of={c.slug} inert>{Previews.still(c.slug)}</div>
@@ -75,29 +86,62 @@ defmodule LanternDemoWeb.ComponentsLive do
     """
   end
 
-  def render(assigns) do
+  def render(%{component: %{ready: false}} = assigns) do
     ~H"""
     <.shell current={@component.path} open_groups={@open_groups}>
       <article class="component">
         <h1>{@component.name}</h1>
         <p class="lede">{@component.summary}</p>
+      </article>
+    </.shell>
+    """
+  end
+
+  def render(assigns) do
+    ~H"""
+    <.shell current={@component.path} open_groups={@open_groups} look={@look}>
+      <article class="component">
+        <h1>{@component.name}</h1>
+        <p class="lede">{@component.summary}</p>
+        <.tabs_list
+          :if={@component.purpose == "Agent"}
+          id="look"
+          class="look"
+          role="radiogroup"
+          aria-label="Look"
+          active_tab={@look || "lantern"}
+        >
+          <:tab name="lantern" phx-click={JS.patch(@component.path)}>Lantern</:tab>
+          <:tab name="beautiful" phx-click={JS.patch("#{@component.path}?look=beautiful")}>Beautiful</:tab>
+        </.tabs_list>
 
         <section :for={example <- @component.examples.examples()} id={"example-#{example.name}"}>
           <h2>{example.title}</h2>
           <p>{example.about}</p>
           <div class="example">
             <iframe
-              :if={example.name in @component.examples.framed()}
-              src={"/preview/#{@component.slug}/#{example.name}"}
+              :if={example.name in @component.examples.framed() and shown?(example.name, assigns)}
+              src={"/preview/#{@component.slug}/#{example.name}#{@look && "?look=#{@look}"}"}
               title={example.title}
               loading="lazy"
             />
             <div
               :if={example.name not in @component.examples.framed()}
-              class={["stage", @component.examples.stage()]}
+              class={["stage", @component.examples.stage(), @component.purpose == "Agent" && "agent", example.name in @component.examples.scripts() && "scripted"]}
+              data-lantern-theme={@look}
             >
-              {@component.examples.example(example.name, assigns)}
+              {if shown?(example.name, assigns), do: @component.examples.example(example.name, assigns)}
             </div>
+            <.button
+              :if={example.name in @component.examples.scripts()}
+              class="replay"
+              size="sm"
+              variant="ghost"
+              phx-click="replay"
+              phx-value-example={example.name}
+            >
+              Replay
+            </.button>
             <.code id={"code-#{example.name}"} source={example.source} />
           </div>
         </section>
@@ -130,6 +174,10 @@ defmodule LanternDemoWeb.ComponentsLive do
     </.shell>
     """
   end
+
+  # A script takes its example away for a moment to start again.
+  defp shown?(name, assigns),
+    do: name not in assigns.component.examples.scripts() or assigns[name] != nil
 
   attr :name, :atom, required: true
   attr :spec, :map, required: true

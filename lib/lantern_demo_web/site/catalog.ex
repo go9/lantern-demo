@@ -2,8 +2,10 @@ defmodule LanternDemoWeb.Site.Catalog do
   @moduledoc """
   Every Lantern component that stays: its name, what it is for, and the everyday words people
   search with. Functions, attributes and slots come from the library itself, and the examples
-  from the module in `LanternDemoWeb.Examples` with the same name.
+  from the module in `LanternDemoWeb.Examples` with the same name. An entry without an examples
+  module is still to be built: the sidebar has it, and nothing else.
   """
+  alias LanternUI.Agent, as: A
   alias LanternUI.Components, as: C
 
   @entries [
@@ -126,6 +128,65 @@ defmodule LanternDemoWeb.Site.Catalog do
        {C.Avatar, "Avatar", "Initials or a picture for a person.", "user profile photo initials"},
        {C.Theme, "Theme", "Change tokens while the app runs.",
         "dark mode light colors tokens branding"}
+     ]},
+    {"Agent",
+     [
+       {A.LoadingState, "Loading state", "An agent at work, on what and for how long.",
+        "ai spinner busy progress elapsed timer waiting pixel grid"},
+       {A.Thinking, "Thinking", "What an agent did to get to its answer, step by step.",
+        "ai reasoning steps trace search tools chain of thought"},
+       {A.StreamingText, "Streaming text", "An answer that types itself out, with its sources.",
+        "ai answer markdown citations follow up"},
+       {A.ApprovalCard, "Approval card", "Questions the agent asks before it acts.",
+        "ai human in the loop confirm permission question"},
+       {A.ApprovalExpired, "Expired approval", "A request nobody answered in time.",
+        "ai timeout lapsed countdown retry"},
+       {A.AgentAsk, "Agent ask", "One thing the agent needs now. The rest waits behind it.",
+        "ai question request queue stack"},
+       {A.ToolChips, "Tool chips", "Edits and tool calls as small chips.",
+        "ai function call code edit command"},
+       {A.TaskRows, "Task rows", "What each agent is doing: running, failed or done.",
+        "ai status jobs list capsules"},
+       {A.TaskPlan, "Task plan", "Approve a plan, then watch the same card run it.",
+        "ai todo steps approve run"},
+       {A.Chat, "Chat", "A chat panel with tabs, answers and a composer.",
+        "ai conversation assistant messages"},
+       {A.PromptBar, "Prompt bar", "Where people write to the agent, with sources and commands.",
+        "ai composer input mention slash model picker dictation"},
+       {A.RecommendationCard, "Recommendation card",
+        "What the agent suggests and how sure it is.", "ai suggestion confidence meter"},
+       {A.ContextCards, "Context cards", "The passages an answer is based on.",
+        "ai rag retrieval sources knowledge chunks"},
+       {A.DiffTable, "Diff table", "Changes the agent proposes in a table.",
+        "ai edits review accept reject rows"},
+       {A.RecordsTable, "Records table", "Records with tags, sorting and status.",
+        "crm grid contacts companies"},
+       {A.FilterTable, "Filter table", "Status chips that filter live rows.",
+        "chips status filter live"},
+       {A.SidebarNav, "Sidebar nav", "Workspaces and chats at the side, open or collapsed.",
+        "navigation workspace chats history"},
+       {A.Search, "Search", "Find a command or a chat as you type.",
+        "command palette filter empty state"},
+       {A.Flowchart, "Flowchart", "A trigger, its conditions and what follows.",
+        "workflow automation nodes canvas"},
+       {A.InsightCards, "Insight cards", "Findings with live charts, one page at a time.",
+        "ai analytics chart carousel"},
+       {A.CodeBlock, "Code block", "Code with line numbers, or what changed in it.",
+        "ai source listing diff copy"},
+       {A.FineTuneCard, "Fine-tune card", "Properties the agent adjusts, open to correction.",
+        "ai inspector design properties"},
+       {A.SelectionActions, "Selection actions", "Hand a marked passage to the agent.",
+        "ai highlight rewrite toolbar"},
+       {A.AgentScreen, "Agent screen", "Watch the screen an agent works on.",
+        "ai computer use browser remote record"},
+       {A.AgentAvatar, "Agent avatar", "A marble grown from the agent's name.",
+        "ai profile picture identity"},
+       {A.CredentialSetup, "Credential setup", "Paste the keys in any order, then connect.",
+        "api key secret token integration"},
+       {A.AutomationSentence, "Automation sentence", "An automation as a sentence to edit.",
+        "ai rule trigger schedule tags"},
+       {A.Text, "Text", "Shimmering labels, names and values inside a sentence.",
+        "shimmer entity chip pill value status inline"}
      ]}
   ]
 
@@ -161,15 +222,22 @@ defmodule LanternDemoWeb.Site.Catalog do
   @leaving ~w(dropdown_custom line_chart area_chart bar_chart chart_settings page_header
               state_glyph run_glyph sync_glyph source_glyph form_actions form_group)a
 
-  @doc "All components, by name."
-  def all, do: Enum.sort_by(entries(), & &1.name)
+  @doc "All components with a finished page, by name."
+  def all, do: entries() |> Enum.filter(& &1.ready) |> Enum.sort_by(& &1.name)
 
-  @doc "All components as `{purpose, components}`, in the order the index shows them."
-  def purposes, do: entries() |> Enum.chunk_by(& &1.purpose) |> Enum.map(&{hd(&1).purpose, &1})
+  @doc "The same as `{purpose, components}`, in the order the index shows them."
+  def purposes, do: entries() |> Enum.filter(& &1.ready) |> by_purpose()
+
+  @doc "Everything the sidebar lists, with the components that are still to be built."
+  def sidebar, do: by_purpose(entries()) ++ groups()
+
+  defp by_purpose(entries),
+    do: entries |> Enum.chunk_by(& &1.purpose) |> Enum.map(&{hd(&1).purpose, &1})
 
   defp entries do
     for {purpose, entries} <- @entries, {module, name, summary, words} <- entries do
       slug = slug(name)
+      examples = examples(purpose, slug)
 
       %{
         slug: slug,
@@ -178,13 +246,14 @@ defmodule LanternDemoWeb.Site.Catalog do
         words: words,
         purpose: purpose,
         module: module,
-        examples: examples(name),
+        examples: examples,
+        ready: Code.ensure_loaded?(examples),
         path: "/components/#{slug}"
       }
     end
   end
 
-  def get(slug), do: Enum.find(all(), &(&1.slug == slug))
+  def get(slug), do: Enum.find(entries(), &(&1.slug == slug))
 
   @doc "Guides, blocks and tools."
   def pages do
@@ -239,11 +308,11 @@ defmodule LanternDemoWeb.Site.Catalog do
         do: to_string(word)
   end
 
-  defp examples(name) do
-    Module.concat(
-      LanternDemoWeb.Examples,
-      name |> slug() |> String.replace("-", "_") |> Macro.camelize()
-    )
+  defp examples(purpose, slug) do
+    folder =
+      if purpose == "Agent", do: LanternDemoWeb.Examples.Agent, else: LanternDemoWeb.Examples
+
+    Module.concat(folder, slug |> String.replace("-", "_") |> Macro.camelize())
   end
 
   defp slug(name), do: name |> String.downcase() |> String.replace(" ", "-")

@@ -72,6 +72,42 @@ defmodule LanternDemoWeb.SiteTest do
     end
   end
 
+  test "a component that is still to be built is in the sidebar and nowhere else" do
+    entries = for {"Agent", entries} <- Catalog.sidebar(), entry <- entries, do: entry
+    assert length(entries) == 28
+
+    for %{ready: false} = entry <- entries do
+      lede = entry.path |> page() |> LazyHTML.from_document() |> LazyHTML.query(".lede")
+      assert LazyHTML.text(lede) == entry.summary
+      refute entry in Catalog.all()
+      refute entry in Catalog.search(entry.name)
+    end
+  end
+
+  test "the look of the agent pages goes along to the next one" do
+    {:ok, view, _} = live(build_conn(), "/components/thinking")
+    refute has_element?(view, ".stage[data-lantern-theme]")
+    view |> element("#look button", "Beautiful") |> render_click()
+
+    {:ok, view, _} = live(build_conn(), "/components/thinking?look=beautiful")
+    assert has_element?(view, ".stage[data-lantern-theme=beautiful]")
+    assert has_element?(view, "#site-sidebar a[href='/components/text?look=beautiful']")
+    assert has_element?(view, "#site-sidebar a[href='/components/button']")
+  end
+
+  test "a script plays its frames, and Replay starts it again" do
+    {:ok, view, _} = live(build_conn(), "/components/loading-state")
+    shows = fn label -> has_element?(view, "#drive [role=status]", label) end
+
+    assert shows.("Reading 12 files")
+    Process.sleep(3100)
+    assert shows.("Comparing suppliers")
+
+    view |> element("button[phx-value-example=drive]") |> render_click()
+    Process.sleep(20)
+    assert shows.("Reading 12 files")
+  end
+
   test "the examples on the button page work" do
     {:ok, view, _} = live(build_conn(), "/components/button")
     view |> element("button[phx-click=bookmark]") |> render_click()
