@@ -631,6 +631,21 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
+  def preview(%{of: "relative-time"} = assigns) do
+    ~H"""
+    <p>Paid <.relative_time datetime={DateTime.add(DateTime.utc_now(), -200)} /></p>
+    """
+  end
+
+  def preview(%{of: "collapsible"} = assigns) do
+    ~H"""
+    <.collapsible open>
+      <:header>Advanced</:header>
+      Timeout: 30 seconds
+    </.collapsible>
+    """
+  end
+
   def preview(%{of: "theme"} = assigns) do
     ~H"""
     <div class="row">

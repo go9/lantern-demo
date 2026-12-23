@@ -62,6 +62,8 @@ defmodule LanternDemoWeb.Site.Catalog do
        {C.Stat, "Stat", "One number with its label and trend.", "metric kpi number tile"},
        {C.Timeline, "Timeline", "Events in the order they happened.",
         "history activity feed log steps"},
+       {C.RelativeTime, "Relative time", "How long ago something was, kept right.",
+        "ago timeago date timestamp since moment"},
        {C.LogView, "Log view", "Timestamped log lines with a severity.",
         "logs console terminal output"},
        {C.DiffViewer, "Diff viewer", "What changed between two texts.",
@@ -114,6 +116,8 @@ defmodule LanternDemoWeb.Site.Catalog do
         "path trail location"},
        {C.Accordion, "Accordion", "Sections that open and close in place.",
         "collapse expand faq disclosure"},
+       {C.Collapsible, "Collapsible", "One section that opens and closes.",
+        "disclosure details expand collapse show hide toggle"},
        {C.Card, "Card", "A titled surface for related content.", "panel box container tile"},
        {C.Separator, "Separator", "A line between two groups.", "divider rule hr line"}
      ]},
