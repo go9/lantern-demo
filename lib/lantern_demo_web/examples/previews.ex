@@ -1211,6 +1211,12 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
+  def preview(%{of: "env-input"} = assigns) do
+    ~H"""
+    <.env_input id="p-env" name="p-env" label="Variables" rows={3} placeholder="PORT=4000" />
+    """
+  end
+
   def preview(%{of: "theme"} = assigns) do
     ~H"""
     <div class="row">

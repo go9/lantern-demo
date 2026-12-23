@@ -45,6 +45,8 @@ defmodule LanternDemoWeb.Site.Catalog do
         "chips tokens labels multiple emails list"},
        {C.FieldRows, "Field rows", "A list of fields that people make longer and shorter.",
         "nested form inputs_for add remove repeat dynamic"},
+       {C.EnvInput, "Env input", "A field for many NAME=value lines, such as a .env file.",
+        "dotenv environment variables secrets paste import key value"},
        {C.FileUpload, "File upload", "A drop area, and a row for each file.",
         "dropzone drag drop attachment upload progress paste"},
        {C.Checkbox, "Checkbox", "Turn one option on, or several in a list.",
