@@ -9,6 +9,7 @@ config :lantern_demo, LanternDemoWeb.Endpoint,
   adapter: Bandit.PhoenixAdapter,
   secret_key_base: String.duplicate("lantern_demo_secret", 4),
   live_view: [signing_salt: "lantern_demo_salt"],
+  # LiveView uploads need it.
   pubsub_server: LanternDemo.PubSub,
   render_errors: [formats: [html: LanternDemoWeb.ErrorHTML], layout: false]
 
