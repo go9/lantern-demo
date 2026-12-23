@@ -17,7 +17,7 @@ defmodule LanternDemoWeb.Endpoint do
     at: "/",
     from: :lantern_demo,
     gzip: false,
-    only: ~w(app.js favicon.svg docs.css acme.css wn)
+    only: ~w(app.js posthog.slim.js posthog_page_views.js favicon.svg docs.css acme.css wn)
   )
 
   plug(Plug.Static,
