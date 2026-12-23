@@ -4,12 +4,20 @@ defmodule LanternDemoWeb.Examples.Sortable do
 
   example :board,
           "Between lists",
-          "Drag a ticket, or focus it and press Alt with an arrow. The server moves it. The button is for touch.",
+          "Drag a ticket, or focus it and press Alt with an arrow. Done takes only from Doing. A third ticket in Doing goes back.",
           ~S"""
           <div class="board">
             <section :for={{key, title, tickets} <- @board} aria-label={title}>
               <h3>{title}</h3>
-              <.sortable id={"board-#{key}"} key={key} group="board" on_drop="drop" reorder>
+              <.sortable
+                id={"board-#{key}"}
+                key={key}
+                group="board"
+                accepts={if key == "done", do: ["doing"]}
+                on_drop="drop"
+                optimistic
+                reorder
+              >
                 <ul>
                   <li
                     :for={ticket <- tickets}
@@ -21,7 +29,7 @@ defmodule LanternDemoWeb.Examples.Sortable do
                   >
                     {ticket}
                     <.button
-                      :if={key != "done"}
+                      :if={key == "doing"}
                       size="icon-xs"
                       variant="ghost"
                       label={"Move #{ticket} to Done"}
@@ -107,8 +115,14 @@ defmodule LanternDemoWeb.Examples.Sortable do
     )
   end
 
-  def handle_event("drop", %{"ids" => ids, "to" => to, "before_id" => before}, socket),
-    do: {:noreply, update(socket, :board, &move(&1, ids, to, before))}
+  def handle_event("drop", %{"ids" => ids, "to" => to, "before_id" => before}, socket) do
+    board = move(socket.assigns.board, ids, to, before)
+
+    # The card has already moved in the browser; `ok: false` sends it back.
+    if allowed?(socket.assigns.board, board),
+      do: {:noreply, assign(socket, board: board)},
+      else: {:reply, %{ok: false}, socket}
+  end
 
   def handle_event("finish", %{"ticket" => ticket}, socket),
     do: {:noreply, update(socket, :board, &move(&1, [ticket], "done", nil))}
@@ -128,6 +142,14 @@ defmodule LanternDemoWeb.Examples.Sortable do
     for {key, title, tickets} <- board,
         do: {key, title, if(key == to, do: put(tickets, ids, before), else: tickets -- ids)}
   end
+
+  # Checked here too: Doing holds two, and Done takes only what was in Doing.
+  defp allowed?(old, new) do
+    length(tickets(new, "doing")) <= 2 and
+      tickets(new, "done") -- (tickets(old, "done") ++ tickets(old, "doing")) == []
+  end
+
+  defp tickets(board, key), do: Enum.find_value(board, fn {k, _, list} -> k == key && list end)
 
   # The ids come from the browser.
   defp known(items, ids), do: Enum.filter(items, &(&1 in ids))
