@@ -8,6 +8,7 @@ defmodule LanternDemoWeb.Examples.FlowCanvas do
           ~S"""
           <.flow_canvas
             id="services"
+            direction="down"
             label="Services and what they use"
             nodes={@nodes}
             edges={@edges}
@@ -66,6 +67,7 @@ defmodule LanternDemoWeb.Examples.FlowCanvas do
           ~S"""
           <.flow_canvas
             id="rooms"
+            direction="down"
             label="Rooms and their sensors"
             storage_key="demo-rooms"
             nodes={[
@@ -107,7 +109,7 @@ defmodule LanternDemoWeb.Examples.FlowCanvas do
 
   example :large,
           "Larger than the screen",
-          "It never starts smaller than you can read, and start_at names the boxes to begin with. With readonly nobody moves or joins them.",
+          "It never starts smaller than you can read, and start_at names the boxes to begin with. A phone shows all of them first. With readonly nobody moves or joins them.",
           ~S"""
           <.flow_canvas
             id="packages"
