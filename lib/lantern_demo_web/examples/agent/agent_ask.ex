@@ -109,12 +109,81 @@ defmodule LanternDemoWeb.Examples.Agent.AgentAsk do
   />
   """
 
+  example :press,
+          "One press",
+          "Each option is a button. One that cannot be undone asks again.",
+          ~S"""
+          <.agent_ask
+            id="press"
+            type="choice"
+            title="What about the batch `P-118`?"
+            press
+            waiting_since={@asked_at}
+            options={[
+              %{label: "Throw it away", value: "drop", confirm: "This removes 40 tubs from the stock."},
+              %{label: "Sell it today", value: "sell", description: "At half the price"}
+            ]}
+            recommended="sell"
+            other="Something else"
+            discuss="Discuss"
+            on_submit="answer"
+          >
+            It melted a little on the way.
+            <:details>The truck stood in the sun for 20 minutes, and the tubs reached −9 °C.</:details>
+          </.agent_ask>
+          """
+
+  example :reasons,
+          "With a reason",
+          "Ask for a reason with either answer, or let people add a comment.",
+          ~S"""
+          <.stack>
+            <.agent_ask
+              id="reasons"
+              title="Send the menu without a check of the prices?"
+              submit="Send it"
+              submit_reason="Why is that fine?"
+              decline="Send back…"
+              decline_reason="What has to change?"
+              on_submit="answer"
+            />
+            <.agent_ask id="comment" title="Print 200 menus?" comment="Add a comment" on_submit="answer">
+              <:action><.button size="sm" variant="link" color="neutral" href="#comment">View the menu</.button></:action>
+            </.agent_ask>
+            <.agent_ask
+              id="blocked"
+              title="Open the Harbor shop?"
+              disabled_reason="You can do that once the freezer is cold."
+              on_submit="answer"
+            />
+          </.stack>
+          """
+
+  example :plain,
+          "Without a card",
+          "For inside a row or a panel. Once it is done, one line is left.",
+          ~S"""
+          <.stack>
+            <.agent_ask
+              id="plain"
+              variant="plain"
+              type="text"
+              title="How do we call the summer menu?"
+              recommended="Cold & Bright"
+              on_submit="answer"
+            />
+            <.agent_ask id="plain-done" variant="plain" title="Which color?" state="done" note="Answered: Mint" />
+          </.stack>
+          """
+
   example :choices, "Several choices", "The answer is a list.", ~S"""
   <.agent_ask
     id="choices"
     type="choices"
     title="Which shops get the new flavor?"
-    options={["Mission St", "Harbor", "Old Town"]}
+    options={["Mission St", "Harbor", "Old Town", "Airport"]}
+    min={1}
+    max={2}
     on_submit="answer"
   />
   """
@@ -139,6 +208,8 @@ defmodule LanternDemoWeb.Examples.Agent.AgentAsk do
     state={@secret}
     note="PRINTER_KEY is set"
     submit="Save"
+    help="Saved for the shop in Harbor."
+    confirm_word="harbor"
     on_submit="secret"
   >
     Scoop Ops is only told that it is set.
@@ -171,7 +242,11 @@ defmodule LanternDemoWeb.Examples.Agent.AgentAsk do
 
   def init(socket) do
     socket
-    |> assign(error: nil, secret: "waiting")
+    |> assign(
+      asked_at: DateTime.add(DateTime.utc_now(), -3, :hour),
+      error: nil,
+      secret: "waiting"
+    )
     |> Phoenix.LiveView.allow_upload(:menu, accept: ~w(.pdf .png .jpg), max_file_size: 5_000_000)
   end
 
@@ -214,7 +289,7 @@ defmodule LanternDemoWeb.Examples.Agent.AgentAsk do
   end
 
   def handle_event("answer", params, socket) do
-    params = params |> Map.take(~w(answer answer_other action)) |> inspect()
+    params = params |> Map.take(~w(answer answer_other comment action)) |> inspect()
     {:noreply, LanternUI.send_toast(socket, :info, "The server got #{params}")}
   end
 end
