@@ -9,7 +9,7 @@ defmodule LanternDemoWeb.Examples.Charts do
 
   example :line,
           "Over time",
-          "One line for each series. Point at the chart, or use the arrow keys, to read a day.",
+          "One line for each series. Point at the chart, or use the arrow keys, to read a day. A click in the legend hides a series.",
           ~S"""
           <.time_series_chart series={@traffic} aria_label="Orders and refunds per day" />
           """
@@ -70,7 +70,7 @@ defmodule LanternDemoWeb.Examples.Charts do
 
   example :stacked,
           "Parts of a total",
-          "Stack series that add up. Use stacked_area for many days.",
+          "Stack series that add up. The values end with their total. Use stacked_area for many days.",
           ~S"""
           <.time_series_chart type="stacked_bar" series={@channels} aria_label="Orders per channel" />
           """
@@ -96,7 +96,8 @@ defmodule LanternDemoWeb.Examples.Charts do
           """
 
   @keyboard [
-    {["Tab"], "Move to the chart. All of it is one stop."},
+    {["Tab"], "Move to the chart, which is one stop, and then to each name in its legend."},
+    {["Space"], "On a name in the legend: hide or show that series."},
     {["→", "←"], "Read the next or the previous value. On horizontal bars also ↓ and ↑."},
     {["Home", "End"], "Go to the first or the last value."},
     {["PgUp", "PgDn"], "Move ten values."},
@@ -106,8 +107,9 @@ defmodule LanternDemoWeb.Examples.Charts do
 
   @accessibility [
     "Say what the chart shows in aria_label. Screen readers say it with the values of each place.",
-    "They also get a table of all values. With data_table=\"disclosure\" everyone can open it.",
-    "The legend and the values name each series, so nobody has to tell colors apart."
+    "They also get a table of all values, with the reference lines and annotations. With data_table=\"disclosure\" everyone can open it.",
+    "The legend and the values name each series, so nobody has to tell colors apart.",
+    "The title of a chart_card is an h2. When it is under another heading, bring your own in the heading slot."
   ]
 
   def init(socket) do
