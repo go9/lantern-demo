@@ -13,7 +13,6 @@ defmodule LanternDemoWeb.Examples.Breadcrumb do
   <.breadcrumb aria_label="Folder">
     <:item
       :for={{name, depth} <- Enum.with_index(@path, 1)}
-      current={depth == length(@path)}
       phx-click="open"
       phx-value-prefix={depth}
     >
