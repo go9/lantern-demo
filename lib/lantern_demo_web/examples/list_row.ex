@@ -46,6 +46,30 @@ defmodule LanternDemoWeb.Examples.ListRow do
           </.list_row>
           """
 
+  example :frame,
+          "A list in a frame",
+          "With a button in a row, a row that opens, and the rest behind one line.",
+          ~S"""
+          <.list_rows label="Servers">
+            <.list_row title="web-1" subtitle="Frankfurt">
+              <:trailing><.status_dot color="success">Running</.status_dot></:trailing>
+            </.list_row>
+            <.list_row title="web-2" subtitle="Oslo">
+              <:trailing><.status_dot color="danger">Down</.status_dot></:trailing>
+              <:content>The disk is full since 9:40. It restarts by itself when there is room.</:content>
+            </.list_row>
+            <.show_more label="Show 1 more" less_label="Show less">
+              <.list_row title="web-3" subtitle="Turin" inactive>
+                <:trailing><.status_dot>Off</.status_dot></:trailing>
+              </.list_row>
+            </.show_more>
+          </.list_rows>
+          """
+
+  example :none, "An empty list", "The frame stays, with one line in it.", ~S"""
+  <.list_rows label="Invites"><:empty>No open invites.</:empty></.list_rows>
+  """
+
   def init(socket) do
     assign(socket,
       tickets: [

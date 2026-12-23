@@ -933,6 +933,42 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
+  def preview(%{of: "secret-dialog"} = assigns) do
+    ~H"""
+    <.copy_field id="p-secret" label="Your new key" value="acme_test_h7Qw2nLx" />
+    """
+  end
+
+  def preview(%{of: "editable"} = assigns) do
+    ~H"""
+    <.editable id="p-editable" value="Autumn catalog" label="Title" on_save="rename" />
+    """
+  end
+
+  def preview(%{of: "status-dot"} = assigns) do
+    ~H"""
+    <.stack>
+      <.status_dot color="success">Running</.status_dot>
+      <.status_dot color="danger">Down</.status_dot>
+    </.stack>
+    """
+  end
+
+  def preview(%{of: "info-tip"} = assigns) do
+    ~H"""
+    <span>Roles <.info_tip id="p-info-tip" label="About roles">An owner can delete the project.</.info_tip></span>
+    """
+  end
+
+  def preview(%{of: "prose"} = assigns) do
+    ~H"""
+    <.prose size="sm">
+      <h3>Returns</h3>
+      <p>Send it back within <strong>30 days</strong>.</p>
+    </.prose>
+    """
+  end
+
   def preview(%{of: "copy-button"} = assigns) do
     ~H"""
     <.copy_field id="p-copy" prompt="$" value="mix deps.get" />

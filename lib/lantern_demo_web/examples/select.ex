@@ -75,6 +75,25 @@ defmodule LanternDemoWeb.Examples.Select do
   />
   """
 
+  example :text,
+          "As text",
+          "For the values of a detail page: text until people point at it. The options have groups and a dot of their own.",
+          ~S"""
+          <.select
+            id="task-state"
+            name="task-state"
+            aria-label="State"
+            value="todo"
+            variant="text"
+            options={[
+              {"Open", [%{label: "To do", value: "todo", color: "info"}, %{label: "Doing", value: "doing", color: "warning"}]},
+              {"Closed", [%{label: "Done", value: "done", color: "success"}]}
+            ]}
+          >
+            <:option :let={option}><.status_dot color={option.color}>{option.label}</.status_dot></:option>
+          </.select>
+          """
+
   @keyboard [
     {["Enter"], "Open the list, or choose the marked option."},
     {["↓"], "Open the list, or go to the next option."},

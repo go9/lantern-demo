@@ -32,6 +32,21 @@ defmodule LanternDemoWeb.Examples.RelativeTime do
   </p>
   """
 
+  example :format, "The time itself", "In the time zone and the language of the reader.", ~S"""
+  <.table>
+    <.table_body>
+      <.table_row :for={format <- ~w(date datetime time full)}>
+        <:cell>{format}</:cell>
+        <:cell><.relative_time datetime={@paid_at} format={format} /></:cell>
+      </.table_row>
+      <.table_row>
+        <:cell>nothing yet</:cell>
+        <:cell><.relative_time datetime={nil} empty="Never" /></:cell>
+      </.table_row>
+    </.table_body>
+  </.table>
+  """
+
   @accessibility [
     "A screen reader says the short text and then the full date.",
     "The full date is also the tooltip. A phone does not show it, so write out a date that people act on."

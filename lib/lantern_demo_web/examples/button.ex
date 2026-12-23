@@ -59,13 +59,16 @@ defmodule LanternDemoWeb.Examples.Button do
   <.button variant="ghost" phx-click="ghost">Ghost</.button>
   """
 
-  example :sizes, "Sizes", "24 to 40 pixels high, like the inputs. Use the size of what is next to it.", ~S"""
-  <.button size="xs" phx-click="xs">Extra small</.button>
-  <.button size="sm" phx-click="sm">Small</.button>
-  <.button phx-click="md">Medium</.button>
-  <.button size="lg" phx-click="lg">Large</.button>
-  <.button size="xl" phx-click="xl">Extra large</.button>
-  """
+  example :sizes,
+          "Sizes",
+          "24 to 40 pixels high, like the inputs. Use the size of what is next to it.",
+          ~S"""
+          <.button size="xs" phx-click="xs">Extra small</.button>
+          <.button size="sm" phx-click="sm">Small</.button>
+          <.button phx-click="md">Medium</.button>
+          <.button size="lg" phx-click="lg">Large</.button>
+          <.button size="xl" phx-click="xl">Extra large</.button>
+          """
 
   example :toggle, "Toggle", "Pressed says whether it is on. The server keeps the state.", ~S"""
   <.button pressed={@watching} phx-click="watch">Watch</.button>

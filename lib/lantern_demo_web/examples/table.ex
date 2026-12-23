@@ -111,11 +111,57 @@ defmodule LanternDemoWeb.Examples.Table do
           </.table>
           """
 
+  example :sort,
+          "Sort by a column",
+          "The title is a link, so the order is in the address. The whole row is a link too.",
+          ~S"""
+          <.table>
+            <.table_head sort={@sort} patch_fn={&"/components/table?sort=#{&1}"}>
+              <:col sort="name">City</:col>
+              <:col>Note</:col>
+              <:col sort="guests" sort_first="desc" numeric>Guests</:col>
+            </.table_head>
+            <.table_body>
+              <.table_row :for={city <- @cities} navigate="/components/data-table">
+                <:cell>{city.name}</:cell>
+                <:cell truncate>{city.note}</:cell>
+                <:cell numeric>{city.guests}</:cell>
+              </.table_row>
+            </.table_body>
+          </.table>
+          """
+
+  example :empty, "No rows", "One line that can hold a link.", ~S"""
+  <.table>
+    <.table_head><:col>City</:col><:col numeric>Guests</:col></.table_head>
+    <.table_body>
+      <:empty>No city matches. <.button variant="link" size="sm">Clear the filter</.button></:empty>
+    </.table_body>
+  </.table>
+  """
+
   @accessibility [
     "It is a real table with column headers, so a screen reader says the column with each cell.",
     "Give a column without a title hidden text, as in “Marked row”.",
     "Color alone does not mark a row for everyone. Say it in a cell too."
   ]
+
+  @cities [
+    %{
+      name: "Oslo",
+      guests: 120,
+      note: "The boat leaves at nine, and the harbor is a short walk from the station"
+    },
+    %{name: "Turin", guests: 340, note: "Two rooms"},
+    %{name: "Lyon", guests: 95, note: "Ask for the garden door"}
+  ]
+
+  def params(params, socket) do
+    sort = params["sort"] || "name"
+    field = if String.ends_with?(sort, "guests"), do: :guests, else: :name
+    order = if String.starts_with?(sort, "-"), do: :desc, else: :asc
+    assign(socket, sort: sort, cities: Enum.sort_by(@cities, &Map.get(&1, field), order))
+  end
 
   def init(socket) do
     assign(socket,

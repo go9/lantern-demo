@@ -43,7 +43,17 @@ defmodule LanternDemoWeb.Examples.Textarea do
   />
   """
 
+  example :draft, "A draft that stays", "Type, reload the page, and the text is still there. Sending it empties the field.", ~S"""
+  <form id="reply-form" phx-submit="reply">
+    <.textarea id="reply" name="reply" label="Reply" draft="demo-reply" rows={2} max_rows={6} />
+    <p><.button>Send</.button></p>
+  </form>
+  """
+
   def init(socket), do: assign(socket, note: "Customer asked for a call on Monday.")
+
+  def handle_event("reply", _params, socket),
+    do: {:noreply, LanternUI.clear_field(socket, "reply")}
 
   def handle_event("count", %{"note" => note}, socket), do: {:noreply, assign(socket, note: note)}
 end

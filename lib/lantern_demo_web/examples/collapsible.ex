@@ -37,6 +37,13 @@ defmodule LanternDemoWeb.Examples.Collapsible do
           <p><.button phx-click="comment">Add a comment</.button></p>
           """
 
+  example :quiet, "Without a box", "A small line for details inside other content.", ~S"""
+  <.collapsible id="quiet" variant="quiet">
+    <:header>Details</:header>
+    Checked against the last 30 days.
+  </.collapsible>
+  """
+
   @keyboard [{["Enter"], "Open or close the section."}, {["Space"], "The same."}]
   @accessibility [
     "For several sections under each other use the accordion.",

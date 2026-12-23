@@ -26,6 +26,10 @@ defmodule LanternDemoWeb.Examples.EmptyState do
   <.empty_state icon="check-circle" title="Your inbox is empty" />
   """
 
+  example :framed, "In a frame", "Where a list or a table would be.", ~S"""
+  <.empty_state framed icon="inbox" title="No files yet">Files you upload show up here.</.empty_state>
+  """
+
   def init(socket), do: assign(socket, projects: [])
 
   def handle_event("create", _params, socket),

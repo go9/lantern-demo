@@ -44,6 +44,23 @@ defmodule LanternDemoWeb.Examples.Modal do
           </.modal>
           """
 
+  example :footer,
+          "Buttons that stay",
+          "The content scrolls, the buttons do not. On a phone the main one is on top.",
+          ~S"""
+          <.button phx-click={LanternUI.open_dialog("invite")}>Invite people</.button>
+          <.modal id="invite" title="Invite people" size="lg">
+            <:description>They get an email with a link that works for a week.</:description>
+            <form id="invite-form" phx-submit={LanternUI.close_dialog("invite")}>
+              <.input id="invite-email" type="email" name="email" value="" label="Email" />
+            </form>
+            <:footer>
+              <.button phx-click={LanternUI.close_dialog("invite")}>Cancel</.button>
+              <.button variant="solid" form="invite-form">Invite</.button>
+            </:footer>
+          </.modal>
+          """
+
   @keyboard [
     {["Tab"], "Move inside the window. The focus does not leave it."},
     {["Esc"], "Close it. The focus goes back to the button that opened it."}
