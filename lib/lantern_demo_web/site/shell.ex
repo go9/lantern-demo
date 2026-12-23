@@ -114,7 +114,20 @@ defmodule LanternDemoWeb.Site.Shell do
 
   defp brand(assigns) do
     ~H"""
-    <.link href="/" class="brand"><img src="/favicon.svg" alt="" width="22" height="22" /> Lantern</.link>
+    <.link href="/" class="brand">
+      <%!-- The same drawing as favicon.svg, in the colors of the theme. --%>
+      <svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true">
+        <path
+          d="M6 6v24a12 12 0 0 0 12 12h24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="12"
+          stroke-linecap="round"
+        />
+        <circle cx="33" cy="15" r="15" fill="var(--lantern-accent)" />
+      </svg>
+      Lantern
+    </.link>
     """
   end
 

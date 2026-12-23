@@ -12,7 +12,7 @@ defmodule LanternDemoWeb.Examples.Avatar do
           "Picture",
           "Put an image inside. Give it a text when the name is not next to it.",
           ~S"""
-          <.avatar><img src="/favicon.svg" alt="Lantern" /></.avatar>
+          <.avatar><img src="/logo.svg" alt="Lantern" /></.avatar>
           """
 
   example :shapes, "Shapes and sizes", "Round for people, square for teams and projects.", ~S"""
