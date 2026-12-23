@@ -38,7 +38,7 @@ defmodule LanternDemoWeb.Examples.DiffViewer do
           </.stack>
           """
 
-  example :split, "Side by side", "For wide pages. A phone scrolls it sideways.", ~S"""
+  example :split, "Side by side", "For wide pages. Long lines wrap.", ~S"""
   <.diff_viewer
     id="config-split"
     mode="split"
