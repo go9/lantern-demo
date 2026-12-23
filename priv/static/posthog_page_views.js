@@ -7,6 +7,7 @@ const ALLOWED = new Set([
   "distinct_id",
   "$cookieless_mode",
   "$current_url",
+  "$host",
   "$pathname",
   "$title",
   "$lib",
