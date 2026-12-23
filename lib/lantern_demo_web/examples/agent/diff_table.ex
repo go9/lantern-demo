@@ -57,6 +57,7 @@ defmodule LanternDemoWeb.Examples.Agent.DiffTable do
               <.button
                 size="sm"
                 variant="solid"
+                color="accent"
                 class="lui-agent-btn"
                 disabled={changes(@proposal) == 0}
                 phx-click="apply"
@@ -102,6 +103,7 @@ defmodule LanternDemoWeb.Examples.Agent.DiffTable do
       </:col>
       <:col :let={ticket} label="Remove">
         <.button
+          type="button"
           size="icon-xs"
           variant="ghost"
           aria-label={"Remove #{ticket.title}"}
@@ -112,7 +114,7 @@ defmodule LanternDemoWeb.Examples.Agent.DiffTable do
         </.button>
       </:col>
       <:actions>
-        <.button size="sm" variant="ghost" class="lui-agent-btn" phx-click="add">Add a ticket</.button>
+        <.button type="button" size="sm" variant="ghost" class="lui-agent-btn" phx-click="add">Add a ticket</.button>
         <.button type="submit" size="sm" variant="solid" class="lui-agent-btn">Create</.button>
       </:actions>
     </.diff_table>

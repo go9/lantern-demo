@@ -32,7 +32,7 @@ defmodule LanternDemoWeb.Examples.Agent.FilterTable do
     style="max-width: 420px"
   >
     <:filter value="todo" color="warning">To do</:filter>
-    <:filter value="progress" color={6}>In progress</:filter>
+    <:filter value="progress" color="cyan">In progress</:filter>
     <:filter value="done" color="success">Completed</:filter>
     <:col :let={task} label="Task name" width="1.3fr">{task.name}</:col>
     <:col :let={task} label="Date" width="0.6fr">{task.date}</:col>

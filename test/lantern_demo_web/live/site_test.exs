@@ -108,6 +108,12 @@ defmodule LanternDemoWeb.SiteTest do
     assert shows.("Reading 12 files")
   end
 
+  test "Enter in a field of the plan creates it, and removes or adds nothing" do
+    form = "/components/diff-table" |> page() |> LazyHTML.from_document() |> LazyHTML.query("#tickets")
+    submits = LazyHTML.query(form, "button:not([type=button])")
+    assert submits |> LazyHTML.text() |> String.trim() == "Create"
+  end
+
   test "the examples on the button page work" do
     {:ok, view, _} = live(build_conn(), "/components/button")
     view |> element("button[phx-click=bookmark]") |> render_click()
