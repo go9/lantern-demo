@@ -11,7 +11,7 @@ defmodule LanternDemoWeb.Examples.Tree do
             id="files"
             label="Files"
             current_id={@current}
-            expanded_ids={@open}
+            open_ids={@open}
             on_select="select"
             on_toggle="toggle"
           >
@@ -37,7 +37,7 @@ defmodule LanternDemoWeb.Examples.Tree do
             :let={t}
             id="included"
             label="Files to include"
-            expanded_ids={@folders}
+            open_ids={@folders}
             on_toggle="toggle-folder"
             on_check="include"
             remember="demo-included"
@@ -78,7 +78,7 @@ defmodule LanternDemoWeb.Examples.Tree do
             id="services"
             label="Services"
             current_id={@service}
-            expanded_ids={@regions}
+            open_ids={@regions}
             on_select="select-service"
             on_toggle="toggle-region"
           >

@@ -21,9 +21,9 @@ defmodule LanternDemoWeb.Examples.Card do
     <:actions>
       <.button size="sm" variant="outline" phx-click="invite">Invite</.button>
     </:actions>
-    <.list_row title="Priya Shah" subtitle="Admin" />
-    <.list_row title="Tom Becker" subtitle="Member" />
-    <.list_row :if={@invited} title="Lee Fox" subtitle="Invited" />
+    <.list_row title="Priya Shah" description="Admin" />
+    <.list_row title="Tom Becker" description="Member" />
+    <.list_row :if={@invited} title="Lee Fox" description="Invited" />
   </.card>
   """
 

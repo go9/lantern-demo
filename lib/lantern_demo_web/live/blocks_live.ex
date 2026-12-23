@@ -300,10 +300,10 @@ defmodule LanternDemoWeb.BlocksLive do
       list_meta: %{params: %{}, current_page: 1, total_pages: 1, page_size: 10, total_count: 3},
       list_params: %{},
       stats: [
-        %{label: "Open tickets", value: "128", subtitle: "+12 this week"},
-        %{label: "In progress", value: "34", subtitle: "8 owners"},
-        %{label: "Merged today", value: "19", subtitle: "across 4 repos"},
-        %{label: "P95 review lag", value: "3.2h", subtitle: "-0.4h vs last week"}
+        %{label: "Open tickets", value: "128", description: "+12 this week"},
+        %{label: "In progress", value: "34", description: "8 owners"},
+        %{label: "Merged today", value: "19", description: "across 4 repos"},
+        %{label: "P95 review lag", value: "3.2h", description: "-0.4h vs last week"}
       ],
       series: [
         %{
@@ -422,7 +422,7 @@ defmodule LanternDemoWeb.BlocksLive do
         >
           <.stack gap="lg" style="max-width: 1120px; margin: 0 auto;">
             <.stat_grid>
-              <:stat :for={stat <- @stats} label={stat.label} value={stat.value} subtitle={stat.subtitle} />
+              <:stat :for={stat <- @stats} label={stat.label} value={stat.value} description={stat.description} />
             </.stat_grid>
             <.card title="Merged per day" description="Last 14 days across 4 repos.">
               <.time_series_chart
@@ -519,9 +519,9 @@ defmodule LanternDemoWeb.BlocksLive do
                 <:empty>
                   <.empty_state icon="document" title="No tickets match">
                     Try a different search, or create the first ticket.
-                    <:action>
+                    <:actions>
                       <.button size="sm" variant="solid" navigate="/blocks/form">New ticket</.button>
-                    </:action>
+                    </:actions>
                   </.empty_state>
                 </:empty>
               </.data_table>
@@ -762,13 +762,13 @@ defmodule LanternDemoWeb.BlocksLive do
                 Every ticket, inbox item, and invite goes with it. Type the workspace name to confirm.
               </:description>
               <:cancel><.button variant="outline" phx-click="close_confirm">Cancel</.button></:cancel>
-              <:action><.button variant="solid" color="danger" phx-click="confirm_delete">Delete workspace</.button></:action>
+              <:actions><.button variant="solid" color="danger" phx-click="confirm_delete">Delete workspace</.button></:actions>
             </.alert_dialog>
             <.card_grid min="16rem">
               <.card title="Empty">
                 <.empty_state icon="document" title="No tickets yet">
                   Create the first one to get the list going.
-                  <:action><.button size="sm" variant="solid" navigate="/blocks/form">New ticket</.button></:action>
+                  <:actions><.button size="sm" variant="solid" navigate="/blocks/form">New ticket</.button></:actions>
                 </.empty_state>
               </.card>
               <.card title="Loading">

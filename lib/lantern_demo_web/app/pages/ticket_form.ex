@@ -161,7 +161,7 @@ defmodule LanternDemoWeb.App.Pages.TicketForm do
     ~H"""
     <.empty_state icon="exclamation-circle" title="Ticket not found">
       It may have been deleted.
-      <:action><.button size="sm" variant="solid" patch="/app/tickets">Back to tickets</.button></:action>
+      <:actions><.button size="sm" variant="solid" patch="/app/tickets">Back to tickets</.button></:actions>
     </.empty_state>
     """
   end

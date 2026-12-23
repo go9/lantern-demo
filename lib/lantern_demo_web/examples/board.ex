@@ -22,7 +22,7 @@ defmodule LanternDemoWeb.Examples.Board do
               count={length(cards)}
               accepts={if key in ~w(accepted closed), do: ["review"], else: []}
               shortcut={%{"accepted" => "a", "closed" => "c"}[key]}
-              collapsed={key == "closed" and not @closed?}
+              open={key != "closed" or @closed?}
               on_collapse={key == "closed" && "fold"}
               empty="Nothing here"
             >

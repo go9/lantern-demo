@@ -4,7 +4,7 @@ defmodule LanternDemoWeb.Examples.Accordion do
 
   example :faq, "Questions", "One is open at a time.", ~S"""
   <.accordion id="faq">
-    <.accordion_item id="faq-plans" expanded>
+    <.accordion_item id="faq-plans" open>
       <:header>Can I change plans later?</:header>
       <:panel>Yes. The price changes from the next invoice.</:panel>
     </.accordion_item>
@@ -17,11 +17,11 @@ defmodule LanternDemoWeb.Examples.Accordion do
 
   example :multiple, "Several open", "Let people compare sections.", ~S"""
   <.accordion id="release-notes" multiple>
-    <.accordion_item id="notes-new" expanded>
+    <.accordion_item id="notes-new" open>
       <:header>New</:header>
       <:panel>Export orders to CSV.</:panel>
     </.accordion_item>
-    <.accordion_item id="notes-fixed" expanded>
+    <.accordion_item id="notes-fixed" open>
       <:header>Fixed</:header>
       <:panel>Refunds no longer time out.</:panel>
     </.accordion_item>
@@ -33,13 +33,13 @@ defmodule LanternDemoWeb.Examples.Accordion do
           "Give value. People still open and close sections, and your next change wins.",
           ~S"""
           <.accordion id="checkout" value={@open} on_change="toggle">
-            <.accordion_item id="checkout-address" expanded={"checkout-address" in @open}>
+            <.accordion_item id="checkout-address" open={"checkout-address" in @open}>
               <:header>1. Address</:header>
               <:panel>
                 <.button size="sm" phx-click="step" phx-value-section="payment">Use this address</.button>
               </:panel>
             </.accordion_item>
-            <.accordion_item id="checkout-payment" expanded={"checkout-payment" in @open}>
+            <.accordion_item id="checkout-payment" open={"checkout-payment" in @open}>
               <:header>2. Payment</:header>
               <:panel>
                 <.button size="sm" phx-click="step" phx-value-section="address">Back to the address</.button>

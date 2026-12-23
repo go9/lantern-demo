@@ -50,7 +50,7 @@ defmodule LanternDemoWeb.Site.Shell do
             label={group}
             icon={group_icon(group)}
             active={Enum.any?(entries, &(&1.path == @current))}
-            expanded={Enum.any?(entries, &(&1.path == @current))}
+            open={Enum.any?(entries, &(&1.path == @current))}
           >
             <:subnav>
               <.nav_item

@@ -49,12 +49,12 @@ defmodule LanternDemoWeb.Examples.Popover do
                 <.list_row
                   :for={{title, line, time} <- @news}
                   title={title}
-                  subtitle={line}
+                  description={line}
                   patch={"/components/popover?news=#{title}"}
                 >
                   <:leading><.status_dot color="info" label="New" /></:leading>
                   <:trailing>{time}</:trailing>
-                  <:action>
+                  <:actions>
                     <.button
                       size="icon-xs"
                       variant="ghost"
@@ -64,7 +64,7 @@ defmodule LanternDemoWeb.Examples.Popover do
                     >
                       <.icon name="x-mark" />
                     </.button>
-                  </:action>
+                  </:actions>
                 </.list_row>
                 <:empty>Nothing new.</:empty>
               </.list_rows>
@@ -81,7 +81,7 @@ defmodule LanternDemoWeb.Examples.Popover do
             <:content>
               <.list_rows label="Labels" size="sm">
                 <.list_row :for={label <- @labels} title={label}>
-                  <:action>
+                  <:actions>
                     <.button
                       size="icon-xs"
                       variant="ghost"
@@ -91,7 +91,7 @@ defmodule LanternDemoWeb.Examples.Popover do
                     >
                       <.icon name="x-mark" />
                     </.button>
-                  </:action>
+                  </:actions>
                 </.list_row>
                 <:empty>No labels yet.</:empty>
               </.list_rows>

@@ -13,13 +13,18 @@ defmodule LanternDemoWeb.Examples.Agent.AutomationSentence do
     %{id: "summarize", kind: "action", label: "summarize it", after: ","},
     %{id: "reply", kind: "action", label: "draft a reply", after: ","},
     %{id: "issue", kind: "action", label: "open an issue", after: ","},
-    %{id: "shop-ops", kind: "channel", label: "#shop-ops", hint: "42 people"},
-    %{id: "support", kind: "channel", label: "#support-team", hint: "18 people"},
-    %{id: "flavors", kind: "channel", label: "#flavor-lab", hint: "6 people"},
-    %{id: "weekdays", kind: "schedule", label: "every weekday at 9 am", hint: "Monday to Friday"},
-    %{id: "daily", kind: "schedule", label: "every day at 8 am", hint: "Daily"},
-    %{id: "monday", kind: "schedule", label: "every Monday at 9 am", hint: "Weekly"},
-    %{id: "friday", kind: "schedule", label: "every Friday at 4 pm", hint: "Weekly"}
+    %{id: "shop-ops", kind: "channel", label: "#shop-ops", description: "42 people"},
+    %{id: "support", kind: "channel", label: "#support-team", description: "18 people"},
+    %{id: "flavors", kind: "channel", label: "#flavor-lab", description: "6 people"},
+    %{
+      id: "weekdays",
+      kind: "schedule",
+      label: "every weekday at 9 am",
+      description: "Monday to Friday"
+    },
+    %{id: "daily", kind: "schedule", label: "every day at 8 am", description: "Daily"},
+    %{id: "monday", kind: "schedule", label: "every Monday at 9 am", description: "Weekly"},
+    %{id: "friday", kind: "schedule", label: "every Friday at 4 pm", description: "Weekly"}
   ]
 
   example :rule,
@@ -41,7 +46,7 @@ defmodule LanternDemoWeb.Examples.Agent.AutomationSentence do
               label={option.label}
               kind={option.kind}
               after={option[:after]}
-              hint={option[:hint]}
+              description={option[:description]}
             />
           </.automation_sentence>
           """

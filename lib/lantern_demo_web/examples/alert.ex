@@ -16,7 +16,7 @@ defmodule LanternDemoWeb.Examples.Alert do
   <.stack gap="sm">
     <.alert color="info" title="Maintenance on Sunday, 02:00 to 03:00" />
     <.alert color="success" title="Import finished" />
-    <.alert color="danger" title="Payment failed" subtitle="The bank said no." />
+    <.alert color="danger" title="Payment failed" description="The bank said no." />
     <.alert title="This project is archived" />
   </.stack>
   """
@@ -26,7 +26,7 @@ defmodule LanternDemoWeb.Examples.Alert do
           "A card with a colored edge, room for a longer text, and what to do about it.",
           ~S"""
           <.stack gap="sm">
-            <.alert variant="edge" color="danger" title="Why the order stopped" subtitle="Nothing was sent, and nothing was charged.">
+            <.alert variant="edge" color="danger" title="Why the order stopped" description="Nothing was sent, and nothing was charged.">
               Two things are missing.
               <ol style="margin: 0; padding-inline-start: 1.25rem; list-style: decimal">
                 <li>The street has no number.</li>

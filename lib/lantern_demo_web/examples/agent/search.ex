@@ -22,7 +22,7 @@ defmodule LanternDemoWeb.Examples.Agent.Search do
     placeholder="Search chats"
     on_select="open"
     empty="No chats yet"
-    hint="They show here once they start"
+    description="They show here once they start"
   >
     <:result :for={title <- @recent.titles} value={title}>{title}</:result>
   </.search>
@@ -45,7 +45,7 @@ defmodule LanternDemoWeb.Examples.Agent.Search do
             placeholder="Search the menu"
             on_search="find"
             empty="Not on the menu"
-            hint="Try peach or mint"
+            description="Try peach or mint"
           >
             <:result :for={flavor <- @found} patch={"?flavor=" <> flavor}>{flavor}</:result>
           </.search>

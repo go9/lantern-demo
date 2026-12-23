@@ -51,7 +51,7 @@ defmodule LanternDemoWeb.App.Pages.Project do
     ~H"""
     <.empty_state icon="folder" title="Project not found">
       It may have been removed.
-      <:action><.button size="sm" variant="solid" patch="/app/projects">All projects</.button></:action>
+      <:actions><.button size="sm" variant="solid" patch="/app/projects">All projects</.button></:actions>
     </.empty_state>
     """
   end
@@ -106,9 +106,9 @@ defmodule LanternDemoWeb.App.Pages.Project do
         </.list_row>
         <.empty_state :if={shown(@p_tickets, @p_filter) == []} icon="document" title="No tickets here">
           {if @p_tickets == [], do: "This project has no tickets yet.", else: "Nothing matches that filter."}
-          <:action>
+          <:actions>
             <.button size="sm" variant="solid" patch={"/app/tickets/new?project=#{@project.id}"}>New ticket</.button>
-          </:action>
+          </:actions>
         </.empty_state>
       </.card>
     </.stack>

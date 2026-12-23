@@ -14,7 +14,7 @@
       :for={order <- shown(@orders, @scope)}
       identifier={"##{order.id}"}
       title={order.customer}
-      subtitle={order.items}
+      description={order.items}
       patch={"/?order=#{order.id}"}
       selected={order.id == @order.id}
       aria-current={order.id == @order.id && "true"}
@@ -66,9 +66,9 @@
     <:cancel>
       <.button phx-click={LanternUI.close("orders-refund")}>Keep the order</.button>
     </:cancel>
-    <:action>
+    <:actions>
       <.button variant="solid" color="danger" phx-click="refund" phx-target={@myself}>Refund</.button>
-    </:action>
+    </:actions>
   </.alert_dialog>
   <.toast_group id="orders-toasts" placement="bottom-right" />
 </section>

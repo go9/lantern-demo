@@ -15,9 +15,9 @@ defmodule LanternDemoWeb.Examples.AlertDialog do
             <:cancel>
               <.button phx-click={LanternUI.close("delete-project")}>Keep it</.button>
             </:cancel>
-            <:action>
+            <:actions>
               <.button variant="solid" color="danger" phx-click="delete-project">Delete</.button>
-            </:action>
+            </:actions>
           </.alert_dialog>
           """
 
@@ -37,7 +37,7 @@ defmodule LanternDemoWeb.Examples.AlertDialog do
             <:cancel>
               <.button phx-click={LanternUI.close("delete-workspace")}>Keep it</.button>
             </:cancel>
-            <:action><.button variant="solid" color="danger">Delete</.button></:action>
+            <:actions><.button variant="solid" color="danger">Delete</.button></:actions>
           </.alert_dialog>
           """
 
@@ -50,9 +50,9 @@ defmodule LanternDemoWeb.Examples.AlertDialog do
             <:title>You are the last admin</:title>
             <:description>Make someone else an admin first.</:description>
             <:cancel><.button phx-click={LanternUI.close("last-admin")}>Stay</.button></:cancel>
-            <:action>
+            <:actions>
               <.button variant="solid" navigate="/components/radio">Choose an admin</.button>
-            </:action>
+            </:actions>
           </.alert_dialog>
           """
 
@@ -62,9 +62,9 @@ defmodule LanternDemoWeb.Examples.AlertDialog do
     <:title>Publish to 1,284 people?</:title>
     <:description>They get an email in the next minute.</:description>
     <:cancel><.button phx-click={LanternUI.close("publish")}>Not yet</.button></:cancel>
-    <:action>
+    <:actions>
       <.button variant="solid" phx-click={JS.push("publish") |> LanternUI.close("publish")}>Publish</.button>
-    </:action>
+    </:actions>
   </.alert_dialog>
   """
 

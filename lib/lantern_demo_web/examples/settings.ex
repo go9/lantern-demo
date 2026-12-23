@@ -6,7 +6,7 @@ defmodule LanternDemoWeb.Examples.Settings do
           "A page",
           "With tabs for separate areas. Read-only values fit in a section too.",
           ~S"""
-          <.settings_page title="Workspace" subtitle="For everyone in Acme.">
+          <.settings_page title="Workspace" description="For everyone in Acme.">
             <:tabs>
               <.tabs_list active_tab={@tab} aria-label="Workspace settings">
                 <:tab :for={tab <- ~w(General Billing)} name={tab} phx-click="tab">
@@ -52,7 +52,7 @@ defmodule LanternDemoWeb.Examples.Settings do
           <.setting
             for="digest"
             label="Weekly digest"
-            help="Every Monday at 9."
+            description="Every Monday at 9."
             on_change="save-setting"
             saved={@saved_setting == "digest"}
           >
@@ -99,14 +99,14 @@ defmodule LanternDemoWeb.Examples.Settings do
           ~S"""
           <.danger_zone>
             <.danger_zone_item title="Archive the project" description="People can still read it.">
-              <:action>
+              <:actions>
                 <.button phx-click="archive">{if @archived, do: "Restore", else: "Archive"}</.button>
-              </:action>
+              </:actions>
             </.danger_zone_item>
             <.danger_zone_item title="Delete the project" description="Its tickets are gone for good.">
-              <:action>
+              <:actions>
                 <.button variant="solid" color="danger" phx-click={LanternUI.open("delete-project")}>Delete</.button>
-              </:action>
+              </:actions>
             </.danger_zone_item>
           </.danger_zone>
           <.alert_dialog id="delete-project">
@@ -115,7 +115,7 @@ defmodule LanternDemoWeb.Examples.Settings do
             <:cancel>
               <.button phx-click={LanternUI.close("delete-project")}>Keep it</.button>
             </:cancel>
-            <:action><.button variant="solid" color="danger" phx-click="delete">Delete</.button></:action>
+            <:actions><.button variant="solid" color="danger" phx-click="delete">Delete</.button></:actions>
           </.alert_dialog>
           """
 

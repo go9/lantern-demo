@@ -41,7 +41,7 @@ defmodule LanternDemoWeb.Examples.Agent.DiffTable do
           <.diff_table
             id="proposal"
             title="Proposed menu cleanup"
-            hint={if !@proposal.applied, do: "Click changed rows to toggle"}
+            description={if !@proposal.applied, do: "Click changed rows to toggle"}
             rows={@proposal.rows}
             excluded={@proposal.excluded}
             on_toggle="toggle"
@@ -87,7 +87,7 @@ defmodule LanternDemoWeb.Examples.Agent.DiffTable do
 
   example :fields, "Fields in the cells", "Rows can come and go while someone types.", ~S"""
   <form id="tickets" phx-change="edit" phx-submit="create">
-    <.diff_table id="draft" title="Draft plan" hint={"#{length(@tickets)} tickets"} rows={@tickets}>
+    <.diff_table id="draft" title="Draft plan" description={"#{length(@tickets)} tickets"} rows={@tickets}>
       <:col :let={ticket} label="Ticket" width="44%">
         <.input id={"title-#{ticket.id}"} name={"title[#{ticket.id}]"} value={ticket.title} label={"Title of #{ticket.id}"} />
       </:col>

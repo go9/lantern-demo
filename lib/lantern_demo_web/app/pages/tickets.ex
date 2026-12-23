@@ -147,7 +147,7 @@ defmodule LanternDemoWeb.App.Pages.Tickets do
     ~H"""
     <.empty_state icon="document" title="No tickets yet">
       Create the first ticket to start the list.
-      <:action><.button size="sm" variant="solid" patch="/app/tickets/new">New ticket</.button></:action>
+      <:actions><.button size="sm" variant="solid" patch="/app/tickets/new">New ticket</.button></:actions>
     </.empty_state>
     """
   end
@@ -211,12 +211,12 @@ defmodule LanternDemoWeb.App.Pages.Tickets do
         <:empty>
           <.empty_state icon="document" title="No tickets match">
             Try a different search or clear the filters.
-            <:action>
+            <:actions>
               <.button size="sm" variant="outline" patch="/app/tickets">Clear filters</.button>
-            </:action>
-            <:action>
+            </:actions>
+            <:actions>
               <.button size="sm" variant="solid" patch="/app/tickets/new">New ticket</.button>
-            </:action>
+            </:actions>
           </.empty_state>
         </:empty>
       </.data_table>

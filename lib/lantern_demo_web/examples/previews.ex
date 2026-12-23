@@ -393,7 +393,7 @@ defmodule LanternDemoWeb.Examples.Previews do
       id="p-stat"
       label="Active users"
       value="1,284"
-      subtitle="Up 6% on last week"
+      description="Up 6% on last week"
     />
     """
   end
@@ -536,7 +536,7 @@ defmodule LanternDemoWeb.Examples.Previews do
       <:title>Delete this project?</:title>
       <:description>Its tickets are deleted too.</:description>
       <:cancel><.button>Keep it</.button></:cancel>
-      <:action><.button variant="solid" color="danger">Delete</.button></:action>
+      <:actions><.button variant="solid" color="danger">Delete</.button></:actions>
     </.alert_dialog>
     """
   end
@@ -607,7 +607,7 @@ defmodule LanternDemoWeb.Examples.Previews do
   def preview(%{of: "accordion"} = assigns) do
     ~H"""
     <.accordion id="p-accordion">
-      <.accordion_item id="p-accordion-1" expanded>
+      <.accordion_item id="p-accordion-1" open>
         <:header>Can I change plans later?</:header>
         <:panel>Yes. The price changes from the next invoice.</:panel>
       </.accordion_item>
@@ -730,7 +730,7 @@ defmodule LanternDemoWeb.Examples.Previews do
 
   def preview(%{of: "tree"} = assigns) do
     ~H"""
-    <.tree :let={t} id="p-tree" label="Files" current_id="p-orders" expanded_ids={["p-lib"]}>
+    <.tree :let={t} id="p-tree" label="Files" current_id="p-orders" open_ids={["p-lib"]}>
       <.tree_item tree={t} id="p-lib" label="lib">
         <.tree_item tree={t} id="p-orders" label="orders.ex" />
         <.tree_item tree={t} id="p-refunds" label="refunds.ex" />
@@ -774,7 +774,7 @@ defmodule LanternDemoWeb.Examples.Previews do
     ~H"""
     <.danger_zone>
       <.danger_zone_item title="Delete the project" description="Its tickets are gone for good.">
-        <:action><.button variant="solid" color="danger">Delete</.button></:action>
+        <:actions><.button variant="solid" color="danger">Delete</.button></:actions>
       </.danger_zone_item>
     </.danger_zone>
     """
