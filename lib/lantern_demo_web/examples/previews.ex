@@ -159,7 +159,7 @@ defmodule LanternDemoWeb.Examples.Previews do
 
   def preview(%{of: "datetime-field"} = assigns) do
     ~H"""
-    <.datetime_field id="p-datetime" mode={:datetime} value="2026-12-24T08:45" />
+    <.datetime_field id="p-datetime" mode="datetime" value="2026-12-24T08:45" />
     """
   end
 

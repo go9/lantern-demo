@@ -2,26 +2,15 @@ defmodule LanternDemoWeb.Examples.DatetimeField do
   @moduledoc false
   use LanternDemoWeb.Site.Example, stage: "narrow"
 
-  example :date, "Date", "Type the numbers. The field moves to the next part by itself.", ~S"""
-  <form id="start-form" phx-submit="start">
-    <.stack gap="sm">
-      <.datetime_field id="start" name="start" mode={:date} value={@start} aria-label="First day" />
-      <div><.button type="submit" size="sm">Save</.button></div>
-    </.stack>
-  </form>
-  <p>{if @start == "", do: "No date yet.", else: "First day: #{@start}"}</p>
-  """
-
-  example :time, "Time", "Set the precision to seconds when they matter.", ~S"""
-  <.datetime_field
-    id="ran-for"
-    name="ran_for"
-    mode={:time}
-    precision={:second}
-    value="00:12:30"
-    aria-label="Run time"
-  />
-  """
+  example :date,
+          "Date",
+          "Type the digits. The next part gets the focus by itself.",
+          ~S"""
+          <form id="start-form" phx-change="start">
+            <.datetime_field id="start" name="start" value={@start} aria-label="First day" />
+          </form>
+          <p>{if @start == "", do: "No date yet.", else: "The server has #{@start}."}</p>
+          """
 
   example :datetime,
           "Date and time",
@@ -30,17 +19,33 @@ defmodule LanternDemoWeb.Examples.DatetimeField do
           <.datetime_field
             id="logged-at"
             name="logged_at"
-            mode={:datetime}
-            value="2026-12-24T08:45"
+            mode="datetime"
+            value={~N[2026-12-24 08:45:00]}
             aria-label="Logged at"
           />
           """
 
+  example :time, "Time", "Show seconds or milliseconds when they matter.", ~S"""
+  <.datetime_field
+    id="finish"
+    name="finish"
+    mode="time"
+    precision="millisecond"
+    value={~T[14:03:27.518]}
+    aria-label="Finish time"
+  />
+  """
+
   @keyboard [
-    {["↑"], "Raise the marked part."},
-    {["↓"], "Lower the marked part."},
-    {["→"], "Go to the next part."},
-    {["Backspace"], "Clear the marked part."}
+    {["Tab"], "Go to the field, and out of it again."},
+    {["←", "→"], "Go to the previous or next part."},
+    {["↑", "↓"], "Raise or lower the part."},
+    {["Backspace"], "Empty the part, then go to the one before it."}
+  ]
+
+  @accessibility [
+    "A screen reader reads the parts as one group. Name it with aria-label.",
+    "The parts are real inputs, so phones show a number keyboard."
   ]
 
   def init(socket), do: assign(socket, start: "2027-01-04")
