@@ -146,7 +146,7 @@ defmodule LanternDemoWeb.App.Pages.Projects do
       </:col>
       <:col label="Progress" :let={p}>
         <span class="acme-status-cell">
-          <.progress shape="ring" completed={p.completed} scope={p.scope} size="sm" label={"#{p.name} progress"} />
+          <.progress shape="ring" value={p.completed} max={p.scope} size="sm" label={"#{p.name} progress"} />
           {p.completed} of {p.scope} done
         </span>
       </:col>
