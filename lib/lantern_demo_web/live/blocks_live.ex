@@ -482,7 +482,6 @@ defmodule LanternDemoWeb.BlocksLive do
                 path="/blocks/list"
                 fill
                 views={["list"]}
-                show_checkboxes={false}
                 search_field={:title}
                 row_navigate={& &1.href}
                 data-lantern-list-nav
@@ -562,8 +561,8 @@ defmodule LanternDemoWeb.BlocksLive do
                 <:footer>
                   <.progress
                     shape="ring"
-                    completed={@ticket.completed}
-                    scope={@ticket.scope}
+                    value={@ticket.completed}
+                    max={@ticket.scope}
                     size="sm"
                     label="Completion"
                   >

@@ -106,7 +106,7 @@ defmodule LanternDemoWeb.App.Pages.Dashboard do
         <.card title="Projects" description="Done out of total tickets">
           <.stack gap="md">
             <div :for={p <- @dash_projects} class="acme-project-line">
-              <.progress shape="ring" completed={p.completed} scope={p.scope} size="sm" label={p.name} />
+              <.progress shape="ring" value={p.completed} max={p.scope} size="sm" label={p.name} />
               <.link patch={"/app/projects/#{p.id}"} class="acme-link">{p.name} <span class="acme-muted">{p.completed}/{p.scope} done</span></.link>
               <span class="acme-muted">{p.summary}</span>
             </div>

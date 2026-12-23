@@ -195,7 +195,7 @@ defmodule LanternDemoWeb.Examples.Previews do
       )
 
     ~H"""
-    <.data_table id="p-data-table" rows={@rows} meta={@meta} path="/" pagination={false} selected_ids={[2]}>
+    <.data_table id="p-data-table" rows={@rows} meta={@meta} path="/" pagination={false} show_checkboxes selected_ids={[2]}>
       <:col :let={row} label="Name" field={:name} sortable>{row.name}</:col>
       <:col :let={row} label="Role" field={:role} sortable>{row.role}</:col>
     </.data_table>
@@ -261,7 +261,7 @@ defmodule LanternDemoWeb.Examples.Previews do
     <div class="board">
       <section :for={{key, title, tickets} <- @board} aria-label={title}>
         <h4>{title}</h4>
-        <.sortable id={"board-#{key}"} key={key} group="board" event="drop" reorder>
+        <.sortable id={"board-#{key}"} key={key} group="board" on_drop="drop" reorder>
           <ul>
             <li
               :for={ticket <- tickets}
@@ -346,12 +346,12 @@ defmodule LanternDemoWeb.Examples.Previews do
   def preview(%{of: "timeline"} = assigns) do
     ~H"""
     <.timeline>
-      <.timeline_item status={:danger} label="Failed" at="10:32" title="Deploy of api stopped" open>
+      <.timeline_item status="danger" label="Failed" at="10:32" title="Deploy of api stopped" open>
         <:detail>The health check did not answer within 30 seconds.</:detail>
       </.timeline_item>
-      <.timeline_item status={:done} label="Done" at="10:34" title="Rolled back to the last version" />
-      <.timeline_item status={:active} label="Now" at="13:41" title="Fix is live, watching errors" />
-      <.timeline_item status={:pending} label="Next" at="Tomorrow" title="Write down what happened" />
+      <.timeline_item status="done" label="Done" at="10:34" title="Rolled back to the last version" />
+      <.timeline_item status="active" label="Now" at="13:41" title="Fix is live, watching errors" />
+      <.timeline_item status="pending" label="Next" at="Tomorrow" title="Write down what happened" />
     </.timeline>
     """
   end
@@ -359,9 +359,9 @@ defmodule LanternDemoWeb.Examples.Previews do
   def preview(%{of: "log-view"} = assigns) do
     ~H"""
     <.log_view label="api">
-      <.log_line at="14:02:07" severity={:info}>GET /orders 200 in 18 ms</.log_line>
-      <.log_line at="14:02:09" severity={:error}>POST /refunds 502 from payments</.log_line>
-      <.log_line at="14:02:11" severity={:warning}>retrying in 2 s</.log_line>
+      <.log_line at="14:02:07" severity="info">GET /orders 200 in 18 ms</.log_line>
+      <.log_line at="14:02:09" severity="error">POST /refunds 502 from payments</.log_line>
+      <.log_line at="14:02:11" severity="warning">retrying in 2 s</.log_line>
     </.log_view>
     """
   end
@@ -570,7 +570,7 @@ defmodule LanternDemoWeb.Examples.Previews do
         The export works again. Can you check?
         <:footer>17:52</:footer>
       </.message>
-      <.message align="end" tone="primary">
+      <.message align="end" color="primary">
         <:header>You</:header>
         Just tried it, all good. Thanks!
         <:footer>17:53</:footer>
@@ -585,7 +585,7 @@ defmodule LanternDemoWeb.Examples.Previews do
       <.message_scroller_item id="p-scroller-1"><.message>Is the export fixed?</.message></.message_scroller_item>
       <.message_scroller_item id="p-scroller-2"><.message>Yes, since this morning.</.message></.message_scroller_item>
       <.message_scroller_item id="p-scroller-3">
-        <.message align="end" tone="primary">Great, thanks.</.message>
+        <.message align="end" color="primary">Great, thanks.</.message>
       </.message_scroller_item>
     </.message_scroller>
     """

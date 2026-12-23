@@ -2,6 +2,20 @@ defmodule LanternDemoWeb.Examples.Textarea do
   @moduledoc false
   use LanternDemoWeb.Site.Example, stage: "narrow"
 
+  example :rows,
+          "A longer answer",
+          "Rows set the first height. People can drag the corner.",
+          ~S"""
+          <.textarea id="reply" name="reply" label="Reply" rows={2} placeholder="Write a short answer" />
+          """
+
+  example :grow,
+          "Grows with the text",
+          "Starts at two rows, grows to eight, then scrolls.",
+          ~S"""
+          <.textarea id="answer" name="answer" label="Answer" rows={2} max_rows={8} />
+          """
+
   example :limit,
           "With a limit",
           "Count on the server and say how much is left before it runs out.",
@@ -17,10 +31,6 @@ defmodule LanternDemoWeb.Examples.Textarea do
             />
           </form>
           """
-
-  example :rows, "Height", "Rows set the first height. People can drag the corner.", ~S"""
-  <.textarea id="reply" name="reply" label="Reply" rows={2} placeholder="Write a short answer" />
-  """
 
   example :disabled, "Disabled", "The text stays readable but cannot change.", ~S"""
   <.textarea
