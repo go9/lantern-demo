@@ -39,7 +39,7 @@ footer { display: flex; gap: 24px; padding-block: 24px; border-top: 1px solid va
 .show { padding-block: 32px; background: var(--lantern-surface-sunken); }
 .show > p { margin: 0 0 20px; max-width: 44em; }
 .show details { margin-top: 20px; }
-summary { width: fit-content; cursor: pointer; }
+summary:not(.stage *) { width: fit-content; cursor: pointer; }
 .show .code { margin-top: 12px; border: 1px solid var(--lantern-border); border-radius: var(--lantern-radius-lg); overflow: hidden; }
 .orders { display: grid; grid-template-columns: 360px minmax(0, 1fr) 270px; gap: 16px; align-items: start; }
 .orders > :first-child { grid-column: 1 / -1; background: var(--lantern-surface-raised); }
