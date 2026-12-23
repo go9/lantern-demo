@@ -73,7 +73,7 @@ defmodule LanternDemoWeb.Examples.Settings do
             on_change="save-setting"
             error={@setting_errors["public"]}
           >
-            <.switch id="public" name="public" checked={@settings["public"] == "true"} controlled />
+            <.switch id="public" name="public" checked={@settings["public"] == "true"} />
           </.setting>
           <.setting
             for="sso"
@@ -153,7 +153,7 @@ defmodule LanternDemoWeb.Examples.Settings do
        |> assign(dirty: false, saved: name)
        |> LanternUI.send_toast(:success, "Saved.")}
 
-  def handle_event("save-setting", %{"_target" => [name]} = params, socket) do
+  def handle_event("save-setting", %{"setting" => name} = params, socket) do
     case check(name, params[name]) do
       :ok ->
         settings = Map.put(socket.assigns.settings, name, params[name])
