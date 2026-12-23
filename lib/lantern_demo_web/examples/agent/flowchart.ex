@@ -44,14 +44,14 @@ defmodule LanternDemoWeb.Examples.Agent.Flowchart do
               height={104}
             >
               <.flowchart_rule id="flavor" word="If" subject="order" icon="inbox" on_change="rule">
-                <.select name="if[property]" label="Property" value={@rules["if"]["property"]} options={@properties} />
+                <.select id="if-property" name="if[property]" label="Property" value={@rules["if"]["property"]} options={@properties} />
                 is
-                <.select name="if[value]" label="Value" value={@rules["if"]["value"]} options={@flavors} />
+                <.select id="if-value" name="if[value]" label="Value" value={@rules["if"]["value"]} options={@flavors} />
               </.flowchart_rule>
               <.flowchart_rule id="topping" word="and" subject="order" icon="inbox" on_change="rule">
-                <.select name="and[property]" label="Property" value={@rules["and"]["property"]} options={@properties} />
+                <.select id="and-property" name="and[property]" label="Property" value={@rules["and"]["property"]} options={@properties} />
                 is
-                <.select name="and[value]" label="Value" value={@rules["and"]["value"]} options={@toppings} />
+                <.select id="and-value" name="and[value]" label="Value" value={@rules["and"]["value"]} options={@toppings} />
               </.flowchart_rule>
             </:step>
           </.flowchart>
