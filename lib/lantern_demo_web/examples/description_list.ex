@@ -24,7 +24,7 @@ defmodule LanternDemoWeb.Examples.DescriptionList do
   """
 
   example :dense, "Dense", "For the side of a record. Values can be controls.", ~S"""
-  <.description_list layout="dense" columns={1}>
+  <.description_list layout="dense">
     <:item label="Status">
       <.badge color="warning">In progress</.badge>
     </:item>
