@@ -59,14 +59,14 @@ defmodule LanternDemoWeb.Site.Shell do
             :for={{group, entries} <- @groups}
             label={group}
             icon={group_icon(group)}
-            active={Enum.any?(entries, &current?(&1, @current))}
-            expanded={String.replace(group, ~r/\W+/, "-") in @open_groups or Enum.any?(entries, &current?(&1, @current))}
+            active={Enum.any?(entries, &(&1.path == @current))}
+            expanded={String.replace(group, ~r/\W+/, "-") in @open_groups or Enum.any?(entries, &(&1.path == @current))}
           >
             <:subnav>
               <.nav_item
                 :for={entry <- entries}
                 label={entry.name}
-                active={current?(entry, @current)}
+                active={entry.path == @current}
                 {link_to(entry.path)}
               />
             </:subnav>
@@ -106,12 +106,9 @@ defmodule LanternDemoWeb.Site.Shell do
     """
   end
 
-  @doc "New pages share one live session. Everything else is a normal page load."
-  def link_to("/components" <> _ = path), do: %{navigate: path}
-  def link_to(path), do: %{href: path}
-
-  # Some old pages show several components, so the part after # does not count.
-  defp current?(%{path: path}, current), do: hd(String.split(path, "#")) == current
+  @doc "All pages but the tools share one live session. A tool is a normal page load."
+  def link_to(path) when path in ["/db", "/storage", "/livecode"], do: %{href: path}
+  def link_to(path), do: %{navigate: path}
 
   defp group_icon(group), do: Map.fetch!(@icons, group)
 

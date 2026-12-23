@@ -4,7 +4,6 @@ defmodule LanternDemoWeb.Site.Catalog do
   search with. Functions, attributes and slots come from the library itself, and the examples
   from the module in `LanternDemoWeb.Examples` with the same name.
   """
-  alias LanternDemoWeb.Docs.Nav
   alias LanternUI.Components, as: C
 
   @entries [
@@ -122,15 +121,33 @@ defmodule LanternDemoWeb.Site.Catalog do
      ]}
   ]
 
-  # Old docs pages that are named differently from their component.
-  @old_names %{
-    "charts" => "area-chart",
-    "avatar" => "chat-kit",
-    "message" => "chat-kit",
-    "message-scroller" => "chat-kit",
-    "meter" => "progress-meter",
-    "progress" => "progress-meter"
-  }
+  @pages [
+    {"Guides",
+     [
+       {"/docs/getting-started/installation", "Installation", "Add Lantern to a Phoenix app."},
+       {"/docs/getting-started/ai", "AI legibility", "Help coding agents use Lantern well."},
+       {"/docs/foundations/colors", "Colors", "Every color is a token you can set."},
+       {"/docs/foundations/typography", "Typography", "Font families and text sizes."},
+       {"/docs/foundations/spacing", "Spacing", "Space, corners and density."}
+     ]},
+    {"Blocks",
+     [
+       {"/blocks/app-shell", "Shell", "Sidebar, top bar and content."},
+       {"/blocks/dashboard", "Dashboard", "Stats, a chart and recent activity."},
+       {"/blocks/list", "List", "Filter chips, search and a flat list."},
+       {"/blocks/detail", "Detail", "A record with its properties at the side."},
+       {"/blocks/settings", "Settings", "Grouped settings forms."},
+       {"/blocks/form", "Create form", "A form that checks what people type."},
+       {"/blocks/login", "Login", "A sign-in card."},
+       {"/blocks/destructive", "Destructive flow", "Confirm before you delete."}
+     ]},
+    {"Tools",
+     [
+       {"/db", "DB viewer", "A Postgres table editor."},
+       {"/storage", "S3 viewer", "An S3 file manager."},
+       {"/livecode", "LiveCode", "A code editor in the browser."}
+     ]}
+  ]
 
   # Functions the library will fold into another one or remove. New code should not learn them.
   @leaving ~w(dropdown_custom line_chart area_chart bar_chart chart_settings page_header
@@ -154,31 +171,17 @@ defmodule LanternDemoWeb.Site.Catalog do
         purpose: purpose,
         module: module,
         examples: examples(name),
-        path: old_path(slug, name) || "/components/#{slug}"
+        path: "/components/#{slug}"
       }
     end
   end
 
   def get(slug), do: Enum.find(all(), &(&1.slug == slug))
 
-  @doc "Guides, blocks and tools, which still live on their old pages."
+  @doc "Guides, blocks and tools."
   def pages do
-    for {id, group} <- [
-          {"getting-started", "Guides"},
-          {"foundations", "Guides"},
-          {"blocks", "Blocks"},
-          {"tools", "Tools"}
-        ],
-        section = Nav.section(id),
-        page <- section.pages,
-        page.kind != :members do
-      %{
-        name: page.title,
-        summary: page.desc,
-        words: "",
-        group: group,
-        path: Nav.path(page, section)
-      }
+    for {group, pages} <- @pages, {path, name, summary} <- pages do
+      %{name: name, summary: summary, words: "", group: group, path: path}
     end
   end
 
@@ -229,17 +232,11 @@ defmodule LanternDemoWeb.Site.Catalog do
   end
 
   defp examples(name) do
-    module =
-      Module.concat(
-        LanternDemoWeb.Examples,
-        name |> slug() |> String.replace("-", "_") |> Macro.camelize()
-      )
-
-    if Code.ensure_loaded?(module), do: module
+    Module.concat(
+      LanternDemoWeb.Examples,
+      name |> slug() |> String.replace("-", "_") |> Macro.camelize()
+    )
   end
-
-  defp old_path(slug, name),
-    do: if(!examples(name), do: Nav.legacy_path(@old_names[slug] || slug))
 
   defp slug(name), do: name |> String.downcase() |> String.replace(" ", "-")
 end

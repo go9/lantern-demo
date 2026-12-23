@@ -2,17 +2,48 @@ defmodule LanternDemoWeb.Site.Moved do
   @moduledoc "Sends old addresses to where the page lives now."
   import Plug.Conn
 
-  alias LanternDemoWeb.Docs.Nav
   alias LanternDemoWeb.Site.Catalog
 
   @moved %{
     ["docs"] => "/components",
     ["whats-new"] => "https://github.com/go9/lantern-ui/blob/main/CHANGELOG.md",
-    ["docs", "forms", "buttons"] => "/components/button",
     ["docs", "getting-started"] => "/docs/getting-started/installation",
     ["docs", "getting-started", "theming"] => "/docs/foundations/colors",
     ["docs", "blocks"] => "/blocks/dashboard",
     ["docs", "tools"] => "/db"
+  }
+
+  # The old docs had one page for several components. This is the first one of each.
+  @docs %{
+    "icons" => "icon",
+    "status" => "status-glyph",
+    "app-shell" => "app-shell",
+    "panels" => "sheet",
+    "dividers" => "separator",
+    "buttons" => "button",
+    "text-inputs" => "input",
+    "choice" => "checkbox",
+    "select" => "select",
+    "slider" => "slider",
+    "date-time" => "date-picker",
+    "tables-lists" => "table",
+    "data-table" => "data-table",
+    "stat-cards" => "stat",
+    "charts" => "charts",
+    "accordion-timeline" => "accordion",
+    "alerts" => "alert",
+    "toasts" => "toast",
+    "loading" => "loading",
+    "empty-states" => "empty-state",
+    "dialogs" => "modal",
+    "sheet" => "sheet",
+    "popover-tooltip" => "popover",
+    "menus" => "dropdown",
+    "command" => "command",
+    "tabs" => "tabs",
+    "breadcrumb-pagination" => "breadcrumb",
+    "nav-list" => "app-shell",
+    "chat-kit" => "message"
   }
 
   # Components that the library folds into another one or removes.
@@ -47,14 +78,11 @@ defmodule LanternDemoWeb.Site.Moved do
   defp target(["components", slug]) when is_map_key(@replaced, slug),
     do: "/components/#{@replaced[slug]}"
 
-  # A component without examples here still has its old page.
-  defp target(["components", slug]) do
-    case Catalog.get(slug) do
-      %{path: "/components/" <> _} -> nil
-      %{path: path} -> path
-      nil -> Nav.legacy_path(slug) || "/components"
-    end
-  end
+  defp target(["components", slug]), do: if(!Catalog.get(slug), do: "/components")
+  defp target(["docs", section, _]) when section in ["blocks", "tools"], do: "/components"
+
+  defp target(["docs", _section, page]) when is_map_key(@docs, page),
+    do: "/components/#{@docs[page]}"
 
   defp target(["docs", _section] = path), do: @moved[path] || "/components"
   defp target(path), do: @moved[path]

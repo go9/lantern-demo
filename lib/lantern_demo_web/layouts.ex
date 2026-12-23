@@ -5,7 +5,7 @@ defmodule LanternDemoWeb.Layouts do
 
   alias LanternDemoWeb.Endpoint
 
-  @doc "`@frame` says which pipeline the page came through: `:site`, `:legacy` or `:app`."
+  @doc "`@frame` says which pipeline the page came through: `:site`, `:tools` or `:app`."
   def root(assigns) do
     ~H"""
     <!DOCTYPE html>

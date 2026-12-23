@@ -58,9 +58,9 @@ defmodule LanternDemoWeb.Examples.AppShell do
 
   example :stack, "Even space", "A stack puts the same space between its children.", ~S"""
   <.stack gap="sm">
-    <.badge>One</.badge>
-    <.badge>Two</.badge>
-    <.badge>Three</.badge>
+    <.card>One</.card>
+    <.card>Two</.card>
+    <.card>Three</.card>
   </.stack>
   """
 

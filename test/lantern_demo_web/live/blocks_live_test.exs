@@ -42,9 +42,9 @@ defmodule LanternDemoWeb.BlocksLiveTest do
   test "only the component index links into /app" do
     assert build_conn() |> get("/components") |> html_response(200) =~ ~s(href="/app")
 
-    for s <- LanternDemoWeb.Docs.Nav.sections(), p <- s.pages, p.kind in [:members, :static] do
-      html = build_conn() |> get(LanternDemoWeb.Docs.Nav.path(p, s)) |> html_response(200)
-      refute html =~ ~s(href="/app), "#{p.id} links into the app"
+    for %{path: "/docs/" <> _ = path} <- LanternDemoWeb.Site.Catalog.pages() do
+      html = build_conn() |> get(path) |> html_response(200)
+      refute html =~ ~s(href="/app), "#{path} links into the app"
     end
   end
 

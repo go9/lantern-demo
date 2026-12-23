@@ -22,7 +22,15 @@ defmodule LanternDemoWeb.SiteTest do
       for %{name: name, source: source} <- examples do
         shown = document |> LazyHTML.query("#code-#{name}") |> LazyHTML.text()
         assert shown == String.trim(source), "#{component.name} #{name}"
-        assert count.("#example-#{name} .stage *") > 0, "#{component.name} #{name}"
+
+        if name in component.examples.framed() do
+          [src] =
+            document |> LazyHTML.query("#example-#{name} iframe") |> LazyHTML.attribute("src")
+
+          assert src |> page() |> LazyHTML.from_document() |> LazyHTML.query(".framed *") |> Enum.any?()
+        else
+          assert count.("#example-#{name} .stage *") > 0, "#{component.name} #{name}"
+        end
       end
 
       ids = document |> LazyHTML.query("[id]") |> LazyHTML.attribute("id")
@@ -50,9 +58,16 @@ defmodule LanternDemoWeb.SiteTest do
     assert Catalog.search("zzzz") == []
   end
 
-  test "every component link leads to a page" do
+  test "every link in the sidebar leads to its page and marks it" do
     for %{path: path} <- Catalog.all() ++ Catalog.pages(), path not in ["/db", "/storage"] do
-      assert page(String.replace(path, ~r/#.*/, "")) =~ "<main", path
+      marked =
+        path
+        |> page()
+        |> LazyHTML.from_document()
+        |> LazyHTML.query("#site-sidebar a[aria-current=page]")
+
+      unless path == "/blocks/app-shell",
+        do: assert(LazyHTML.attribute(marked, "href") == [path])
     end
   end
 
@@ -123,7 +138,7 @@ defmodule LanternDemoWeb.SiteTest do
              "Tools"
            ]
 
-    assert groups.(sidebar.("/docs/forms/slider", "%zz")) == ["Forms"]
+    assert groups.(sidebar.("/components/slider", "%zz")) == ["Forms"]
 
     marked =
       "/components/button"
@@ -159,12 +174,20 @@ defmodule LanternDemoWeb.SiteTest do
           {"/docs/forms/buttons", "/components/button"},
           {"/docs/getting-started/theming", "/docs/foundations/colors"},
           {"/docs/blocks", "/blocks/dashboard"},
-          {"/components/toast", "/docs/feedback/toasts"},
-          {"/components/state-glyph", "/docs/foundations/status#state-glyph"},
-          {"/components/data-table", "/docs/data-display/data-table"},
+          {"/docs/feedback/toasts", "/components/toast"},
+          {"/docs/data-display/data-table", "/components/data-table"},
+          {"/components/menu", "/components/dropdown"},
+          {"/components/state-glyph", "/components/status-glyph"},
           {"/components/nope", "/components"}
         ] do
       assert build_conn() |> get(old) |> redirected_to(301) == new
+    end
+
+    # Every component that goes away leads to a page that exists.
+    for name <- ~w(menu action-bar date-range-popover resource-list inspector side-panel waterfall
+                   meter navlist media-tile thumbnail price-grid scroll-area state-glyph) do
+      "/components/" <> slug = build_conn() |> get("/components/#{name}") |> redirected_to(301)
+      assert Catalog.get(slug), name
     end
 
     assert build_conn() |> get("/whats-new") |> redirected_to(301) =~ "CHANGELOG"
@@ -172,11 +195,11 @@ defmodule LanternDemoWeb.SiteTest do
 
   test "each kind of page gets its own styles" do
     refute page("/") =~ "legacy.css"
-    assert page("/docs/forms/select") =~ "legacy.css"
+    assert page("/livecode") =~ "legacy.css"
   end
 
   test "pages load nothing from other hosts" do
-    for path <- ["/", "/components", "/components/button", "/docs/forms/select"] do
+    for path <- ["/", "/components", "/components/button", "/docs/foundations/colors"] do
       loaded =
         Regex.scan(~r/<(?:script|img|iframe|link)[^>]*(?:src|href)="([^"]+)"/, page(path),
           capture: :all_but_first

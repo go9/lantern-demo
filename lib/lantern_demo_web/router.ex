@@ -16,7 +16,7 @@ defmodule LanternDemoWeb.Router do
   @nav_session {LanternDemoWeb.Site.Shell, :session, []}
 
   pipeline(:site, do: plug(:assign, frame: :site))
-  pipeline(:legacy, do: plug(:assign, frame: :legacy))
+  pipeline(:tools, do: plug(:assign, frame: :tools))
 
   # The /app demo keeps per-visitor state keyed by a random id in the session cookie.
   def ensure_app_sid(conn, _opts) do
@@ -50,21 +50,20 @@ defmodule LanternDemoWeb.Router do
       live("/", HomeLive)
       live("/components", ComponentsLive, :index)
       live("/components/:slug", ComponentsLive, :show)
+      live("/docs/:section/:page", GuidesLive)
+      live("/blocks/:name", BlocksLive)
       live("/preview/:slug/:example", FrameLive)
     end
   end
 
-  # Pages that have not moved to the new templates yet.
+  # The tools bring their own styles and scripts.
   scope "/", LanternDemoWeb do
-    pipe_through([:browser, :legacy])
+    pipe_through([:browser, :tools])
 
-    live_session :legacy, session: @nav_session, on_mount: LanternDemoWeb.Site.Shell do
+    live_session :tools, session: @nav_session, on_mount: LanternDemoWeb.Site.Shell do
       live("/db", DemoLive)
       live("/storage", S3DemoLive)
       live("/livecode", LiveCodeDemoLive)
-      live("/blocks/:name", BlocksLive)
-      live("/docs/data-display/data-table", DataTableDemo)
-      live("/docs/:section/:page", DocsLive)
     end
   end
 end

@@ -414,8 +414,7 @@ defmodule LanternDemoWeb.BlocksLive do
     <Shell.shell current={"/blocks/#{@block}"} open_groups={@open_groups}>
       <.toast_group id="blocks-toasts" flash={@flash} />
       <h1 :if={@block in ["list", "form"]} class="lui-sr-only">{Map.fetch!(@labels, @block)} block</h1>
-      <article :if={@block == "dashboard"} class="docs-body docs-body-wide">
-        <p class="docs-eyebrow">Block · copied from lantern-ui recipes</p>
+      <article :if={@block == "dashboard"}>
         <.page_shell
           id="dashboard-shell"
           title="Dashboard"
@@ -438,7 +437,7 @@ defmodule LanternDemoWeb.BlocksLive do
             </.card>
             <.card flush title="Recent activity" description="Latest updates, most recent first.">
               <:actions>
-                <div class="docs-row">
+                <div class="row">
                   <.button
                     :for={s <- ~w(all in_progress todo done)}
                     size="sm"
@@ -464,8 +463,7 @@ defmodule LanternDemoWeb.BlocksLive do
         </.page_shell>
       </article>
 
-      <article :if={@block == "list"} class="docs-body docs-body-wide">
-        <p class="docs-eyebrow">Block · copied from lantern-ui recipes</p>
+      <article :if={@block == "list"}>
         <div style="max-width: 1120px; margin: 0 auto;">
           <.stack gap="lg">
             <.breadcrumb_bar id="tickets-crumb">
@@ -535,8 +533,7 @@ defmodule LanternDemoWeb.BlocksLive do
         </div>
       </article>
 
-      <article :if={@block == "detail"} class="docs-body docs-body-wide">
-        <p class="docs-eyebrow">Block · copied from lantern-ui recipes</p>
+      <article :if={@block == "detail"}>
         <.page_shell
           id="ticket-shell"
           title={@ticket.title}
@@ -600,8 +597,7 @@ defmodule LanternDemoWeb.BlocksLive do
         </.page_shell>
       </article>
 
-      <article :if={@block == "settings"} class="docs-body docs-body-wide">
-        <p class="docs-eyebrow">Block · copied from lantern-ui recipes</p>
+      <article :if={@block == "settings"}>
         <.page_shell id="settings-shell" title="Settings">
           <.stack gap="lg" style="max-width: 760px; margin: 0 auto;">
             <.card title="Profile" description="How your name appears on tickets and reviews.">
@@ -666,8 +662,7 @@ defmodule LanternDemoWeb.BlocksLive do
         </.page_shell>
       </article>
 
-      <article :if={@block == "form"} class="docs-body docs-body-wide">
-        <p class="docs-eyebrow">Block · copied from lantern-ui recipes</p>
+      <article :if={@block == "form"}>
         <div style="max-width: 760px; margin: 0 auto;">
           <.stack gap="lg">
             <.breadcrumb_bar id="ticket-new-crumb">
@@ -720,8 +715,7 @@ defmodule LanternDemoWeb.BlocksLive do
         </div>
       </article>
 
-      <article :if={@block == "login"} class="docs-body docs-body-wide">
-        <p class="docs-eyebrow">Block · copied from lantern-ui recipes</p>
+      <article :if={@block == "login"}>
         <div style="max-width: 400px; margin: 3rem auto 0;">
           <.card title="Welcome back" description="Sign in to your workspace.">
             <.stack gap="md">
@@ -755,8 +749,7 @@ defmodule LanternDemoWeb.BlocksLive do
         </div>
       </article>
 
-      <article :if={@block == "destructive"} class="docs-body docs-body-wide">
-        <p class="docs-eyebrow">Block · copied from lantern-ui recipes</p>
+      <article :if={@block == "destructive"}>
         <.page_shell id="danger-shell" title="Danger zone">
           <.stack gap="lg" style="max-width: 1120px; margin: 0 auto;">
             <.card
