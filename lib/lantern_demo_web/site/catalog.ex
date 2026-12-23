@@ -13,6 +13,8 @@ defmodule LanternDemoWeb.Site.Catalog do
         "submit action link click cta icon"},
        {C.Dropdown, "Dropdown", "A button that opens a list of actions.",
         "menu actions more kebab context options"},
+       {C.CopyButton, "Copy button", "Puts a text, a command or a secret on the clipboard.",
+        "clipboard copy secret api key token command snippet reveal"},
        {C.Kbd, "Kbd", "A key or shortcut, drawn as keys.", "keyboard shortcut hotkey key"}
      ]},
     {"Forms",

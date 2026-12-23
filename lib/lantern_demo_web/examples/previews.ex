@@ -646,6 +646,12 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
+  def preview(%{of: "copy-button"} = assigns) do
+    ~H"""
+    <.copy_field id="p-copy" prompt="$" value="mix deps.get" />
+    """
+  end
+
   def preview(%{of: "theme"} = assigns) do
     ~H"""
     <div class="row">
