@@ -297,7 +297,7 @@ defmodule LanternDemoWeb.Examples.Previews do
     ~H"""
     <.time_series_chart
       id="signups"
-      type={:bar}
+      type="bar"
       height={220}
       aria_label="Sign-ups per day in the last week"
       series={[
