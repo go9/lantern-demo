@@ -705,6 +705,58 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
+  def preview(%{of: "tool-chips"} = assigns) do
+    ~H"""
+    <.tool_chips id="p-tool-chips" label="2 tool calls">
+      <:tool label="Write 204 lines" icon="pencil-square" target="ChurnSchedule.tsx" />
+      <:tool label="Rebuild and verify" target="npm run freeze" />
+      <:file name="flavors.css" added={13} />
+      <:file name="menu.ts" added={8} removed={2} />
+    </.tool_chips>
+    """
+  end
+
+  def preview(%{of: "task-rows"} = assigns) do
+    ~H"""
+    <.task_rows>
+      <.task_row id="p-task-1" state="done">Verify the vendor records</.task_row>
+      <.task_row id="p-task-2" state="running" rank={2}>
+        Build the reorder list<:end>7 SKUs</:end>
+      </.task_row>
+    </.task_rows>
+    """
+  end
+
+  def preview(%{of: "task-plan"} = assigns) do
+    ~H"""
+    <.task_plan id="p-task-plan" title="Restock for the weekend" on_edit="edit" on_run="run">
+      <:step>Pull the sales</:step>
+      <:step>Draft the order</:step>
+    </.task_plan>
+    """
+  end
+
+  def preview(%{of: "agent-screen"} = assigns) do
+    ~H"""
+    <.agent_screen id="p-agent-screen" name="Agent" cursor={{42, 53}}>
+      <img src="/agent-screen.svg" alt="" />
+    </.agent_screen>
+    """
+  end
+
+  def preview(%{of: "agent-avatar"} = assigns) do
+    ~H"""
+    <div class="row">
+      <.agent_avatar
+        :for={name <- ["Scoop Ops", "Books", "Freezer Watch"]}
+        id={"p-avatar-#{name}"}
+        name={name}
+        size="lg"
+      />
+    </div>
+    """
+  end
+
   def preview(%{of: "text"} = assigns) do
     ~H"""
     <p>Order from <.entity_chip name="Cedar Farms" color="success" /> in <.pill>7 days</.pill>.</p>

@@ -96,7 +96,8 @@ defmodule LanternDemoWeb.Site.Example do
   def play(socket, name, [{ms, change} | frames]),
     do: later(socket, name, ms, [{0, change} | frames])
 
-  def play(socket, _name, []), do: socket
+  def play(socket, name, []),
+    do: put_private(socket, :runs, Map.put(socket.private[:runs] || %{}, name, nil))
 
   defp later(socket, name, ms, frames) do
     run = make_ref()
