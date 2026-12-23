@@ -16,6 +16,10 @@ defmodule LanternDemoWeb.Examples.Agent.AgentScreen do
             <img src="/agent-screen.svg" alt="" />
             <:actions>
               <.button :if={!@recording_since} size="sm" class="lui-agent-btn" phx-click="record">
+                <svg class="lui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="9" />
+                  <circle cx="12" cy="12" r="3.5" fill="currentColor" stroke="none" />
+                </svg>
                 Teach a task
               </.button>
               <.button
@@ -26,6 +30,9 @@ defmodule LanternDemoWeb.Examples.Agent.AgentScreen do
                 class="lui-agent-btn"
                 phx-click="stop"
               >
+                <svg class="lui-icon" viewBox="0 0 24 24" fill="currentColor">
+                  <rect x="4" y="4" width="16" height="16" rx="3" />
+                </svg>
                 End
               </.button>
             </:actions>

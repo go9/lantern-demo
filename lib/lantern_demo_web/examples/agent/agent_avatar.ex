@@ -2,20 +2,30 @@ defmodule LanternDemoWeb.Examples.Agent.AgentAvatar do
   @moduledoc false
   use LanternDemoWeb.Site.Example
 
+  @states %{
+    "idle" => "Idle · watching the shop",
+    "working" => "Working · restocking pistachio",
+    "waiting" => "Waiting for you · approve the order"
+  }
+
   example :states, "States", "Idle, at work, and waiting for you.", ~S"""
-  <div class="row">
-    <.agent_avatar id="states-sm" name="Scoop Ops" size="sm" state={@states.state} />
-    <.agent_avatar id="states-md" name="Scoop Ops" state={@states.state} />
-    <.agent_avatar id="states-xl" name="Scoop Ops" size="xl" state={@states.state} />
-    <span>{@states.label}</span>
+  <div class="faces">
+    <div :for={{size, pixels} <- [sm: 28, md: 44, xl: 104]}>
+      <.agent_avatar id={"states-#{size}"} name="Scoop Ops" size={to_string(size)} state={@states.state} />
+      <small>{pixels}</small>
+    </div>
+    <p>
+      <strong>Scoop Ops</strong><br /> {@labels[@states.state]}<br /> Pistachio marble
+    </p>
   </div>
+  <.tabs_list id="state" size="sm" active_tab={@states.state} role="radiogroup" aria-label="State">
+    <:tab :for={state <- ~w(idle working waiting)} name={state} phx-click="state" phx-value-tab={state}>
+      {String.capitalize(state)}
+    </:tab>
+  </.tabs_list>
   """
 
-  script(:states, [
-    {0, state: "idle", label: "Idle · watching the shop"},
-    {3200, state: "working", label: "Working · restocking pistachio"},
-    {3200, state: "waiting", label: "Waiting for you · approve the order"}
-  ])
+  script(:states, [{0, state: "idle"}, {3200, state: "working"}, {3200, state: "waiting"}])
 
   example :roster, "Names", "Each name grows its own marble.", ~S"""
   <div class="roster">
@@ -40,6 +50,7 @@ defmodule LanternDemoWeb.Examples.Agent.AgentAvatar do
 
   def init(socket) do
     assign(socket,
+      labels: @states,
       seed: 1,
       roster: [
         {"Scoop Ops", "idle"},
@@ -50,6 +61,10 @@ defmodule LanternDemoWeb.Examples.Agent.AgentAvatar do
       ]
     )
   end
+
+  # The person takes over from the script.
+  def handle_event("state", %{"tab" => state}, socket),
+    do: {:noreply, play(socket, :states, [{0, state: state}])}
 
   def handle_event("shuffle", _params, socket),
     do: {:noreply, assign(socket, seed: socket.assigns.seed + 1)}

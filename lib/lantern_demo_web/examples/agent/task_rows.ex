@@ -2,7 +2,7 @@ defmodule LanternDemoWeb.Examples.Agent.TaskRows do
   @moduledoc false
   use LanternDemoWeb.Site.Example
 
-  example :capsules, "Capsules", "Open a row, then replay: it stays as you left it.", ~S"""
+  example :capsules, "Capsules", "Open a row: it stays open while its state changes.", ~S"""
   <.task_rows>
     <.task_row id="verify" state="done">
       Verified vendor records
@@ -68,16 +68,16 @@ defmodule LanternDemoWeb.Examples.Agent.TaskRows do
           "One row",
           "In a list of your own, with links, a second line and buttons.",
           ~S"""
-          <.task_row rank={1}>
+          <.task_row id="key" rank={1}>
             <.link href="#example-alone">Set the API key</.link>
             <:meta>The preview needs one</:meta>
             <:end><.button size="sm" phx-click="set value">Set value</.button></:end>
           </.task_row>
-          <.task_row rank={2} state="running">
+          <.task_row id="copy" rank={2} state="running">
             Copy the staging database
             <:meta>About two minutes</:meta>
           </.task_row>
-          <.task_row>
+          <.task_row id="mail">
             <:lead><.icon name="exclamation-circle" /></:lead>
             Mail is held back
           </.task_row>

@@ -126,6 +126,11 @@ summary { width: fit-content; cursor: pointer; }
 .stage.scripted { box-sizing: border-box; min-height: 230px; }
 /* On a phone the example is as wide as the stage: Replay stands above it. */
 @media (max-width: 640px) { .stage.scripted { padding-top: 52px; } }
+.faces { display: flex; flex-wrap: wrap; align-items: end; gap: 4px 20px; margin-bottom: 12px; }
+.faces > div { display: grid; gap: 6px; justify-items: center; }
+.faces small { font: 10.5px var(--lantern-font-mono); color: var(--lantern-fg-muted); }
+.faces p { flex: 1 1 170px; margin: 0 0 20px; font-size: 12px; line-height: 1.5; color: var(--lantern-fg-muted); }
+.faces strong { font-size: 13px; font-weight: 500; color: var(--lantern-fg); }
 .roster { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 4px; }
 .roster > div { display: grid; flex: 1; min-width: 64px; gap: 8px; justify-items: center; align-content: start; text-align: center; font-size: 12px; line-height: 1.25; color: var(--lantern-fg-muted); }
 .look { margin-top: 20px; }
