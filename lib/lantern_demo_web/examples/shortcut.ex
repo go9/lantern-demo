@@ -16,7 +16,7 @@ defmodule LanternDemoWeb.Examples.Shortcut do
 
   example :server,
           "Without a button",
-          "It takes `phx-click` and `phx-value-*`, as a button does.",
+          "It sends the same events as a button.",
           ~S"""
           <.shortcut key="[" phx-click="go-to-week" phx-value-step="-1" />
           <.shortcut key="]" phx-click="go-to-week" phx-value-step="1" />

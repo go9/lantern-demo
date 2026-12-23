@@ -19,6 +19,47 @@ defmodule LanternDemoWeb.Examples.Settings do
           </.settings_form>
           """
 
+  example :setting,
+          "Settings that save by themselves",
+          "Each row says “Saved”, or why not. A locked one says who can change it.",
+          ~S"""
+          <.setting
+            for="digest"
+            label="Weekly digest"
+            help="Every Monday at 9."
+            on_change="save-setting"
+            saved={@saved_setting == "digest"}
+          >
+            <.switch id="digest" name="digest" checked={@settings["digest"] == "true"} />
+          </.setting>
+          <.setting
+            for="reply_to"
+            label="Reply-to address"
+            on_change="save-setting"
+            saved={@saved_setting == "reply_to"}
+            error={@setting_errors["reply_to"]}
+          >
+            <.input id="reply_to" name="reply_to" value={@settings["reply_to"]} phx-debounce="blur" />
+          </.setting>
+          <.setting
+            for="public"
+            label="Public status page"
+            on_change="save-setting"
+            error={@setting_errors["public"]}
+          >
+            <.switch id="public" name="public" checked={@settings["public"] == "true"} controlled />
+          </.setting>
+          <.setting
+            for="sso"
+            label="Single sign-on"
+            on_change="save-setting"
+            disabled
+            disabled_reason="Only owners can change this."
+          >
+            <.switch id="sso" name="sso" checked />
+          </.setting>
+          """
+
   example :danger,
           "Danger zone",
           "Put what cannot be undone at the bottom, and say what it does.",
@@ -73,7 +114,15 @@ defmodule LanternDemoWeb.Examples.Settings do
 
   def init(socket),
     do:
-      assign(socket, dirty: false, archived: false, tab: "General", saved: "Priya Shah")
+      assign(socket,
+        dirty: false,
+        archived: false,
+        tab: "General",
+        saved: "Priya Shah",
+        settings: %{"digest" => "true", "reply_to" => "help@acme.test", "public" => "false"},
+        saved_setting: nil,
+        setting_errors: %{}
+      )
       |> profile("Priya Shah")
 
   def handle_event("edit", %{"profile" => %{"name" => name}}, socket),
@@ -87,6 +136,17 @@ defmodule LanternDemoWeb.Examples.Settings do
        |> assign(dirty: false, saved: name)
        |> LanternUI.send_toast(:success, "Saved.")}
 
+  def handle_event("save-setting", %{"_target" => [name]} = params, socket) do
+    case check(name, params[name]) do
+      :ok ->
+        settings = Map.put(socket.assigns.settings, name, params[name])
+        {:noreply, assign(socket, settings: settings, saved_setting: name, setting_errors: %{})}
+
+      {:error, message} ->
+        {:noreply, assign(socket, saved_setting: nil, setting_errors: %{name => message})}
+    end
+  end
+
   def handle_event("archive", _params, socket), do: {:noreply, update(socket, :archived, &(!&1))}
   def handle_event("tab", %{"tab" => tab}, socket), do: {:noreply, assign(socket, tab: tab)}
 
@@ -96,6 +156,13 @@ defmodule LanternDemoWeb.Examples.Settings do
        socket
        |> LanternUI.close_dialog("delete-project")
        |> LanternUI.send_toast(:info, "This is where the project goes away.")}
+
+  defp check("public", "true"), do: {:error, "Not saved. Add a domain first."}
+
+  defp check("reply_to", value),
+    do: if(value =~ "@", do: :ok, else: {:error, "Not saved. This is not an email address."})
+
+  defp check(_name, _value), do: :ok
 
   defp profile(socket, name),
     do: assign(socket, profile: to_form(%{"name" => name}, as: :profile))
