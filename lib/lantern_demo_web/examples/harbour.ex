@@ -15,7 +15,7 @@ defmodule LanternDemoWeb.Examples.Harbour do
 
   @lights [
     %{id: "gull-rock", name: "Gull Rock", battery: 78, brightness: 70, rhythm: "flashing"},
-    %{id: "kestrel-point", name: "Kestrel Point", battery: 64, brightness: 85, rhythm: "fixed"},
+    %{id: "kestrel-point", name: "Kestrel Point", battery: 64, brightness: 65, rhythm: "fixed"},
     %{id: "long-ledge", name: "Long Ledge", battery: 91, brightness: 55, rhythm: "isophase"},
     %{id: "north-mole", name: "North Mole", battery: 83, brightness: 60, rhythm: "flashing"},
     %{id: "saltmarsh", name: "Saltmarsh", battery: 47, brightness: 65, rhythm: "isophase"},
@@ -23,11 +23,7 @@ defmodule LanternDemoWeb.Examples.Harbour do
   ]
 
   def mount(socket) do
-    lights =
-      for light <- @lights,
-          light = Map.merge(light, %{horn: false, lit: true}),
-          do: Map.put(light, :original, light)
-
+    lights = for light <- @lights, do: Map.merge(light, %{horn: false, lit: true})
     {:ok, assign(socket, lights: lights, scope: "all")}
   end
 
@@ -79,8 +75,10 @@ defmodule LanternDemoWeb.Examples.Harbour do
 
     light = Enum.find(lights, hd(lights), &(&1.id == id))
 
+    full_power = %{light | rhythm: "fixed", brightness: 100, horn: false, lit: true}
+
     series = [
-      %{label: "As we found it", color: "var(--before)", points: curve(light.original)},
+      %{label: "Fixed at 100%", color: "var(--before)", points: curve(full_power)},
       %{label: "Your settings", color: "var(--lantern-accent)", points: curve(light)}
     ]
 

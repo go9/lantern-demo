@@ -6,7 +6,13 @@ defmodule LanternDemoWeb.ComponentsLive do
   import LanternDemoWeb.Site.Code
   import LanternDemoWeb.Site.Shell
 
+  alias LanternDemoWeb.Examples.Previews
   alias LanternDemoWeb.Site.Catalog
+
+  # Examples that need two columns of the index. Together they fill every row of six.
+  @wide ~w(action-bar input textarea slider date-picker date-range-popover data-table table sortable
+           charts stat timeline waterfall log-view alert toast empty-state skeleton
+           modal alert-dialog sheet command popover tooltip app-shell side-panel accordion)
 
   def mount(_params, _session, socket), do: {:ok, socket}
 
@@ -29,15 +35,31 @@ defmodule LanternDemoWeb.ComponentsLive do
     do: socket.assigns.component.examples.handle_event(event, params, socket)
 
   def render(%{component: nil} = assigns) do
+    assigns = assign(assigns, wide: @wide)
+
     ~H"""
     <.shell current="/components" nav={false}>
       <div class="index">
         <h1>Components</h1>
         <p class="lede">See them work together in <.link href="/app">a small ticket app</.link>.</p>
-        <.entries list={Catalog.all()} />
+        <section :for={{purpose, components} <- Catalog.purposes()}>
+          <h2>{purpose}</h2>
+          <ul class="tiles">
+            <li :for={c <- components} class={c.slug in @wide && "wide"}>
+              <.link {link_to(c.path)}>{c.name}</.link>
+              <p>{c.summary}</p>
+              <div class="still" data-of={c.slug} inert>{Previews.still(c.slug)}</div>
+            </li>
+          </ul>
+        </section>
         <section :for={{group, pages} <- Catalog.groups()}>
           <h2>{group}</h2>
-          <.entries list={pages} />
+          <ul class="pages">
+            <li :for={page <- pages}>
+              <.link {link_to(page.path)}>{page.name}</.link>
+              <span>{page.summary}</span>
+            </li>
+          </ul>
         </section>
       </div>
     </.shell>
@@ -86,19 +108,6 @@ defmodule LanternDemoWeb.ComponentsLive do
       </article>
       <.toast_group id="toasts" />
     </.shell>
-    """
-  end
-
-  attr :list, :list, required: true
-
-  defp entries(assigns) do
-    ~H"""
-    <ul>
-      <li :for={entry <- @list}>
-        <.link {link_to(entry.path)}>{entry.name}</.link>
-        <span>{entry.summary}</span>
-      </li>
-    </ul>
     """
   end
 

@@ -16,8 +16,7 @@ defmodule LanternDemoWeb.Site.Shell do
   slot :inner_block, required: true
 
   def shell(assigns) do
-    assigns =
-      assign(assigns, version: to_string(Application.spec(:lantern_ui, :vsn)), github: @github)
+    assigns = assign(assigns, github: @github)
 
     ~H"""
     <a class="skip" href="#main">Skip to content</a>
@@ -31,7 +30,7 @@ defmodule LanternDemoWeb.Site.Shell do
         <.icon name="magnifying-glass" /> Search
       </.button>
       <nav aria-label="Project">
-        <.link href={"#{@github}/blob/main/CHANGELOG.md"}>v{@version}</.link>
+        <.link href={"#{@github}/blob/main/CHANGELOG.md"}>Changelog</.link>
         <.link href={@github}>GitHub</.link>
         <.link href="https://hex.pm/packages/lantern_ui">Hex</.link>
       </nav>
@@ -48,7 +47,8 @@ defmodule LanternDemoWeb.Site.Shell do
         <.navlist :for={{group, pages} <- Catalog.groups()} aria-label={group} heading={group}>
           <.navlink :for={p <- pages} {link_to(p.path)} active={p.path == @current}>{p.name}</.navlink>
         </.navlist>
-        <.navlist aria-label="Project links" heading={"Lantern #{@version}"} class="narrow">
+        <.navlist aria-label="Project" heading="Project" class="narrow">
+          <.navlink href={"#{@github}/blob/main/CHANGELOG.md"}>Changelog</.navlink>
           <.navlink href={@github}>GitHub</.navlink>
           <.navlink href="https://hex.pm/packages/lantern_ui">Hex</.navlink>
         </.navlist>

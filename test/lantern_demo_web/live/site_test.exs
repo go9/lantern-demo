@@ -73,6 +73,47 @@ defmodule LanternDemoWeb.SiteTest do
     assert render_change(form, %{"brightness" => ""}) =~ "Harbour lights"
   end
 
+  test "the forecast on the home page starts with two different lines" do
+    [before, yours] =
+      page("/")
+      |> LazyHTML.from_document()
+      |> LazyHTML.query("#harbour-chart path[stroke]")
+      |> LazyHTML.attribute("d")
+      |> Enum.take(2)
+
+    assert before != yours
+  end
+
+  test "jobs move between the lists by drop and by button" do
+    {:ok, view, _} = live(build_conn(), "/")
+    list = fn key -> view |> element("#board-#{key}") |> render() end
+
+    drop = %{"ids" => ["Order lamp oil"], "from" => "next", "to" => "doing"}
+    render_hook(view, "drop", Map.put(drop, "before_id", "Survey Long Ledge"))
+    assert list.("doing") =~ ~r/Order lamp oil.*Survey Long Ledge/s
+    refute list.("next") =~ "Order lamp oil"
+
+    view |> element("button[phx-value-job='Order lamp oil']") |> render_click()
+    assert list.("done") =~ "Order lamp oil"
+
+    render_hook(view, "drop", %{drop | "ids" => ["not a job"]} |> Map.put("before_id", nil))
+    refute render(view) =~ "not a job"
+  end
+
+  test "the index shows every component once, in one group" do
+    tiles = page("/components") |> LazyHTML.from_document() |> LazyHTML.query(".tiles .still")
+
+    assert Enum.sort(LazyHTML.attribute(tiles, "data-of")) ==
+             Enum.sort(Enum.map(Catalog.all(), & &1.slug))
+
+    for tile <- tiles, do: assert(tile |> LazyHTML.query("*") |> Enum.count() > 1)
+    refute LazyHTML.to_html(tiles) =~ "phx-hook"
+  end
+
+  test "the frame does not show the version of the library this site is built with" do
+    refute page("/") =~ to_string(Application.spec(:lantern_ui, :vsn))
+  end
+
   test "search opens the page it found" do
     {:ok, view, _} = live(build_conn(), "/")
     search = element(view, "#search")

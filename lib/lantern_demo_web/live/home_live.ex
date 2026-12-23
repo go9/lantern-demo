@@ -5,16 +5,41 @@ defmodule LanternDemoWeb.HomeLive do
   import LanternDemoWeb.Site.Code
   import LanternDemoWeb.Site.Shell
 
-  alias LanternDemoWeb.Examples.Harbour
+  alias LanternDemoWeb.Examples.{Harbour, Previews}
   alias LanternDemoWeb.Site.Catalog
 
   @template Path.join(__DIR__, "../examples/harbour.html.heex")
   @external_resource @template
   @source File.read!(@template)
 
-  def mount(_params, _session, socket), do: {:ok, assign(socket, source: @source)}
+  @board [
+    {"next", "Next", ["Order lamp oil", "Chart the new buoy", "Call the harbour master"]},
+    {"doing", "Doing", ["Survey Long Ledge", "Train the new keeper"]},
+    {"done", "Done", ["Renew radio licence"]}
+  ]
+
+  def mount(_params, _session, socket),
+    do: {:ok, assign(socket, source: @source, board: @board, moved: nil)}
 
   def handle_params(params, _uri, socket), do: {:noreply, assign(socket, light: params["light"])}
+
+  def handle_event("drop", %{"ids" => ids, "to" => to, "before_id" => before}, socket),
+    do: {:noreply, update(socket, :board, &put_jobs(&1, ids, to, before))}
+
+  def handle_event("move", %{"job" => job}, socket) do
+    to = if job in elem(hd(socket.assigns.board), 2), do: "doing", else: "done"
+    {:noreply, socket |> assign(moved: job) |> update(:board, &put_jobs(&1, [job], to, nil))}
+  end
+
+  defp put_jobs(board, ids, to, before) do
+    ids = for {_, _, jobs} <- board, job <- jobs, job in ids, do: job
+
+    for {key, title, jobs} <- board do
+      {ahead, rest} = Enum.split_while(jobs, &(&1 != before))
+      jobs = if key == to, do: (ahead -- ids) ++ ids ++ (rest -- ids), else: jobs -- ids
+      {key, title, jobs}
+    end
+  end
 
   def render(assigns) do
     ~H"""
@@ -25,6 +50,9 @@ defmodule LanternDemoWeb.HomeLive do
           <code id="install">{~S({:lantern_ui, "~> 0.10"})}</code>
           <.copy id="install" />
         </div>
+        <p>
+          Works without Tailwind, draws charts on the server, and starts at about 31 KB of compressed JavaScript.
+        </p>
       </section>
 
       <section class="show">
@@ -39,13 +67,45 @@ defmodule LanternDemoWeb.HomeLive do
         </details>
       </section>
 
-      <section class="names" aria-labelledby="names">
-        <h2 id="names">{length(Catalog.all())} components</h2>
-        <ul>
-          <li :for={c <- Catalog.all()}><.link {link_to(c.path)}>{c.name}</.link></li>
-        </ul>
+      <section class="gallery" aria-labelledby="gallery">
+        <h2 id="gallery">Drag a job, pick a day, open a question</h2>
+
+        <.piece of="table" />
+        <.piece of="calendar" />
+        <.piece of="sortable"><Previews.preview of="sortable" board={@board} moved={@moved} /></.piece>
+        <.piece of="timeline" />
+        <.piece of="waterfall" />
+        <div class="stack">
+          <.piece of="alert" />
+          <.piece of="progress" />
+          <.piece of="meter" />
+        </div>
+        <div class="stack">
+          <.piece of="message" />
+          <.piece of="log-view" />
+        </div>
+        <div class="stack wide">
+          <.piece of="charts" />
+          <.piece of="accordion" />
+        </div>
+
+        <p><.link navigate="/components">See all {length(Catalog.all())} components</.link></p>
       </section>
     </.shell>
+    """
+  end
+
+  attr :of, :string, required: true, doc: "Slug of the component."
+  slot :inner_block, doc: "Shown instead of the small example."
+
+  defp piece(assigns) do
+    assigns = assign(assigns, :component, Catalog.get(assigns.of))
+
+    ~H"""
+    <article class="piece" data-of={@of}>
+      <h3><.link {link_to(@component.path)}>{@component.name}</.link></h3>
+      {render_slot(@inner_block) || Previews.preview(assigns)}
+    </article>
     """
   end
 end
