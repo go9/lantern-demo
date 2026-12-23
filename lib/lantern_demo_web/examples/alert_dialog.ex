@@ -70,7 +70,7 @@ defmodule LanternDemoWeb.Examples.AlertDialog do
 
   @keyboard [
     {["Esc"], "Close it without doing anything."},
-    {["Tab"], "Move between the two buttons. The safe one has the focus first."}
+    {["Tab"], "Move between the two buttons. The safe one has the focus first, or the field when there is one."}
   ]
 
   def init(socket), do: assign(socket, deleted: false, delete_error: nil)
