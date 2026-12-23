@@ -31,4 +31,24 @@ defmodule LanternDemoWeb.Examples.Prose do
     </ul>
   </.prose>
   """
+
+  example :narrow,
+          "In a narrow place",
+          "Long words break, and a wide table scrolls by itself.",
+          ~S"""
+          <.card style="max-width: 18rem">
+            <.prose size="sm">
+              <p>The file is at https://acme.test/files/2026/december/price-list-for-the-spring.csv</p>
+              <table>
+                <tbody>
+                  <tr>
+                    <td>SKU-1047</td>
+                    <td>Cotton shirt, blue</td>
+                    <td>In the warehouse in Turin</td>
+                  </tr>
+                </tbody>
+              </table>
+            </.prose>
+          </.card>
+          """
 end

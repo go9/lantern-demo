@@ -21,6 +21,26 @@ defmodule LanternDemoWeb.Examples.Alert do
   </.stack>
   """
 
+  example :edge,
+          "What holds up the page",
+          "A card with a colored edge, room for a longer text, and what to do about it.",
+          ~S"""
+          <.stack gap="sm">
+            <.alert variant="edge" color="danger" title="Why the order stopped" subtitle="Nothing was sent, and nothing was charged.">
+              Two things are missing.
+              <ol style="margin: 0; padding-inline-start: 1.25rem; list-style: decimal">
+                <li>The street has no number.</li>
+                <li>The phone number has nine digits.</li>
+              </ol>
+              <:actions>
+                <.button size="sm" variant="solid">Change the address</.button>
+                <.button size="sm" variant="ghost">Cancel the order</.button>
+              </:actions>
+            </.alert>
+            <.alert variant="edge" color="warning" title="Waiting for the courier">The pickup was planned for 14:00.</.alert>
+          </.stack>
+          """
+
   example :dismiss,
           "Closable",
           "Only for messages people may miss. The server can remember the choice.",

@@ -22,6 +22,13 @@ defmodule LanternDemoWeb.Examples.SecretDialog do
   </.secret_dialog>
   """
 
+  example :done, "Your own button", "Let the button say what people have to do first.", ~S"""
+  <.button phx-click="create-password">Reset the password</.button>
+  <.secret_dialog id="password" title="A password for Priya" done="I have sent it to Priya">
+    It works one time. Then Priya picks a new one.
+  </.secret_dialog>
+  """
+
   @accessibility [
     "Only its own button closes it, so nobody loses the secret with Escape or a click outside.",
     "The secret can have the focus, to scroll it and to select it with the keyboard."
@@ -29,6 +36,9 @@ defmodule LanternDemoWeb.Examples.SecretDialog do
 
   def handle_event("create-key", _params, socket),
     do: {:noreply, LanternUI.show_secret(socket, "new-key", "acme_test_" <> code(24))}
+
+  def handle_event("create-password", _params, socket),
+    do: {:noreply, LanternUI.show_secret(socket, "password", code(10))}
 
   def handle_event("create-codes", _params, socket),
     do:
