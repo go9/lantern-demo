@@ -10,8 +10,8 @@ body { margin: 0; background: var(--lantern-surface); color: var(--lantern-fg); 
   code { font-family: var(--lantern-font-mono); font-size: 0.92em; }
   a { color: inherit; text-underline-offset: 3px; text-decoration-color: var(--lantern-border-strong); }
   a:hover { text-decoration-color: currentColor; }
+  :where(a, summary, pre, [tabindex="0"]):focus-visible { outline: 2px solid var(--lantern-ring); outline-offset: 2px; }
 }
-:where(a, summary, pre, [tabindex="0"]):focus-visible { outline: 2px solid var(--lantern-ring); outline-offset: 2px; }
 #main:focus { outline: none; }
 .skip { position: absolute; left: -99rem; }
 .skip:focus { left: 1rem; top: 1rem; z-index: 40; padding: 0.5rem 1rem; background: var(--lantern-surface-raised); }
@@ -159,7 +159,8 @@ body:has(.shop-chat) { background: var(--lantern-chrome); }
 .component details { margin-top: 12px; }
 .example .needs { margin: 0; border-top: 1px solid var(--lantern-border); background: var(--lantern-surface-raised); }
 .needs summary { padding: 10px 24px; font-size: 13px; color: var(--lantern-fg-muted); cursor: pointer; }
-.needs summary code { margin-left: 4px; }
+/* inline-block: nothing stands between the names, so without it the line cannot break. */
+.needs summary code { display: inline-block; margin-left: 4px; }
 .swatches span { display: block; height: 52px; margin-bottom: 6px; border: 1px solid var(--lantern-border); border-radius: var(--lantern-radius-md); }
 .scale div { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; padding: 10px 0; border-top: 1px solid var(--lantern-border); }
 .scale dt { width: 200px; }
