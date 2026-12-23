@@ -64,6 +64,7 @@ defmodule LanternDemoWeb.ComponentsLive do
         <p class="lede">See them work together in <.link href="/app">a small ticket app</.link>, or in <.link navigate="/looks/projects">one app in three looks</.link>.</p>
         <section :for={{purpose, components} <- Catalog.purposes()}>
           <h2>{purpose}</h2>
+          <p :if={purpose == "Agent"}>See them work together in <.link navigate="/agent">one conversation</.link>.</p>
           <ul class="tiles">
             <li :for={c <- components} class={(c.slug in @wide or purpose == "Agent") && "wide"}>
               <.link {link_to(c.path)}>{c.name}</.link>

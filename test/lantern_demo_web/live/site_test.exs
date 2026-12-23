@@ -81,7 +81,8 @@ defmodule LanternDemoWeb.SiteTest do
 
   test "a component that is still to be built is in the sidebar and nowhere else" do
     entries = for {"Agent", entries} <- Catalog.sidebar(), entry <- entries, do: entry
-    assert length(entries) == 28
+    # The overview and 28 components.
+    assert length(entries) == 29
 
     for %{ready: false} = entry <- entries do
       lede = entry.path |> page() |> LazyHTML.from_document() |> LazyHTML.query(".lede")
@@ -100,6 +101,25 @@ defmodule LanternDemoWeb.SiteTest do
     assert has_element?(view, ".stage[data-lantern-theme=beautiful]")
     assert has_element?(view, "#site-sidebar a[href='/components/text?look=beautiful']")
     assert has_element?(view, "#site-sidebar a[href='/components/button']")
+  end
+
+  test "the agent overview shows the conversation and the code that runs it, before the parts" do
+    document = "/agent?look=beautiful" |> page() |> LazyHTML.from_document()
+    find = &LazyHTML.query(document, &1)
+
+    assert LazyHTML.attribute(find.("article section"), "id") == ~w(example code parts install)
+    assert LazyHTML.attribute(find.("iframe"), "src") == ["/agent/chat?look=beautiful"]
+    assert page("/agent/chat?look=beautiful") =~ ~s(<html lang="en" data-lantern-theme="beautiful">)
+    refute page("/agent/chat?look=other") =~ "data-lantern-theme"
+
+    for {id, file} <- [{"chat", "chat_live"}, {"assistant", "shop_assistant"}] do
+      source = String.trim(File.read!("lib/lantern_demo_web/live/#{file}.ex"))
+      assert LazyHTML.text(find.("#code-#{id}")) == source
+    end
+
+    assert length(LazyHTML.attribute(find.("#parts a"), "href")) == 28
+    assert LazyHTML.attribute(find.("#site-sidebar a[aria-current=page]"), "href") == ["/agent?look=beautiful"]
+    assert "/agent" in Enum.map(Catalog.search("ai conversation"), & &1.path)
   end
 
   test "a script plays its frames, and Replay starts it again" do
