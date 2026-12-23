@@ -42,7 +42,6 @@ defmodule LanternDemoWeb.Examples.FileUpload do
           </form>
           """
 
-<<<<<<< HEAD
   example :button, "Only a button", "For one more file where an area is too much.", ~S"""
   <form id="logo-form" phx-change="validate">
     <.file_upload upload={@uploads.logo} on_cancel="cancel-logo" variant="button">
@@ -50,7 +49,7 @@ defmodule LanternDemoWeb.Examples.FileUpload do
     </.file_upload>
   </form>
   """
-=======
+
   example :wrap,
           "A list that takes files",
           "Drag files over the list and it says so. The button opens the dialog of your computer.",
@@ -71,7 +70,6 @@ defmodule LanternDemoWeb.Examples.FileUpload do
             </.list_rows>
           </.file_upload>
           """
->>>>>>> 23ac081 (Board page, progress in parts, a list that takes files)
 
   @keyboard [
     {["Enter"], "On the area: open the dialog of your computer to choose files."},
@@ -88,11 +86,8 @@ defmodule LanternDemoWeb.Examples.FileUpload do
     socket
     |> allow(:photos, accept: ~w(image/*), max_entries: 5)
     |> allow(:backup, accept: :any, max_entries: 3)
-<<<<<<< HEAD
     |> allow(:logo, accept: ~w(image/*), max_entries: 1)
-=======
     |> allow(:papers, accept: :any, max_entries: 5)
->>>>>>> 23ac081 (Board page, progress in parts, a list that takes files)
     |> allow(:contract, accept: ~w(.pdf), max_entries: 1, max_file_size: 1_000_000)
   end
 
@@ -110,13 +105,11 @@ defmodule LanternDemoWeb.Examples.FileUpload do
   def handle_event("cancel-backup", %{"ref" => ref}, socket),
     do: {:noreply, cancel_upload(socket, :backup, ref)}
 
-<<<<<<< HEAD
   def handle_event("cancel-logo", %{"ref" => ref}, socket),
     do: {:noreply, cancel_upload(socket, :logo, ref)}
-=======
+
   def handle_event("cancel-paper", %{"ref" => ref}, socket),
     do: {:noreply, cancel_upload(socket, :papers, ref)}
->>>>>>> 23ac081 (Board page, progress in parts, a list that takes files)
 
   def handle_event("cancel-contract", %{"ref" => ref}, socket),
     do: {:noreply, cancel_upload(socket, :contract, ref)}

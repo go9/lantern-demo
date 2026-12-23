@@ -74,13 +74,10 @@ defmodule LanternDemoWeb.Site.Catalog do
        {C.FilterBar, "Filter bar", "A chip for each filter, and a button that adds more.",
         "chips filters facets query search conditions"},
        {C.Table, "Table", "Rows and columns, without the machinery.", "grid rows columns"},
-<<<<<<< HEAD
        {C.SelectionBar, "Selection bar", "What people can do with the things they picked.",
         "bulk actions multi select checkbox toolbar"},
-=======
        {C.Board, "Board", "Columns of cards that people move from one to the next.",
         "kanban drag drop columns cards status pipeline"},
->>>>>>> 23ac081 (Board page, progress in parts, a list that takes files)
        {C.Sortable, "Sortable", "Drag items to reorder or move them between lists.",
         "drag drop reorder kanban board"},
        {C.ListRow, "List row", "One dense, clickable line in a list.", "item inbox issue row"},
