@@ -194,7 +194,7 @@ defmodule LanternDemoWeb.Examples.Previews do
       )
 
     ~H"""
-    <.data_table id="p-data-table" rows={@rows} meta={@meta} path="/" pagination={false} selected_ids={[2]}>
+    <.data_table id="p-data-table" rows={@rows} meta={@meta} path="/" pagination={false} show_checkboxes selected_ids={[2]}>
       <:col :let={row} label="Name" field={:name} sortable>{row.name}</:col>
       <:col :let={row} label="Role" field={:role} sortable>{row.role}</:col>
     </.data_table>

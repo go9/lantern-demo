@@ -73,9 +73,8 @@ defmodule LanternDemoWeb.AppLiveTest do
       assert html =~ "lui-app-breadcrumb"
       assert html =~ "New ticket"
       refute html =~ "lui-group-band"
-      # the only tablist is the data_table's own filter-chip row; no tab panels anywhere
       refute html =~ ~s(role="tabpanel")
-      assert length(Regex.scan(~r/role="tablist"/, html)) <= 1
+      refute html =~ ~s(role="tablist")
     end
   end
 

@@ -482,7 +482,6 @@ defmodule LanternDemoWeb.BlocksLive do
                 path="/blocks/list"
                 fill
                 views={["list"]}
-                show_checkboxes={false}
                 search_field={:title}
                 row_navigate={& &1.href}
                 data-lantern-list-nav
