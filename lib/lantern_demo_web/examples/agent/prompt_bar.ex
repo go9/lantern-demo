@@ -62,7 +62,7 @@ defmodule LanternDemoWeb.Examples.Agent.PromptBar do
   script(:bar, [
     {0, value: nil, streaming: false, mail: false, model: "vanilla-1"},
     {1200, value: "Compare pistachio weekends to last summer"},
-    {1400, value: nil, streaming: true},
+    {1400, value: "", streaming: true},
     {2400, streaming: false},
     {900, model: "sprinkles-5"}
   ])
