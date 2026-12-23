@@ -8,7 +8,7 @@ defmodule LanternDemoWeb.Examples.Sortable do
           ~S"""
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 12px">
             <section :for={{key, title, tickets} <- @board} aria-label={title}>
-              <h3>{title}</h3>
+              <h3 style="margin-bottom: 8px">{title}</h3>
               <.sortable
                 id={"board-#{key}"}
                 key={key}

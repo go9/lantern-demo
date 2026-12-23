@@ -159,6 +159,7 @@ body:has(.shop-chat) { background: var(--lantern-chrome); }
 .component details { margin-top: 12px; }
 .example .needs { margin: 0; border-top: 1px solid var(--lantern-border); background: var(--lantern-surface-raised); }
 .needs summary { padding: 10px 24px; font-size: 13px; color: var(--lantern-fg-muted); cursor: pointer; }
+.needs summary code { margin-left: 4px; }
 .swatches span { display: block; height: 52px; margin-bottom: 6px; border: 1px solid var(--lantern-border); border-radius: var(--lantern-radius-md); }
 .scale div { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; padding: 10px 0; border-top: 1px solid var(--lantern-border); }
 .scale dt { width: 200px; }
