@@ -412,7 +412,7 @@ defmodule LanternDemoWeb.BlocksLive do
 
   def render(assigns) do
     ~H"""
-    <Shell.shell current={"/blocks/#{@block}"} open_groups={@open_groups}>
+    <Shell.shell current={"/blocks/#{@block}"}>
       <.toast_group id="blocks-toasts" flash={@flash} />
       <h1 :if={@block in ["list", "form"]} class="lui-sr-only">{Map.fetch!(@labels, @block)} block</h1>
       <article :if={@block == "dashboard"}>
