@@ -645,6 +645,70 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
+  def preview(%{of: "diff-table"} = assigns) do
+    ~H"""
+    <.diff_table
+      id="p-diff-table"
+      title="Proposed menu"
+      rows={[
+        %{id: 1, name: "Bubblegum", supplier: "kumo", change: "removed"},
+        %{id: 2, name: "Pistachio", supplier: "maple", change: "added"}
+      ]}
+    >
+      <:col :let={row} label="Flavor">{row.name}</:col>
+      <:col :let={row} label="Supplier">{row.supplier}</:col>
+    </.diff_table>
+    """
+  end
+
+  def preview(%{of: "filter-table"} = assigns) do
+    ~H"""
+    <.filter_table
+      id="p-filter-table"
+      label="Tasks"
+      on_change="filter"
+      rows={[
+        %{id: 1, name: "Print the menu", status: "todo"},
+        %{id: 2, name: "Order cones", status: "done"}
+      ]}
+    >
+      <:filter value="todo" color="warning">To do</:filter>
+      <:filter value="done" color="success">Done</:filter>
+      <:col :let={task} label="Task">{task.name}</:col>
+      <:col label="Status" />
+    </.filter_table>
+    """
+  end
+
+  def preview(%{of: "records-table"} = assigns) do
+    ~H"""
+    <.records_table
+      id="p-records-table"
+      label="Companies"
+      rows={[
+        %{id: 1, name: "Aurora Scoops", tags: [{"Gelato", 4}, {"Local", 3}]},
+        %{id: 2, name: "Kumo Creamery", tags: [{"Vegan", "success"}]}
+      ]}
+    >
+      <:col :let={c} label="Company" width={200}>{c.name}</:col>
+      <:col :let={c} label="Categories" icon="funnel" width={180}><.tags tags={c.tags} /></:col>
+    </.records_table>
+    """
+  end
+
+  def preview(%{of: "insight-cards"} = assigns) do
+    ~H"""
+    <.insight_cards id="p-insight-cards">
+      <:card>
+        <p>Rocky Road is down <.pill color="danger">-6%</.pill>.</p>
+        <.insight_chart id="p-insight-chart" label="This month">
+          <:series name="Rocky Road" values={[-2.9, -3.4, -3.1, -3.9, -4.4]} color="warning" />
+        </.insight_chart>
+      </:card>
+    </.insight_cards>
+    """
+  end
+
   # Theme and icons
 
   def preview(%{of: "icon"} = assigns) do
