@@ -50,6 +50,7 @@ defmodule LanternDemoWeb.Router do
       live("/components/:slug", ComponentsLive, :show)
       live("/docs/:section/:page", GuidesLive)
       live("/blocks/:name", BlocksLive)
+      live("/looks/:page", LooksLive)
       live("/preview/:slug/:example", FrameLive)
     end
   end

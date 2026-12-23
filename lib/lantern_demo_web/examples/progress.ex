@@ -8,6 +8,17 @@ defmodule LanternDemoWeb.Examples.Progress do
   <p><.button size="sm" phx-click="import" disabled={@done == 100}>Import more</.button></p>
   """
 
+  example :parts,
+          "Named parts",
+          "When some of it failed. A part can be a link to what is in it.",
+          ~S"""
+          <.progress label="Import" max={120}>
+            <:part label="Imported" value={84} color="success" />
+            <:part label="Failed" value={4} color="danger" navigate="/components/table" />
+            <:part label="Waiting" value={32} color="neutral" />
+          </.progress>
+          """
+
   example :ring, "Ring", "For steps that are done, where there is little room.", ~S"""
   <div class="row">
     <.progress shape="ring" value={7} max={19} label="Tests done">7/19</.progress>

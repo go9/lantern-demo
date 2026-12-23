@@ -14,7 +14,7 @@ defmodule LanternDemoWeb.Examples.Previews do
     ~H"<.preview of={@of} />"
     |> Phoenix.HTML.Safe.to_iodata()
     |> IO.iodata_to_binary()
-    |> String.replace(~r/ phx-(hook|mounted)="[^"]*"/, "")
+    |> String.replace(~r/ (data-)?phx-(hook|mounted)="[^"]*"/, "")
     |> Phoenix.HTML.raw()
   end
 
@@ -612,6 +612,17 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
+  def preview(%{of: "flow-canvas"} = assigns) do
+    ~H"""
+    <.flow_canvas
+      id="p-flow"
+      label="A service and its database"
+      nodes={[%{id: "p-web", label: "web", width: 110}, %{id: "p-main", label: "orders", width: 110}]}
+      edges={[%{source: "p-web", target: "p-main"}]}
+    />
+    """
+  end
+
   def preview(%{of: "diff-viewer"} = assigns) do
     ~H"""
     <.diff_viewer
@@ -707,6 +718,60 @@ defmodule LanternDemoWeb.Examples.Previews do
     <div class="row icons">
       <.icon :for={name <- ~w(map-pin calendar cloud clock inbox photo printer trash)} name={name} />
     </div>
+    """
+  end
+
+  def preview(%{of: "relative-time"} = assigns) do
+    ~H"""
+    <p>Paid <.relative_time datetime={DateTime.add(DateTime.utc_now(), -200)} /></p>
+    """
+  end
+
+  def preview(%{of: "collapsible"} = assigns) do
+    ~H"""
+    <.collapsible open>
+      <:header>Advanced</:header>
+      Timeout: 30 seconds
+    </.collapsible>
+    """
+  end
+
+  def preview(%{of: "copy-button"} = assigns) do
+    ~H"""
+    <.copy_field id="p-copy" prompt="$" value="mix deps.get" />
+    """
+  end
+
+  def preview(%{of: "shortcut"} = assigns) do
+    ~H"""
+    <.kbd keys="C" /> New task
+    """
+  end
+
+  def preview(%{of: "tags-input"} = assigns) do
+    ~H"""
+    <.tags_input id="p-tags" name="p" label="Labels" value={["printer", "urgent"]} />
+    """
+  end
+
+  def preview(%{of: "file-upload"} = assigns) do
+    ~H"""
+    <.file_upload
+      id="p-upload"
+      label="Photos"
+      on_cancel="none"
+      upload={%Phoenix.LiveView.UploadConfig{name: :p, ref: "p-upload-input", accept: ".jpg,.png"}}
+    />
+    """
+  end
+
+  def preview(%{of: "toggle-group"} = assigns) do
+    ~H"""
+    <.toggle_group name="p-days" label="Open on" value={["mon"]}>
+      <:toggle value="mon">Mon</:toggle>
+      <:toggle value="tue">Tue</:toggle>
+      <:toggle value="wed">Wed</:toggle>
+    </.toggle_group>
     """
   end
 
