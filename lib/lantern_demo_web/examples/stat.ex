@@ -6,7 +6,7 @@ defmodule LanternDemoWeb.Examples.Stat do
   <.stat_grid>
     <:stat label="Revenue today" value={"$#{@revenue}"} subtitle="Up 12% on yesterday" />
     <:stat label="Orders" value={@orders} />
-    <:stat label="Refunds" value="1" tone="warning" />
+    <:stat label="Refunds" value="1" color="warning" />
   </.stat_grid>
   <p><.button size="sm" phx-click="order">Add an order of $40</.button></p>
   """
@@ -29,9 +29,9 @@ defmodule LanternDemoWeb.Examples.Stat do
   <.stat_card
     label="Failed deploys"
     value="2"
-    tone="danger"
+    color="danger"
     subtitle="See the timeline"
-    href="/components/timeline"
+    navigate="/components/timeline"
   />
   """
 
