@@ -49,6 +49,13 @@ defmodule LanternDemoWeb.SiteTest do
     end
   end
 
+  test "every component of the library has a finished page" do
+    pages = for component <- Catalog.all(), do: component.module
+    modules = Enum.uniq(Map.values(LanternUI.__components__()))
+    # Agent parts that are still to be built are not in the library's list of components.
+    assert modules -- pages == []
+  end
+
   test "everyday words find the component" do
     first = fn query -> hd(Catalog.search(query)).name end
     assert first.("combobox") == "Autocomplete"
@@ -214,8 +221,8 @@ defmodule LanternDemoWeb.SiteTest do
     end
 
     # Every component that goes away leads to a page that exists.
-    for name <- ~w(menu action-bar date-range-popover resource-list inspector side-panel waterfall
-                   meter navlist media-tile thumbnail price-grid scroll-area state-glyph) do
+    for name <- ~w(menu date-range-popover resource-list inspector price-grid scroll-area
+                   state-glyph topology-svg matrix-table stage-strip) do
       "/components/" <> slug = build_conn() |> get("/components/#{name}") |> redirected_to(301)
       assert Catalog.get(slug), name
     end

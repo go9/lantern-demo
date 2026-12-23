@@ -130,11 +130,13 @@ summary:not(.stage *) { width: fit-content; cursor: pointer; }
 .example { position: relative; }
 .replay { position: absolute; top: 8px; right: 8px; }
 iframe { display: block; width: 100%; height: 260px; border: 0; }
-.framed > :not(#acme) { padding: 24px; }
+.framed > :not(#acme, #recipes, #orders) { padding: 24px; }
 .service { display: flex; align-items: center; gap: 6px; font-weight: 600; }
 .service + small { color: var(--lantern-fg-muted); }
 .still[data-of="flow-canvas"] > * { height: 200px; }
 .side { max-width: 240px; }
+.beside { display: flex; flex-wrap: wrap; gap: 16px; }
+.beside > p { flex: 1 1 14rem; margin: 0; }
 .glyph { display: flex; align-items: center; gap: 8px; width: 170px; font-size: 13px; }
 .busy { visibility: hidden; }
 .busy.phx-click-loading { visibility: visible; }

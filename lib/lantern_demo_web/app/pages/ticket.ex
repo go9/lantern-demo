@@ -1,7 +1,7 @@
 defmodule LanternDemoWeb.App.Pages.Ticket do
   @moduledoc """
-  Ticket detail (detail + inspector recipe): description, comments with a
-  validated composer, an activity timeline, and an inspector whose status,
+  Ticket detail (detail with a side panel): description, comments with a
+  validated composer, an activity timeline, and a side panel whose status,
   priority and assignee are Zag selects driven by the server.
   """
   use Phoenix.Component
@@ -54,15 +54,9 @@ defmodule LanternDemoWeb.App.Pages.Ticket do
 
   # ── events ──
 
-  def handle_event("set_panel", %{"open" => open}, socket) do
-    {:noreply, Phoenix.Component.assign(socket, panel_open: open == true or open == "true")}
-  end
-
   def handle_event("toggle_panel", _params, socket) do
     {:noreply, Phoenix.Component.assign(socket, panel_open: !socket.assigns.panel_open)}
   end
-
-  def handle_event("side_panel", _params, socket), do: {:noreply, socket}
 
   def handle_event("set_field", %{"id" => "ticket-status-select", "value" => v}, socket) do
     change(socket, :status, Helpers.pick(%{"value" => v}), "Status", &Helpers.status_label/1)
@@ -228,8 +222,7 @@ defmodule LanternDemoWeb.App.Pages.Ticket do
         </.stack>
 
         <.side_panel id="ticket-panel" open={@panel_open} aria-label="Ticket properties">
-          <.inspector aria-label="Ticket">
-            <.inspector_section title="Properties">
+            <.side_panel_section title="Properties">
               <.stack gap="md">
                 <.select
                   id="ticket-status"
@@ -256,8 +249,8 @@ defmodule LanternDemoWeb.App.Pages.Ticket do
                   options={Helpers.member_options(@members)}
                 />
               </.stack>
-            </.inspector_section>
-            <.inspector_section title="Details">
+            </.side_panel_section>
+            <.side_panel_section title="Details">
               <.description_list layout="dense">
                 <:item label="Project">
                   <.link patch={"/app/projects/#{@ticket.project_id}"} class="acme-link">
@@ -267,8 +260,7 @@ defmodule LanternDemoWeb.App.Pages.Ticket do
                 <:item label="Tag"><.badge size="sm">{@ticket.tag}</.badge></:item>
                 <:item label="Created">{Helpers.fmt_date(@ticket.date)}</:item>
               </.description_list>
-            </.inspector_section>
-          </.inspector>
+            </.side_panel_section>
         </.side_panel>
       </div>
     </.stack>
