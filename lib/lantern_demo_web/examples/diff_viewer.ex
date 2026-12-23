@@ -31,8 +31,9 @@ defmodule LanternDemoWeb.Examples.DiffViewer do
               new_label="Draft"
             />
             <div>
-              <.button size="sm" phx-click="restore">Restore live</.button>
-              <.button size="sm" variant="solid" phx-click="apply">Apply the draft</.button>
+              <.button :if={@old != @new} size="sm" phx-click="restore">Restore live</.button>
+              <.button :if={@old != @new} size="sm" variant="solid" phx-click="apply">Apply the draft</.button>
+              <.button :if={@old == @new} size="sm" phx-click="again">Start again</.button>
             </div>
           </.stack>
           """
@@ -59,4 +60,6 @@ defmodule LanternDemoWeb.Examples.DiffViewer do
 
   def handle_event("apply", _params, socket),
     do: {:noreply, assign(socket, old: socket.assigns.new)}
+
+  def handle_event("again", _params, socket), do: {:noreply, init(socket)}
 end

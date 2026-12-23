@@ -54,7 +54,7 @@ defmodule LanternDemoWeb.HomeLive do
           <.link href="/docs/getting-started/installation">Installation guide</.link>
         </div>
         <p>
-          Works without Tailwind, draws charts on the server, and starts at about 31 KB of compressed JavaScript.
+          Works without Tailwind, draws charts on the server, and starts at about 35 KB of compressed JavaScript.
         </p>
       </section>
 
