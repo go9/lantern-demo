@@ -35,6 +35,17 @@ defmodule LanternDemoWeb.Examples.Switch do
           <.button size="sm" phx-click="agree" disabled={@asked >= 2}>Agree as an admin</.button>
           """
 
+  example :reason, "Off, with a reason", "Say why people cannot change it.", ~S"""
+  <.switch
+    id="sso"
+    name="sso"
+    label="Single sign-on"
+    checked
+    disabled
+    disabled_reason="Only owners can change this."
+  />
+  """
+
   example :sizes, "Sizes", "Small fits in a table row.", ~S"""
   <.stack gap="sm">
     <.switch

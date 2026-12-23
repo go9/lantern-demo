@@ -14,7 +14,7 @@ defmodule LanternDemoWeb.ComponentsLive do
   @wide ~w(input textarea slider date-picker data-table table sortable
            charts stat timeline log-view alert toast empty-state skeleton
            diff-viewer settings split-pane
-           modal alert-dialog sheet command popover tooltip app-shell accordion)
+           modal alert-dialog sheet command file-upload popover tooltip app-shell accordion)
 
   def mount(_params, _session, socket), do: {:ok, socket}
 
