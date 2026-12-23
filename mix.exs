@@ -36,6 +36,7 @@ defmodule LanternDemo.MixProject do
       {:jason, "~> 1.0"},
       {:bandit, "~> 1.7"},
       {:req, "~> 0.5"},
+      {:mdex, "~> 0.15"},
       {:esbuild, "~> 0.10", runtime: Mix.env() == :dev},
       {:lazy_html, ">= 0.1.0", only: :test}
     ]

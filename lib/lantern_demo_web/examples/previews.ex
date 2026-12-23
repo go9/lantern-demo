@@ -645,6 +645,53 @@ defmodule LanternDemoWeb.Examples.Previews do
 
   # Agent
 
+  def preview(%{of: "code-block"} = assigns) do
+    assigns = assign(assigns, old: "timeout: 14\nretries: 3", code: "timeout: 16\nretries: 3")
+
+    ~H"""
+    <.code_block id="p-code-block" filename="config.exs" old={@old} code={@code} />
+    """
+  end
+
+  def preview(%{of: "context-cards"} = assigns) do
+    ~H"""
+    <.context_cards count={32}>
+      <:card title="Onboarding rule" detail="290 characters" source="Onboarding.pdf" badge="PDF" color="danger">
+        A new supplier needs a cold-chain certificate first.
+      </:card>
+    </.context_cards>
+    """
+  end
+
+  def preview(%{of: "recommendation-card"} = assigns) do
+    ~H"""
+    <.recommendation_card id="p-recommendation-card" title="Place this order?">
+      <:option value="a" title="Cone King" confidence={3}>
+        Cones from <.entity_chip name="Cone King" /> in <.pill color="success">7 days</.pill>
+      </:option>
+      <:option value="b" title="Cedar Farms">Cones from Cedar Farms</:option>
+    </.recommendation_card>
+    """
+  end
+
+  def preview(%{of: "selection-actions"} = assigns) do
+    ~H"""
+    <.selection_actions id="p-selection-actions" on_action="edit" prompt={false}>
+      Our order <.selected_text id="p-selected-text" text="has to be send" /> today.
+      <:action name="improve"><.icon name="sparkles" /> Improve</:action>
+    </.selection_actions>
+    """
+  end
+
+  def preview(%{of: "streaming-text"} = assigns) do
+    ~H"""
+    <.streaming_text id="p-streaming-text" on_retry="retry">
+      Pistachio grows fastest. <.citation href="https://scoopdata.io" />
+      <:source title="Scoop Data" href="https://scoopdata.io" />
+    </.streaming_text>
+    """
+  end
+
   def preview(%{of: "loading-state"} = assigns) do
     ~H"""
     <.loading_state id="p-loading-state" label="Reading 12 files" />
