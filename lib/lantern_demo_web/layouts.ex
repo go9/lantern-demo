@@ -38,6 +38,12 @@ defmodule LanternDemoWeb.Layouts do
         </script>
         <script type="module" src="/app.js">
         </script>
+        <script
+          :if={LanternDemoWeb.PublicAnalytics.key(assigns[:conn])}
+          type="module"
+          src="/posthog_page_views.js"
+        >
+        </script>
         <style>
           :root {
             color-scheme: light dark;
@@ -383,7 +389,10 @@ defmodule LanternDemoWeb.Layouts do
           }
         </style>
       </head>
-      <body>
+      <body
+        data-posthog-key={LanternDemoWeb.PublicAnalytics.key(assigns[:conn])}
+        data-posthog-host={LanternDemoWeb.PublicAnalytics.host(assigns[:conn])}
+      >
         {@inner_content}
       </body>
     </html>

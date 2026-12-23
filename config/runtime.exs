@@ -13,6 +13,12 @@ if config_env() == :prod do
     http: [ip: {0, 0, 0, 0}, port: port],
     secret_key_base: secret_key_base
 
+  # Cookieless page-view counting on public pages (LanternDemoWeb.PublicAnalytics).
+  # Set only in prod, so dev and test stay off.
+  config :lantern_demo, :posthog_page_views,
+    api_key: System.get_env("POSTHOG_API_KEY"),
+    host: System.get_env("POSTHOG_HOST", "https://us.i.posthog.com")
+
   # Turnstile — must be real keys in prod (not the always-pass test keys)
   config :lantern_demo,
     turnstile_site_key:
