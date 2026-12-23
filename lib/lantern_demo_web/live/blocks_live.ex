@@ -561,8 +561,8 @@ defmodule LanternDemoWeb.BlocksLive do
                 <:footer>
                   <.progress
                     shape="ring"
-                    completed={@ticket.completed}
-                    scope={@ticket.scope}
+                    value={@ticket.completed}
+                    max={@ticket.scope}
                     size="sm"
                     label="Completion"
                   >
