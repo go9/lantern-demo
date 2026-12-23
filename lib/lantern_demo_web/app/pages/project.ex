@@ -62,7 +62,7 @@ defmodule LanternDemoWeb.App.Pages.Project do
     ~H"""
     <.stack gap="lg">
       <.card title="Progress" description={@project.summary}>
-        <.progress shape="ring" completed={@done} scope={length(@p_tickets)} label="Progress">
+        <.progress shape="ring" value={@done} max={length(@p_tickets)} label="Progress">
           {@done}/{length(@p_tickets)}
         </.progress>
       </.card>

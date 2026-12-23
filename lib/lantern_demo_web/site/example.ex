@@ -96,15 +96,14 @@ defmodule LanternDemoWeb.Site.Example do
   def play(socket, name, [{ms, change} | frames]),
     do: later(socket, name, ms, [{0, change} | frames])
 
-  def play(socket, name, []), do: runs(socket, &Map.delete(&1, name))
+  def play(socket, name, []),
+    do: put_private(socket, :runs, Map.put(socket.private[:runs] || %{}, name, nil))
 
   defp later(socket, name, ms, frames) do
     run = make_ref()
     if connected?(socket), do: Process.send_after(self(), {:play, name, run, frames}, ms)
-    runs(socket, &Map.put(&1, name, run))
+    put_private(socket, :runs, Map.put(socket.private[:runs] || %{}, name, run))
   end
-
-  defp runs(socket, change), do: put_private(socket, :runs, change.(socket.private[:runs] || %{}))
 
   defp played({:play, name, run, frames}, socket) do
     if socket.private.runs[name] == run,

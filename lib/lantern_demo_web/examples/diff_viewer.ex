@@ -19,7 +19,7 @@ defmodule LanternDemoWeb.Examples.DiffViewer do
 
   example :unified,
           "One column",
-          "Pass both texts. Long parts without a change are folded.",
+          "Pass both texts. A long part without a change is folded until you open it.",
           ~S"""
           <.stack>
             <.diff_viewer
@@ -38,10 +38,10 @@ defmodule LanternDemoWeb.Examples.DiffViewer do
           </.stack>
           """
 
-  example :split, "Side by side", "For wide pages. A phone scrolls it sideways.", ~S"""
+  example :split, "Side by side", "For wide pages. Long lines wrap.", ~S"""
   <.diff_viewer
     id="config-split"
-    mode={:split}
+    mode="split"
     old={@live}
     new={@draft}
     old_label="Before"

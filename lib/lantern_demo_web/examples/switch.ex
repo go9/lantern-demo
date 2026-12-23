@@ -21,7 +21,7 @@ defmodule LanternDemoWeb.Examples.Switch do
 
   example :server,
           "The server decides",
-          "With controlled, the switch only moves when the server agrees.",
+          "A new value from the server moves the switch. Disable it when a click would be refused.",
           ~S"""
           <.switch
             id="two-factor"
@@ -29,11 +29,22 @@ defmodule LanternDemoWeb.Examples.Switch do
             label="Require two-factor sign-in"
             description={"#{@asked} of 2 admins agreed"}
             checked={@asked >= 2}
-            on_change="two-factor"
-            controlled
+            disabled={@asked < 2}
+            phx-click="turn-off"
           />
           <.button size="sm" phx-click="agree" disabled={@asked >= 2}>Agree as an admin</.button>
           """
+
+  example :reason, "Off, with a reason", "Say why people cannot change it.", ~S"""
+  <.switch
+    id="sso"
+    name="sso"
+    label="Single sign-on"
+    checked
+    disabled
+    disabled_reason="Only owners can change this."
+  />
+  """
 
   example :sizes, "Sizes", "Small fits in a table row.", ~S"""
   <.stack gap="sm">
@@ -57,8 +68,5 @@ defmodule LanternDemoWeb.Examples.Switch do
 
   def handle_event("agree", _params, socket), do: {:noreply, assign(socket, asked: 2)}
 
-  def handle_event("two-factor", _params, %{assigns: %{asked: asked}} = socket) when asked < 2,
-    do: {:noreply, LanternUI.send_toast(socket, :warning, "One more admin has to agree.")}
-
-  def handle_event("two-factor", _params, socket), do: {:noreply, assign(socket, asked: 0)}
+  def handle_event("turn-off", _params, socket), do: {:noreply, assign(socket, asked: 0)}
 end

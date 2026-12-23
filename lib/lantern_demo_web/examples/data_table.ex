@@ -2,12 +2,15 @@ defmodule LanternDemoWeb.Examples.DataTable do
   @moduledoc false
   use LanternDemoWeb.Site.Example
 
+  import Phoenix.LiveView, only: [stream: 3, stream_insert: 4]
+
   @people ~w(Priya Tom Lena Marcus Sofia Dan Aiko Elif)
   @orders (for i <- 1..57 do
              %{
                id: 1048 - i,
                customer: Enum.at(@people, rem(i * 5, 8)),
                status: Enum.at(~w(paid shipped refunded), rem(i * 7, 3)),
+               placed: Date.add(~D[2026-12-01], -i),
                total: rem(i * 137, 400) + 12
              }
            end)
@@ -23,22 +26,23 @@ defmodule LanternDemoWeb.Examples.DataTable do
             path="/components/data-table"
             search_field={:customer}
             search_placeholder="Search customers…"
-            show_checkboxes={false}
           >
             <:filter field={:status} label="Status" options={~w(paid shipped refunded)} />
+            <:filter field={:placed} label="Placed" type={:date_range} />
             <:col :let={order} label="Order" field={:id} sortable>#{order.id}</:col>
             <:col :let={order} label="Customer" field={:customer} sortable>{order.customer}</:col>
             <:col :let={order} label="Status" field={:status}>
               <.badge>{order.status}</.badge>
             </:col>
-            <:col :let={order} label="Total" field={:total} sortable>${order.total}</:col>
+            <:col :let={order} label="Placed"><time>{order.placed}</time></:col>
+            <:col :let={order} label="Total" field={:total} sortable numeric>${order.total}</:col>
             <:empty>No order matches.</:empty>
           </.data_table>
           """
 
   example :select,
           "Select and act",
-          "The server keeps the selection. Actions show up when something is selected.",
+          "A bulk action adds the checkboxes, and shows up when something is selected. Shift-click selects every row in between. The server keeps the selection.",
           ~S"""
           <.data_table
             id="invites"
@@ -70,18 +74,79 @@ defmodule LanternDemoWeb.Examples.DataTable do
             meta={@one_page}
             path="/components/data-table"
             pagination={false}
-            show_checkboxes={false}
           >
             <:col :let={key} label="API key">{key.name}</:col>
             <:col :let={key} label="Last used">{key.used}</:col>
             <:row_action :let={key}>
               <.row_menu id={"key-#{key.id}"} label={"Actions for #{key.name}"}>
                 <.dropdown_button phx-click="rename-key">Rename</.dropdown_button>
-                <.dropdown_button phx-click="revoke-key" data-danger>Revoke</.dropdown_button>
+                <.dropdown_button phx-click="revoke-key" color="danger">Revoke</.dropdown_button>
               </.row_menu>
             </:row_action>
           </.data_table>
           """
+
+  example :layouts,
+          "Columns and cards",
+          "People choose what they see. The layout is in the address, and the browser remembers hidden columns.",
+          ~S"""
+          <.data_table
+            id="files"
+            rows={[
+              %{id: 1, name: "Annual report.pdf", owner: "Priya Shah", size: "2.4 MB"},
+              %{id: 2, name: "Logo.svg", owner: "Tom Becker", size: "12 KB"},
+              %{id: 3, name: "Interview.mp3", owner: "Lena Fischer", size: "48 MB"}
+            ]}
+            meta={@one_page}
+            path="/components/data-table"
+            active_view={@view}
+            pagination={false}
+            column_settings
+          >
+            <:col :let={file} label="Name">{file.name}</:col>
+            <:col :let={file} label="Owner">{file.owner}</:col>
+            <:col :let={file} label="Size" numeric>{file.size}</:col>
+            <:card :let={file}>
+              <strong>{file.name}</strong>
+              <div>{file.owner}, {file.size}</div>
+            </:card>
+          </.data_table>
+          """
+
+  example :stream,
+          "Rows from a stream",
+          "The server keeps no copy of the rows and sends only the new one.",
+          ~S"""
+          <.data_table
+            id="visits"
+            title="Visits"
+            rows={@streams.visits}
+            meta={%{@one_page | total_count: @visits}}
+            path="/components/data-table"
+            pagination={false}
+          >
+            <:header_action><.button size="sm" phx-click="visit">Visit</.button></:header_action>
+            <:col :let={visit} label="Page">{visit.page}</:col>
+            <:col :let={visit} label="From">{visit.from}</:col>
+            <:empty>No visits yet.</:empty>
+          </.data_table>
+          """
+
+  @keyboard [
+    {["Tab"], "Move to the next control: header, checkbox, row menu, page."},
+    {["Enter"], "Sort by the column, open the menu or go to the page."},
+    {["Space"], "Select the row."},
+    {["Shift", "E"], "With expandable: give the table the whole window. Esc goes back."}
+  ]
+
+  @accessibility [
+    "It is a real table. A sorted header says so, and hidden text names the column of row actions.",
+    "The first cell names the checkbox of its row.",
+    "Give every row_menu a label that says which row it is.",
+    "A row with row_navigate is one real link, named by its first cell."
+  ]
+
+  @pages [{"/pricing", "Search"}, {"/docs", "Newsletter"}, {"/", "Direct"}]
 
   @invites [
     %{id: 1, email: "nina@example.com", role: "Member"},
@@ -90,9 +155,12 @@ defmodule LanternDemoWeb.Examples.DataTable do
   ]
 
   def init(socket) do
-    assign(socket,
+    socket
+    |> stream(:visits, [visit(1), visit(2)])
+    |> assign(
+      visits: 2,
       invites: @invites,
-      selected: MapSet.new(),
+      selected: MapSet.new([1, 2]),
       one_page: %{
         flop: %{page_size: 10, order_by: [], order_directions: []},
         params: %{},
@@ -106,8 +174,8 @@ defmodule LanternDemoWeb.Examples.DataTable do
 
   def params(params, socket) do
     filters =
-      for {_, %{"field" => field, "value" => value}} <- params["filters"] || %{},
-          do: {field, value}
+      for {_, %{"field" => field, "value" => value} = filter} <- params["filters"] || %{},
+          do: {field, filter["op"], value}
 
     order_by = Enum.find(~w(id customer total), "id", &(&1 in List.wrap(params["order_by"])))
     direction = if params["order_directions"] == ["asc"], do: "asc", else: "desc"
@@ -125,6 +193,7 @@ defmodule LanternDemoWeb.Examples.DataTable do
     page = min(number(params["page"], 1), pages)
 
     assign(socket,
+      view: params["view"],
       rows: Enum.slice(found, (page - 1) * size, size),
       meta: %{
         flop: %{page_size: size, order_by: [order_by], order_directions: [direction]},
@@ -137,10 +206,24 @@ defmodule LanternDemoWeb.Examples.DataTable do
     )
   end
 
-  defp match(order, {"customer", name}),
+  defp visit(id) do
+    {page, from} = Enum.at(@pages, rem(id, 3))
+    %{id: id, page: page, from: from}
+  end
+
+  defp match(order, {"customer", _, name}),
     do: String.contains?(String.downcase(order.customer), String.downcase(name))
 
-  defp match(order, {"status", status}), do: status in ["", order.status]
+  defp match(order, {"status", _, status}), do: status in ["", order.status]
+
+  defp match(order, {"placed", op, text}) do
+    case {op, Date.from_iso8601(text)} do
+      {">=", {:ok, date}} -> not Date.before?(order.placed, date)
+      {"<=", {:ok, date}} -> not Date.after?(order.placed, date)
+      _ -> true
+    end
+  end
+
   defp match(_order, _filter), do: true
 
   defp number(text, default) do
@@ -173,6 +256,11 @@ defmodule LanternDemoWeb.Examples.DataTable do
        Enum.reject(invites, &(&1.id in socket.assigns.selected))
      end)
      |> assign(selected: MapSet.new())}
+  end
+
+  def handle_event("visit", _params, socket) do
+    id = socket.assigns.visits + 1
+    {:noreply, socket |> assign(visits: id) |> stream_insert(:visits, visit(id), at: 0)}
   end
 
   def handle_event("restore", _params, socket), do: {:noreply, assign(socket, invites: @invites)}

@@ -14,7 +14,7 @@ defmodule LanternDemoWeb.Examples.Previews do
     ~H"<.preview of={@of} />"
     |> Phoenix.HTML.Safe.to_iodata()
     |> IO.iodata_to_binary()
-    |> String.replace(~r/ phx-(hook|mounted)="[^"]*"/, "")
+    |> String.replace(~r/ (data-)?phx-(hook|mounted)="[^"]*"/, "")
     |> Phoenix.HTML.raw()
   end
 
@@ -42,9 +42,19 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
+  def preview(%{of: "menubar"} = assigns) do
+    ~H"""
+    <.menubar id="p-menubar" label="Document">
+      <.menubar_menu :for={menu <- ~w(File Edit View)} id={"p-menubar-#{menu}"} label={menu}>
+        <.menu_item>Undo</.menu_item>
+      </.menubar_menu>
+    </.menubar>
+    """
+  end
+
   def preview(%{of: "dropdown"} = assigns) do
     ~H"""
-    <.dropdown id="p-dropdown" label="Actions" open>
+    <.dropdown id="p-dropdown" label="Actions">
       <.dropdown_button>Rename</.dropdown_button>
       <.dropdown_button>Duplicate</.dropdown_button>
       <.dropdown_separator />
@@ -68,7 +78,7 @@ defmodule LanternDemoWeb.Examples.Previews do
   def preview(%{of: "kbd"} = assigns) do
     ~H"""
     <div class="row">
-      <.kbd keys={[:command, "K"]} /><.kbd keys={["Shift", "Enter"]} /><.kbd keys="Esc" />
+      <.kbd keys={[:command, "K"]} /><.kbd keys={[:shift, :enter]} /><.kbd keys="Esc" />
     </div>
     """
   end
@@ -160,7 +170,7 @@ defmodule LanternDemoWeb.Examples.Previews do
 
   def preview(%{of: "datetime-field"} = assigns) do
     ~H"""
-    <.datetime_field id="p-datetime" mode={:datetime} value="2026-12-24T08:45" />
+    <.datetime_field id="p-datetime" mode="datetime" value="2026-12-24T08:45" />
     """
   end
 
@@ -185,7 +195,7 @@ defmodule LanternDemoWeb.Examples.Previews do
       )
 
     ~H"""
-    <.data_table id="p-data-table" rows={@rows} meta={@meta} path="/" pagination={false} selected_ids={[2]}>
+    <.data_table id="p-data-table" rows={@rows} meta={@meta} path="/" pagination={false} show_checkboxes selected_ids={[2]}>
       <:col :let={row} label="Name" field={:name} sortable>{row.name}</:col>
       <:col :let={row} label="Role" field={:role} sortable>{row.role}</:col>
     </.data_table>
@@ -251,7 +261,7 @@ defmodule LanternDemoWeb.Examples.Previews do
     <div class="board">
       <section :for={{key, title, tickets} <- @board} aria-label={title}>
         <h4>{title}</h4>
-        <.sortable id={"board-#{key}"} key={key} group="board" event="drop" reorder>
+        <.sortable id={"board-#{key}"} key={key} group="board" on_drop="drop" reorder>
           <ul>
             <li
               :for={ticket <- tickets}
@@ -298,7 +308,7 @@ defmodule LanternDemoWeb.Examples.Previews do
     ~H"""
     <.time_series_chart
       id="signups"
-      type={:bar}
+      type="bar"
       height={220}
       aria_label="Sign-ups per day in the last week"
       series={[
@@ -336,12 +346,12 @@ defmodule LanternDemoWeb.Examples.Previews do
   def preview(%{of: "timeline"} = assigns) do
     ~H"""
     <.timeline>
-      <.timeline_item status={:danger} label="Failed" at="10:32" title="Deploy of api stopped" open>
+      <.timeline_item status="danger" label="Failed" at="10:32" title="Deploy of api stopped" open>
         <:detail>The health check did not answer within 30 seconds.</:detail>
       </.timeline_item>
-      <.timeline_item status={:done} label="Done" at="10:34" title="Rolled back to the last version" />
-      <.timeline_item status={:active} label="Now" at="13:41" title="Fix is live, watching errors" />
-      <.timeline_item status={:pending} label="Next" at="Tomorrow" title="Write down what happened" />
+      <.timeline_item status="done" label="Done" at="10:34" title="Rolled back to the last version" />
+      <.timeline_item status="active" label="Now" at="13:41" title="Fix is live, watching errors" />
+      <.timeline_item status="pending" label="Next" at="Tomorrow" title="Write down what happened" />
     </.timeline>
     """
   end
@@ -349,9 +359,9 @@ defmodule LanternDemoWeb.Examples.Previews do
   def preview(%{of: "log-view"} = assigns) do
     ~H"""
     <.log_view label="api">
-      <.log_line at="14:02:07" severity={:info}>GET /orders 200 in 18 ms</.log_line>
-      <.log_line at="14:02:09" severity={:error}>POST /refunds 502 from payments</.log_line>
-      <.log_line at="14:02:11" severity={:warning}>retrying in 2 s</.log_line>
+      <.log_line at="14:02:07" severity="info">GET /orders 200 in 18 ms</.log_line>
+      <.log_line at="14:02:09" severity="error">POST /refunds 502 from payments</.log_line>
+      <.log_line at="14:02:11" severity="warning">retrying in 2 s</.log_line>
     </.log_view>
     """
   end
@@ -380,7 +390,7 @@ defmodule LanternDemoWeb.Examples.Previews do
 
   def preview(%{of: "alert"} = assigns) do
     ~H"""
-    <.alert id="p-alert" color="warning" title="Your card expires this month" hide_close>
+    <.alert id="p-alert" color="warning" title="Your card expires this month">
       Add a new one to keep the Team plan.
     </.alert>
     """
@@ -401,7 +411,7 @@ defmodule LanternDemoWeb.Examples.Previews do
   def preview(%{of: "loading"} = assigns) do
     ~H"""
     <div class="row">
-      <.loading :for={v <- ~w(ring dots-bounce dots-scale)} variant={v} />
+      <.loading :for={v <- ~w(ring dots)} variant={v} />
     </div>
     """
   end
@@ -420,7 +430,7 @@ defmodule LanternDemoWeb.Examples.Previews do
 
   def preview(%{of: "modal"} = assigns) do
     ~H"""
-    <.modal id="p-modal" aria_label="Rename project" open>
+    <.modal id="p-modal" title="Rename the project" open>
       <.stack>
         <.input id="p-modal-name" name="p-modal-name" label="New name" value="Website" />
         <div class="row end"><.button variant="solid">Rename</.button></div>
@@ -462,7 +472,7 @@ defmodule LanternDemoWeb.Examples.Previews do
 
   def preview(%{of: "tooltip"} = assigns) do
     ~H"""
-    <.tooltip id="p-tooltip" value="Copy the invite link" open>
+    <.tooltip id="p-tooltip" value="Copy the invite link">
       <.button>Copy</.button>
     </.tooltip>
     """
@@ -560,7 +570,7 @@ defmodule LanternDemoWeb.Examples.Previews do
         The export works again. Can you check?
         <:footer>17:52</:footer>
       </.message>
-      <.message align="end" tone="primary">
+      <.message align="end" color="primary">
         <:header>You</:header>
         Just tried it, all good. Thanks!
         <:footer>17:53</:footer>
@@ -575,7 +585,7 @@ defmodule LanternDemoWeb.Examples.Previews do
       <.message_scroller_item id="p-scroller-1"><.message>Is the export fixed?</.message></.message_scroller_item>
       <.message_scroller_item id="p-scroller-2"><.message>Yes, since this morning.</.message></.message_scroller_item>
       <.message_scroller_item id="p-scroller-3">
-        <.message align="end" tone="primary">Great, thanks.</.message>
+        <.message align="end" color="primary">Great, thanks.</.message>
       </.message_scroller_item>
     </.message_scroller>
     """
@@ -599,6 +609,17 @@ defmodule LanternDemoWeb.Examples.Previews do
       <:primary><div class="pad">Tickets</div></:primary>
       <:secondary><div class="pad">Export times out</div></:secondary>
     </.split_pane>
+    """
+  end
+
+  def preview(%{of: "flow-canvas"} = assigns) do
+    ~H"""
+    <.flow_canvas
+      id="p-flow"
+      label="A service and its database"
+      nodes={[%{id: "p-web", label: "web", width: 110}, %{id: "p-main", label: "orders", width: 110}]}
+      edges={[%{source: "p-web", target: "p-main"}]}
+    />
     """
   end
 
@@ -652,6 +673,53 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
+  def preview(%{of: "code-block"} = assigns) do
+    assigns = assign(assigns, old: "timeout: 14\nretries: 3", code: "timeout: 16\nretries: 3")
+
+    ~H"""
+    <.code_block id="p-code-block" filename="config.exs" old={@old} code={@code} />
+    """
+  end
+
+  def preview(%{of: "context-cards"} = assigns) do
+    ~H"""
+    <.context_cards count={32}>
+      <:card title="Onboarding rule" detail="290 characters" source="Onboarding.pdf" badge="PDF" color="danger">
+        A new supplier needs a cold-chain certificate first.
+      </:card>
+    </.context_cards>
+    """
+  end
+
+  def preview(%{of: "recommendation-card"} = assigns) do
+    ~H"""
+    <.recommendation_card id="p-recommendation-card" title="Place this order?">
+      <:option value="a" title="Cone King" confidence={3}>
+        Cones from <.entity_chip name="Cone King" /> in <.pill color="success">7 days</.pill>
+      </:option>
+      <:option value="b" title="Cedar Farms">Cones from Cedar Farms</:option>
+    </.recommendation_card>
+    """
+  end
+
+  def preview(%{of: "selection-actions"} = assigns) do
+    ~H"""
+    <.selection_actions id="p-selection-actions" on_action="edit" prompt={false}>
+      Our order <.selected_text id="p-selected-text" text="has to be send" /> today.
+      <:action name="improve"><.icon name="sparkles" /> Improve</:action>
+    </.selection_actions>
+    """
+  end
+
+  def preview(%{of: "streaming-text"} = assigns) do
+    ~H"""
+    <.streaming_text id="p-streaming-text" on_retry="retry">
+      Pistachio grows fastest. <.citation href="https://scoopdata.io" />
+      <:source title="Scoop Data" href="https://scoopdata.io" />
+    </.streaming_text>
+    """
+  end
+
   def preview(%{of: "loading-state"} = assigns) do
     ~H"""
     <.loading_state id="p-loading-state" label="Reading 12 files" />
@@ -667,9 +735,170 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
+  def preview(%{of: "agent-ask"} = assigns) do
+    ~H"""
+    <.agent_ask
+      id="p-agent-ask"
+      type="yes_no"
+      title="Is Harbor open on Sunday?"
+      on_submit={%Phoenix.LiveView.JS{}}
+    />
+    """
+  end
+
+  def preview(%{of: "approval-card"} = assigns) do
+    ~H"""
+    <.approval_card id="p-approval-card" label="Launch" style="max-width: 18rem">
+      <:page id="market" title="Which market first?">
+        <.choices name="p-market" options={["Food trucks", "Scoop shops"]} />
+      </:page>
+      <:page id="flavors" title="How many flavors?">
+        <.choices name="p-flavors" options={["Three", "Five"]} />
+      </:page>
+    </.approval_card>
+    """
+  end
+
+  def preview(%{of: "approval-expired"} = assigns) do
+    ~H"""
+    <.approval_expired
+      id="p-approval-expired"
+      state="expired"
+      title="Send the restock order?"
+      reason="Nobody answered in time"
+      note="Asked at 2:41 PM"
+      on_submit={%Phoenix.LiveView.JS{}}
+    />
+    """
+  end
+
+  def preview(%{of: "credential-setup"} = assigns) do
+    ~H"""
+    <.credential_setup id="p-credential-setup" title="Connect chat" on_submit={%Phoenix.LiveView.JS{}}>
+      <:field name="p_bot_token" label="Bot token" prefix="xoxb-" />
+    </.credential_setup>
+    """
+  end
+
+  def preview(%{of: "tool-chips"} = assigns) do
+    ~H"""
+    <.tool_chips id="p-tool-chips" label="2 tool calls">
+      <:tool label="Write 204 lines" icon="pencil-square" target="ChurnSchedule.tsx" />
+      <:tool label="Rebuild and verify" target="npm run freeze" />
+      <:file name="flavors.css" added={13} />
+      <:file name="menu.ts" added={8} removed={2} />
+    </.tool_chips>
+    """
+  end
+
+  def preview(%{of: "task-rows"} = assigns) do
+    ~H"""
+    <.task_rows>
+      <.task_row id="p-task-1" state="done">Verify the vendor records</.task_row>
+      <.task_row id="p-task-2" state="running" rank={2}>
+        Build the reorder list<:end>7 SKUs</:end>
+      </.task_row>
+    </.task_rows>
+    """
+  end
+
+  def preview(%{of: "task-plan"} = assigns) do
+    ~H"""
+    <.task_plan id="p-task-plan" title="Restock for the weekend" on_edit="edit" on_run="run">
+      <:step>Pull the sales</:step>
+      <:step>Draft the order</:step>
+    </.task_plan>
+    """
+  end
+
+  def preview(%{of: "agent-screen"} = assigns) do
+    ~H"""
+    <.agent_screen id="p-agent-screen" name="Agent" cursor={{42, 53}}>
+      <img src="/agent-screen.svg" alt="" />
+    </.agent_screen>
+    """
+  end
+
+  def preview(%{of: "agent-avatar"} = assigns) do
+    ~H"""
+    <div class="row">
+      <.agent_avatar
+        :for={name <- ["Scoop Ops", "Books", "Freezer Watch"]}
+        id={"p-avatar-#{name}"}
+        name={name}
+        size="lg"
+      />
+    </div>
+    """
+  end
+
   def preview(%{of: "text"} = assigns) do
     ~H"""
     <p>Order from <.entity_chip name="Cedar Farms" color="success" /> in <.pill>7 days</.pill>.</p>
+    """
+  end
+
+  def preview(%{of: "diff-table"} = assigns) do
+    ~H"""
+    <.diff_table
+      id="p-diff-table"
+      title="Proposed menu"
+      rows={[
+        %{id: 1, name: "Bubblegum", supplier: "kumo", change: "removed"},
+        %{id: 2, name: "Pistachio", supplier: "maple", change: "added"}
+      ]}
+    >
+      <:col :let={row} label="Flavor">{row.name}</:col>
+      <:col :let={row} label="Supplier">{row.supplier}</:col>
+    </.diff_table>
+    """
+  end
+
+  def preview(%{of: "filter-table"} = assigns) do
+    ~H"""
+    <.filter_table
+      id="p-filter-table"
+      label="Tasks"
+      on_change="filter"
+      rows={[
+        %{id: 1, name: "Print the menu", status: "todo"},
+        %{id: 2, name: "Order cones", status: "done"}
+      ]}
+    >
+      <:filter value="todo" color="warning">To do</:filter>
+      <:filter value="done" color="success">Done</:filter>
+      <:col :let={task} label="Task">{task.name}</:col>
+      <:col label="Status" />
+    </.filter_table>
+    """
+  end
+
+  def preview(%{of: "records-table"} = assigns) do
+    ~H"""
+    <.records_table
+      id="p-records-table"
+      label="Companies"
+      rows={[
+        %{id: 1, name: "Aurora Scoops", tags: [{"Gelato", 4}, {"Local", 3}]},
+        %{id: 2, name: "Kumo Creamery", tags: [{"Vegan", "success"}]}
+      ]}
+    >
+      <:col :let={c} label="Company" width={200}>{c.name}</:col>
+      <:col :let={c} label="Categories" icon="funnel" width={180}><.tags tags={c.tags} /></:col>
+    </.records_table>
+    """
+  end
+
+  def preview(%{of: "insight-cards"} = assigns) do
+    ~H"""
+    <.insight_cards id="p-insight-cards">
+      <:card>
+        <p>Rocky Road is down <.pill color="danger">-6%</.pill>.</p>
+        <.insight_chart id="p-insight-chart" label="This month">
+          <:series name="Rocky Road" values={[-2.9, -3.4, -3.1, -3.9, -4.4]} color="warning" />
+        </.insight_chart>
+      </:card>
+    </.insight_cards>
     """
   end
 
@@ -680,6 +909,60 @@ defmodule LanternDemoWeb.Examples.Previews do
     <div class="row icons">
       <.icon :for={name <- ~w(map-pin calendar cloud clock inbox photo printer trash)} name={name} />
     </div>
+    """
+  end
+
+  def preview(%{of: "relative-time"} = assigns) do
+    ~H"""
+    <p>Paid <.relative_time datetime={DateTime.add(DateTime.utc_now(), -200)} /></p>
+    """
+  end
+
+  def preview(%{of: "collapsible"} = assigns) do
+    ~H"""
+    <.collapsible open>
+      <:header>Advanced</:header>
+      Timeout: 30 seconds
+    </.collapsible>
+    """
+  end
+
+  def preview(%{of: "copy-button"} = assigns) do
+    ~H"""
+    <.copy_field id="p-copy" prompt="$" value="mix deps.get" />
+    """
+  end
+
+  def preview(%{of: "shortcut"} = assigns) do
+    ~H"""
+    <.kbd keys="C" /> New task
+    """
+  end
+
+  def preview(%{of: "tags-input"} = assigns) do
+    ~H"""
+    <.tags_input id="p-tags" name="p" label="Labels" value={["printer", "urgent"]} />
+    """
+  end
+
+  def preview(%{of: "file-upload"} = assigns) do
+    ~H"""
+    <.file_upload
+      id="p-upload"
+      label="Photos"
+      on_cancel="none"
+      upload={%Phoenix.LiveView.UploadConfig{name: :p, ref: "p-upload-input", accept: ".jpg,.png"}}
+    />
+    """
+  end
+
+  def preview(%{of: "toggle-group"} = assigns) do
+    ~H"""
+    <.toggle_group name="p-days" label="Open on" value={["mon"]}>
+      <:toggle value="mon">Mon</:toggle>
+      <:toggle value="tue">Tue</:toggle>
+      <:toggle value="wed">Wed</:toggle>
+    </.toggle_group>
     """
   end
 

@@ -10,6 +10,7 @@ defmodule LanternDemoWeb.Examples.Input do
             <.stack>
               <.input field={@form[:name]} label="Name" />
               <.input field={@form[:email]} type="email" label="Email" help_text="We send the invite here." />
+              <.input field={@form[:admin]} type="checkbox" label="Make them an admin" />
               <div><.button type="submit" variant="solid">Send invite</.button></div>
             </.stack>
           </.form>
@@ -51,12 +52,42 @@ defmodule LanternDemoWeb.Examples.Input do
           </.stack>
           """
 
+  example :money,
+          "Money",
+          "The amount is grouped while people type. With submit=\"raw\" the server gets a plain number.",
+          ~S"""
+          <form id="budget-form" phx-change="budget">
+            <.input name="budget" type="money" label="Monthly budget" value={@budget} submit="raw" />
+          </form>
+          <p>The server has {inspect(@budget)}.</p>
+          """
+
+  example :group,
+          "Groups and actions",
+          "A legend for fields that belong together, and one row for the buttons.",
+          ~S"""
+          <.stack>
+            <.form_group legend="Billing address">
+              <.input id="street" name="street" label="Street" />
+              <.input id="city" name="city" label="City" />
+            </.form_group>
+            <.form_actions>
+              <.button variant="ghost" phx-click="cancel">Cancel</.button>
+              <.button variant="solid" phx-click="save-address">Save address</.button>
+            </.form_actions>
+          </.stack>
+          """
+
   @accessibility [
     "The label, the help text and the error are tied to the field, so a screen reader reads them together.",
     "A placeholder is not a label. Always set label, or aria-label where there is no room."
   ]
 
-  def init(socket), do: assign(socket, form: invite_form(%{"name" => "", "email" => ""}))
+  def init(socket),
+    do: assign(socket, form: invite_form(%{"name" => "", "email" => ""}), budget: "40000")
+
+  def handle_event("budget", %{"budget" => budget}, socket),
+    do: {:noreply, assign(socket, budget: budget)}
 
   def handle_event("check", %{"invite" => params}, socket),
     do: {:noreply, assign(socket, form: invite_form(params))}

@@ -310,20 +310,14 @@ defmodule LanternDemoWeb.BlocksLive do
         %{label: "P95 review lag", value: "3.2h", subtitle: "-0.4h vs last week"}
       ],
       series: [
-        %{date: "2026-09-20", value: 4},
-        %{date: "2026-09-21", value: 7},
-        %{date: "2026-09-22", value: 5},
-        %{date: "2026-09-23", value: 9},
-        %{date: "2026-09-24", value: 12},
-        %{date: "2026-09-25", value: 8},
-        %{date: "2026-09-26", value: 11},
-        %{date: "2026-09-27", value: 14},
-        %{date: "2026-09-28", value: 10},
-        %{date: "2026-09-29", value: 13},
-        %{date: "2026-09-30", value: 16},
-        %{date: "2026-10-01", value: 12},
-        %{date: "2026-10-02", value: 15},
-        %{date: "2026-10-03", value: 19}
+        %{
+          label: "Merged",
+          points:
+            for {count, day} <-
+                  Enum.with_index([4, 7, 5, 9, 12, 8, 11, 14, 10, 13, 16, 12, 15, 19]) do
+              %{x: Date.add(~D[2026-09-20], day), y: count}
+            end
+        }
       ],
       activity: [
         %{
@@ -406,7 +400,7 @@ defmodule LanternDemoWeb.BlocksLive do
     </.app_shell>
     <style>
       .blocks-topbar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center;
-        gap: 0.75rem; margin: 0 -1.5rem 1.25rem; padding: 0.5rem 1.5rem;
+        gap: 0.75rem; margin: 0 calc(-1 * var(--lui-page-gutter)) 1.25rem; padding: 0.5rem var(--lui-page-gutter);
         background: var(--lantern-surface); border-bottom: 1px solid var(--lantern-border); }
       .blocks-topbar-back { font-size: 0.82rem; font-weight: 600; text-decoration: none;
         color: var(--lantern-fg-muted); }
@@ -418,7 +412,7 @@ defmodule LanternDemoWeb.BlocksLive do
 
   def render(assigns) do
     ~H"""
-    <Shell.shell current={"/blocks/#{@block}"} open_groups={@open_groups}>
+    <Shell.shell current={"/blocks/#{@block}"}>
       <.toast_group id="blocks-toasts" flash={@flash} />
       <h1 :if={@block in ["list", "form"]} class="lui-sr-only">{Map.fetch!(@labels, @block)} block</h1>
       <article :if={@block == "dashboard"}>
@@ -435,8 +429,9 @@ defmodule LanternDemoWeb.BlocksLive do
               <:stat :for={stat <- @stats} label={stat.label} value={stat.value} subtitle={stat.subtitle} />
             </.stat_grid>
             <.card title="Merged per day" description="Last 14 days across 4 repos.">
-              <.area_chart
+              <.time_series_chart
                 id="dashboard-merged"
+                type="area"
                 series={@series}
                 height={220}
                 aria_label="Merged tickets per day"
@@ -487,7 +482,6 @@ defmodule LanternDemoWeb.BlocksLive do
                 path="/blocks/list"
                 fill
                 views={["list"]}
-                show_checkboxes={false}
                 search_field={:title}
                 row_navigate={& &1.href}
                 data-lantern-list-nav
@@ -567,8 +561,8 @@ defmodule LanternDemoWeb.BlocksLive do
                 <:footer>
                   <.progress
                     shape="ring"
-                    completed={@ticket.completed}
-                    scope={@ticket.scope}
+                    value={@ticket.completed}
+                    max={@ticket.scope}
                     size="sm"
                     label="Completion"
                   >

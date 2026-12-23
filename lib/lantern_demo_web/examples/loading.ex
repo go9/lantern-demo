@@ -3,7 +3,7 @@ defmodule LanternDemoWeb.Examples.Loading do
   use LanternDemoWeb.Site.Example, stage: "row"
 
   example :button,
-          "In a button",
+          "While the server works",
           "Show it only while the server works. This takes two seconds.",
           ~S"""
           <.button phx-click={JS.push("export", loading: "#export-busy")}>Export</.button>
@@ -12,7 +12,7 @@ defmodule LanternDemoWeb.Examples.Loading do
           """
 
   example :variants, "Variants", "Pick one and use it everywhere.", ~S"""
-  <.loading :for={variant <- ~w(ring dots-bounce dots-fade dots-scale)} variant={variant} />
+  <.loading :for={variant <- ~w(ring dots)} variant={variant} />
   """
 
   example :sizes, "Sizes", "Small next to text, large on an empty page.", ~S"""

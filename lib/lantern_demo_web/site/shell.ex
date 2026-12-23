@@ -2,9 +2,6 @@ defmodule LanternDemoWeb.Site.Shell do
   @moduledoc """
   The two frames of the site. `shell/1` is Lantern's own app shell, around everything under
   Components. `landing/1` is the top bar of the home page.
-
-  The sidebar's open groups travel in the `nav` cookie, written by `site.js`. A full page load
-  reads it from the request and a live navigation gets it as a connect param.
   """
   use Phoenix.Component
   use LanternUI
@@ -28,16 +25,7 @@ defmodule LanternDemoWeb.Site.Shell do
     "Tools" => "folder"
   }
 
-  @doc "The session of the live sessions that use `shell/1`."
-  def session(conn), do: %{"nav" => conn.cookies["nav"]}
-
-  def on_mount(:default, _params, session, socket) do
-    nav = Phoenix.LiveView.get_connect_params(socket)["nav"] || session["nav"] || ""
-    {:cont, assign(socket, open_groups: String.split(nav, "."))}
-  end
-
   attr :current, :string, required: true, doc: "Path of the page, to mark it in the sidebar."
-  attr :open_groups, :list, required: true, doc: "Names of the sidebar groups that are open."
   attr :look, :string, default: nil, doc: "Look of the agent pages, kept from one to the next."
   slot :inner_block, required: true
 
@@ -62,7 +50,7 @@ defmodule LanternDemoWeb.Site.Shell do
             label={group}
             icon={group_icon(group)}
             active={Enum.any?(entries, &(&1.path == @current))}
-            expanded={String.replace(group, ~r/\W+/, "-") in @open_groups or Enum.any?(entries, &(&1.path == @current))}
+            expanded={Enum.any?(entries, &(&1.path == @current))}
           >
             <:subnav>
               <.nav_item

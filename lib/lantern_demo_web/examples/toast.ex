@@ -51,5 +51,10 @@ defmodule LanternDemoWeb.Examples.Toast do
     do: {:noreply, LanternUI.send_toast(socket, :warning, "Storage is almost full.")}
 
   def handle_event("toast", _params, socket),
-    do: {:noreply, LanternUI.send_toast(socket, :error, "The export failed.", duration: 0)}
+    do:
+      {:noreply,
+       LanternUI.send_toast(socket, :error, "The file is too large.",
+         title: "Export failed",
+         duration: 0
+       )}
 end
