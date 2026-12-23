@@ -4,12 +4,12 @@ defmodule LanternDemoWeb.Examples.Sortable do
 
   example :board,
           "Between lists",
-          "Drag a ticket. The hook reports the drop and the server moves it. The arrow does the same by keyboard and touch.",
+          "Drag a ticket, or focus it and press Alt with an arrow. The server moves it. The button is for touch.",
           ~S"""
           <div class="board">
             <section :for={{key, title, tickets} <- @board} aria-label={title}>
               <h3>{title}</h3>
-              <.sortable id={"board-#{key}"} key={key} group="board" event="drop" reorder>
+              <.sortable id={"board-#{key}"} key={key} group="board" on_drop="drop" reorder>
                 <ul>
                   <li
                     :for={ticket <- tickets}
@@ -17,6 +17,7 @@ defmodule LanternDemoWeb.Examples.Sortable do
                     data-part="item"
                     data-id={ticket}
                     draggable="true"
+                    tabindex="0"
                   >
                     {ticket}
                     <.button
@@ -38,7 +39,7 @@ defmodule LanternDemoWeb.Examples.Sortable do
 
   example :order, "In one list", "Set reorder to drop between items.", ~S"""
   <div class="board">
-    <.sortable id="steps" key="steps" group="steps" event="sort-steps" reorder>
+    <.sortable id="steps" key="steps" group="steps" on_drop="sort-steps" reorder>
       <ol>
         <li
           :for={step <- @steps}
@@ -46,6 +47,7 @@ defmodule LanternDemoWeb.Examples.Sortable do
           data-part="item"
           data-id={step}
           draggable="true"
+          tabindex="0"
         >
           {step}
         </li>
@@ -60,7 +62,7 @@ defmodule LanternDemoWeb.Examples.Sortable do
           "Without reorder, a drop always adds to the end. The drop area says so.",
           ~S"""
           <div class="board">
-            <.sortable id="unread" key="unread" group="mail" event="archive">
+            <.sortable id="unread" key="unread" group="mail" on_drop="archive">
               <ul>
                 <li
                   :for={mail <- @mail}
@@ -68,19 +70,29 @@ defmodule LanternDemoWeb.Examples.Sortable do
                   data-part="item"
                   data-id={mail}
                   draggable="true"
+                  tabindex="0"
                 >
                   {mail}
                 </li>
               </ul>
             </.sortable>
-            <.sortable id="archive" key="archive" group="mail" event="archive">
+            <.sortable id="archive" key="archive" group="mail" on_drop="archive">
               <.drop_zone variant="target">Drop here to archive ({3 - length(@mail)})</.drop_zone>
             </.sortable>
           </div>
           """
 
+  @keyboard [
+    {["Tab"], "Move to an item."},
+    {["Alt", "↑"], "Move it up in a reorder list."},
+    {["Alt", "↓"], "Move it down in a reorder list."},
+    {["Alt", "←"], "Send it to the previous list."},
+    {["Alt", "→"], "Send it to the next list."}
+  ]
+
   @accessibility [
-    "Dragging needs a pointer. Always give another way, such as the arrow button in the first example."
+    "Give every item tabindex=\"0\", so it can be moved without a pointer.",
+    "Touch screens do not drag. Offer a button or a menu, as in the first example."
   ]
 
   def init(socket) do
