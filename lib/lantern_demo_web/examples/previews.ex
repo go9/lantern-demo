@@ -980,6 +980,16 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
+  def preview(%{of: "steps"} = assigns) do
+    ~H"""
+    <.steps label="Progress">
+      <:step state="done">Paid</:step>
+      <:step state="current">Packed</:step>
+      <:step>Sent</:step>
+    </.steps>
+    """
+  end
+
   def preview(%{of: "gantt"} = assigns) do
     assigns = assign(assigns, :now, ~U[2026-12-01 12:00:00Z])
 

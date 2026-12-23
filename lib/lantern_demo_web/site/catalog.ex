@@ -80,6 +80,8 @@ defmodule LanternDemoWeb.Site.Catalog do
         "timeline schedule time chart zoom pan runs jobs bars"},
        {C.ActivityFeed, "Activity feed", "What goes on, line by line, with the newest in view.",
         "live events stream log follow agent history"},
+       {C.Steps, "Steps", "Named steps in a line, and which one it is at.",
+        "stepper progress stages wizard phases"},
        {C.Timeline, "Timeline", "Events in the order they happened.",
         "history activity feed log steps"},
        {C.RelativeTime, "Relative time", "How long ago something was, kept right.",
