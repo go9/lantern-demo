@@ -29,6 +29,46 @@ defmodule LanternDemoWeb.Examples.Tree do
           <p>Open: {@current}</p>
           """
 
+  example :choose,
+          "Choose from it",
+          "A folder follows its files: on, off or mixed. The browser remembers what was open.",
+          ~S"""
+          <.tree
+            :let={t}
+            id="included"
+            label="Files to include"
+            expanded_ids={@folders}
+            on_toggle="toggle-folder"
+            on_check="include"
+            remember="demo-included"
+          >
+            <.tree_item
+              :for={{folder, files} <- [{"guides", ~w(start.md themes.md)}, {"notes", ~w(ideas.md)}]}
+              tree={t}
+              id={folder}
+              label={folder}
+              checked={checked(files, @included)}
+            >
+              <:trailing width="3rem">{length(files)}</:trailing>
+              <.tree_item
+                :for={file <- files}
+                tree={t}
+                id={file}
+                label={file}
+                mono
+                checked={file in @included}
+              >
+                <:trailing>
+                  <.button size="icon-xs" variant="ghost" label={"Open #{file}"} phx-click="open" reveal>
+                    <.icon name="arrow-up-right" />
+                  </.button>
+                </:trailing>
+                <:trailing width="3rem">4 KB</:trailing>
+              </.tree_item>
+            </.tree_item>
+          </.tree>
+          """
+
   example :status,
           "Status at the end",
           "A count or a state. An error also needs words, not only its color.",
@@ -65,12 +105,15 @@ defmodule LanternDemoWeb.Examples.Tree do
     {["↓"], "Go to the next visible item."},
     {["→"], "Open the folder, or go to its first item."},
     {["←"], "Close the folder, or go to its parent."},
-    {["Enter"], "Choose the item."}
+    {["Enter"], "Choose the item, or follow its link."},
+    {["Space"], "Turn its checkbox on or off."}
   ]
 
   def init(socket),
     do:
       assign(socket,
+        folders: ["guides"],
+        included: ["start.md"],
         current: "orders.ex",
         open: ["lib"],
         service: "frankfurt-web",
@@ -82,11 +125,27 @@ defmodule LanternDemoWeb.Examples.Tree do
   def handle_event("toggle", params, socket),
     do: {:noreply, update(socket, :open, &toggle(&1, params))}
 
+  def handle_event("toggle-folder", params, socket),
+    do: {:noreply, update(socket, :folders, &toggle(&1, params))}
+
+  def handle_event("include", %{"id" => id, "checked" => on?}, socket) do
+    ids = Map.get(%{"guides" => ~w(start.md themes.md), "notes" => ~w(ideas.md)}, id, [id])
+    {:noreply, update(socket, :included, &if(on?, do: Enum.uniq(&1 ++ ids), else: &1 -- ids))}
+  end
+
   def handle_event("select-service", %{"id" => id}, socket),
     do: {:noreply, assign(socket, service: id)}
 
   def handle_event("toggle-region", params, socket),
     do: {:noreply, update(socket, :regions, &toggle(&1, params))}
+
+  defp checked(files, included) do
+    case Enum.count(files, &(&1 in included)) do
+      0 -> false
+      n when n == length(files) -> true
+      _ -> :mixed
+    end
+  end
 
   defp toggle(ids, %{"id" => id, "expanded" => true}), do: Enum.uniq([id | ids])
   defp toggle(ids, %{"id" => id}), do: List.delete(ids, id)
