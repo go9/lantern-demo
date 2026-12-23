@@ -649,6 +649,51 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
+  def preview(%{of: "agent-ask"} = assigns) do
+    ~H"""
+    <.agent_ask
+      id="p-agent-ask"
+      type="yes_no"
+      title="Is Harbor open on Sunday?"
+      on_submit={%Phoenix.LiveView.JS{}}
+    />
+    """
+  end
+
+  def preview(%{of: "approval-card"} = assigns) do
+    ~H"""
+    <.approval_card id="p-approval-card" label="Launch" style="max-width: 18rem">
+      <:page id="market" title="Which market first?">
+        <.choices name="p-market" options={["Food trucks", "Scoop shops"]} />
+      </:page>
+      <:page id="flavors" title="How many flavors?">
+        <.choices name="p-flavors" options={["Three", "Five"]} />
+      </:page>
+    </.approval_card>
+    """
+  end
+
+  def preview(%{of: "approval-expired"} = assigns) do
+    ~H"""
+    <.approval_expired
+      id="p-approval-expired"
+      state="expired"
+      title="Send the restock order?"
+      reason="Nobody answered in time"
+      note="Asked at 2:41 PM"
+      on_submit={%Phoenix.LiveView.JS{}}
+    />
+    """
+  end
+
+  def preview(%{of: "credential-setup"} = assigns) do
+    ~H"""
+    <.credential_setup id="p-credential-setup" title="Connect chat" on_submit={%Phoenix.LiveView.JS{}}>
+      <:field name="p_bot_token" label="Bot token" prefix="xoxb-" />
+    </.credential_setup>
+    """
+  end
+
   def preview(%{of: "text"} = assigns) do
     ~H"""
     <p>Order from <.entity_chip name="Cedar Farms" color="success" /> in <.pill>7 days</.pill>.</p>

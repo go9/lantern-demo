@@ -9,6 +9,7 @@ config :lantern_demo, LanternDemoWeb.Endpoint,
   adapter: Bandit.PhoenixAdapter,
   secret_key_base: String.duplicate("lantern_demo_secret", 4),
   live_view: [signing_salt: "lantern_demo_salt"],
+  pubsub_server: LanternDemo.PubSub,
   render_errors: [formats: [html: LanternDemoWeb.ErrorHTML], layout: false]
 
 # Dev only: lets a tunneled/proxied origin (bb connect, ngrok) open the LiveView
@@ -23,6 +24,9 @@ if config_env() == :prod do
   config :lantern_demo, LanternDemoWeb.Endpoint,
     cache_static_manifest: "priv/static/cache_manifest.json"
 end
+
+# The keys of the credential_setup page stay out of the log.
+config :phoenix, :filter_parameters, ["password", "token", "secret"]
 
 config :esbuild,
   version: "0.25.4",
