@@ -612,6 +612,17 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
+  def preview(%{of: "flow-canvas"} = assigns) do
+    ~H"""
+    <.flow_canvas
+      id="p-flow"
+      label="A service and its database"
+      nodes={[%{id: "p-web", label: "web", width: 110}, %{id: "p-main", label: "orders", width: 110}]}
+      edges={[%{source: "p-web", target: "p-main"}]}
+    />
+    """
+  end
+
   def preview(%{of: "diff-viewer"} = assigns) do
     ~H"""
     <.diff_viewer
