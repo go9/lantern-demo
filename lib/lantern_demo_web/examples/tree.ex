@@ -4,7 +4,7 @@ defmodule LanternDemoWeb.Examples.Tree do
 
   example :files,
           "Files",
-          "The server keeps the open file and the open folders. Hand t to every item.",
+          "The server keeps the open file and the open folders. Pass t to every item.",
           ~S"""
           <.tree
             :let={t}

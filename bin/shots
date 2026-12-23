@@ -1,0 +1,12 @@
+#!/bin/sh
+# Pictures of a page on a desktop and a phone, light and dark: bin/shots button
+set -e
+base=${BASE:-http://localhost:4001}
+mkdir -p shots
+for size in 1440,2400 390,2400; do
+  for scheme in light dark; do
+    npx playwright screenshot --viewport-size=$size --color-scheme=$scheme \
+      --wait-for-selector=.phx-connected --wait-for-timeout=800 \
+      "$base/components/$1" "shots/$1-${size%,*}-$scheme.png"
+  done
+done

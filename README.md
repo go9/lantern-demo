@@ -19,14 +19,22 @@ Open <http://localhost:4001>. The components are at <http://localhost:4001/compo
 | Where | What |
 |---|---|
 | `lib/lantern_demo_web/site/` | The frame: `catalog.ex` (every component with its search words), `shell.ex` (header and navigation), `search.ex`, `code.ex` (examples whose shown code is the code that runs), `moved.ex` (redirects) |
-| `lib/lantern_demo_web/examples/` | One module per component page, with one `.html.heex` file per example |
-| `lib/lantern_demo_web/live/{home,components}_live.ex` | The home page, the index and the component page |
-| `assets/` | `site.css` and `site.js` for the new pages; `legacy.*` for pages that have not moved yet |
-| `lib/lantern_demo_web/docs/`, `live/docs_live.ex` | Component pages that have not moved yet, at `/docs/:section/:page` |
+| `lib/lantern_demo_web/examples/` | One module per component page. The code a page shows is the code that runs |
+| `lib/lantern_demo_web/live/` | Home, component pages, guides, blocks, and the tools (`/db`, `/storage`, `/livecode`) |
+| `assets/` | `site.css` and `site.js` for the pages; `legacy.*`, `tools.css` for the tools; `acme.css` for `/app` |
 | `lib/lantern_demo_web/app/` | The `/app` demo: `app_live.ex` (routing, auth gate, palette, toasts), `shell.ex` (Acme chrome) and `pages/*` |
 | `lib/demo_app/store.ex` | In-memory, per-visitor seeded data for `/app` (keyed by a session cookie, pruned after 2 idle hours, capped) |
 
-To move a component to the new page: add `examples/<name>.ex` and its templates, list the module in `@examples` in `catalog.ex`, delete the old page body, and add the old address to `moved.ex`. Until then `/components/:slug` redirects to the old page.
+## Work on a component page
+
+1. Start the site as above. Restart it after a change to Elixir code; run `mix assets.build` after a change in `assets/`. Only `/db` needs the database.
+2. The page of a component is `lib/lantern_demo_web/examples/<slug>.ex`. Add an example with `example :name, "Title", "One line that helps to choose it.", ~S""" ... """`.
+3. Put its state in `init/1` and its events in `handle_event/3`. An event without a handler answers with a toast.
+4. For a new page, add the component to `site/catalog.ex` and a small preview to `examples/previews.ex`.
+5. Run `mix format` and `mix test`. The tests open every page and check that each code sample is formatted.
+6. Take pictures with `bin/shots <slug>` while the site runs. They land in `shots/`: 1440 and 390 px wide, light and dark. The first run may ask for `npx playwright install chromium`.
+
+To try another Lantern version, change the `ref` of `lantern_ui` in `mix.exs` and run `mix deps.get`.
 
 Default database URL:
 

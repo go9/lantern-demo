@@ -30,10 +30,10 @@ defmodule LanternDemoWeb.Examples.Accordion do
 
   example :server,
           "The server opens the next one",
-          "Push lantern:accordion:set-value with the id and the sections to open.",
+          "With controlled, the list in value decides what is open.",
           ~S"""
-          <.accordion id="checkout">
-            <.accordion_item id="checkout-address" expanded>
+          <.accordion id="checkout" controlled value={@open} on_change="toggle">
+            <.accordion_item id="checkout-address">
               <:header>1. Address</:header>
               <:panel>
                 <.button size="sm" phx-click="step" phx-value-section="payment">Use this address</.button>
@@ -54,8 +54,11 @@ defmodule LanternDemoWeb.Examples.Accordion do
     {["Home"], "Go to the first heading."}
   ]
 
-  def handle_event("step", %{"section" => section}, socket) do
-    open = %{id: "checkout", value: ["checkout-#{section}"]}
-    {:noreply, Phoenix.LiveView.push_event(socket, "lantern:accordion:set-value", open)}
-  end
+  def init(socket), do: assign(socket, open: ["checkout-address"])
+
+  def handle_event("step", %{"section" => section}, socket),
+    do: {:noreply, assign(socket, open: ["checkout-#{section}"])}
+
+  def handle_event("toggle", %{"value" => open}, socket),
+    do: {:noreply, assign(socket, open: open)}
 end

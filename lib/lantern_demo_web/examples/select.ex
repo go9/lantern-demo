@@ -61,8 +61,8 @@ defmodule LanternDemoWeb.Examples.Select do
   """
 
   @keyboard [
-    {["Enter"], "Open the list. With search, choose the marked option."},
-    {["↓"], "With search, go to the next option."},
+    {["Enter"], "Open the list, or choose the marked option."},
+    {["↓"], "Open the list, or go to the next option."},
     {["Esc"], "Close the list without a change."}
   ]
 

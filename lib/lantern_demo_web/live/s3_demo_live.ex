@@ -316,7 +316,7 @@ defmodule LanternDemoWeb.S3DemoLive do
 
         <%!-- Not configured --%>
         <section :if={!@configured?} class="demo-panel demo-warning">
-          The upload demo is being set up. In the meantime, the source is on
+          Uploads need storage keys, and this copy of the site has none. The source is on
           <a href="https://github.com/go9/lantern-s3" target="_blank" rel="noopener">GitHub</a>.
         </section>
 

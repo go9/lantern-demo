@@ -252,13 +252,23 @@ defmodule LanternDemoWeb.DemoLive do
           {if @sandbox == :expired do
             " Sandbox expired — your 5-minute session ended and the database was deleted."
           else
-            " You're browsing a shared database. Sorts, filters, and read-only SQL all work. Get a private sandbox to edit rows, insert data, or run DDL — no sign-up required."
+            " You're browsing a shared database. Sorts, filters, and read-only SQL all work."
+          end}
+          {cond do
+            !LanternDemo.DemoDB.sandboxes?() ->
+              "Editing needs a Flicker API key, and this copy of the site has none."
+
+            @sandbox != :expired ->
+              "Get a private sandbox to edit rows, insert data, or run DDL — no sign-up required."
+
+            true ->
+              nil
           end}
           <span :if={match?({:error, _}, @sandbox)} style="color: inherit">
             {elem(@sandbox, 1)}
           </span>
         </div>
-        <div class="demo-sandbox-actions">
+        <div :if={LanternDemo.DemoDB.sandboxes?()} class="demo-sandbox-actions">
           <button phx-click="request_sandbox" class="demo-btn demo-btn-primary">
             {if @sandbox == :expired, do: "New sandbox", else: "Try editing →"}
           </button>

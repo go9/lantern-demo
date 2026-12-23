@@ -21,18 +21,20 @@ defmodule LanternDemoWeb.Examples.DiffViewer do
           "One column",
           "Pass both texts. Long parts without a change are folded.",
           ~S"""
-          <.diff_viewer
-            id="config-diff"
-            old={@old}
-            new={@new}
-            context={1}
-            old_label="Live"
-            new_label="Draft"
-          />
-          <div class="row end">
-            <.button size="sm" phx-click="restore">Restore live</.button>
-            <.button size="sm" variant="solid" phx-click="apply">Apply the draft</.button>
-          </div>
+          <.stack>
+            <.diff_viewer
+              id="config-diff"
+              old={@old}
+              new={@new}
+              context={1}
+              old_label="Live"
+              new_label="Draft"
+            />
+            <div>
+              <.button size="sm" phx-click="restore">Restore live</.button>
+              <.button size="sm" variant="solid" phx-click="apply">Apply the draft</.button>
+            </div>
+          </.stack>
           """
 
   example :split, "Side by side", "For wide pages. A phone scrolls it sideways.", ~S"""
