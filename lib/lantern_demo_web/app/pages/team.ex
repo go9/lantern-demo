@@ -163,7 +163,6 @@ defmodule LanternDemoWeb.App.Pages.Team do
       meta={@meta}
       path="/app/team"
       views={["table"]}
-      show_checkboxes={false}
       row_id={& &1.email}
       row_navigate={&"/app/tickets?filters[0][field]=assignee&filters[0][value]=#{URI.encode_www_form(&1.email)}"}
       flush

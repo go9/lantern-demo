@@ -134,7 +134,6 @@ defmodule LanternDemoWeb.App.Pages.Projects do
       meta={@meta}
       path="/app/projects"
       views={["table"]}
-      show_checkboxes={false}
       row_navigate={&"/app/projects/#{&1.id}"}
       flush
     >
