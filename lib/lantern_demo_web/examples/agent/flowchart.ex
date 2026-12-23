@@ -4,10 +4,10 @@ defmodule LanternDemoWeb.Examples.Agent.Flowchart do
 
   @properties ~w(flavor topping size scoops)
   @flavors [
-    %{label: "Rocky Road", value: "Rocky Road", hint: "Classic"},
-    %{label: "Mint Chip", value: "Mint Chip", hint: "Classic"},
-    %{label: "Pistachio", value: "Pistachio", hint: "Seasonal"},
-    %{label: "Bubblegum", value: "Bubblegum", hint: "Retro"}
+    %{label: "Rocky Road", value: "Rocky Road", description: "Classic"},
+    %{label: "Mint Chip", value: "Mint Chip", description: "Classic"},
+    %{label: "Pistachio", value: "Pistachio", description: "Seasonal"},
+    %{label: "Bubblegum", value: "Bubblegum", description: "Retro"}
   ]
   @toppings [
     "Brown butter bourbon brittle crunch",

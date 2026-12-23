@@ -109,7 +109,7 @@ defmodule LanternDemoWeb.Examples.FlowCanvas do
 
   example :large,
           "Larger than the screen",
-          "It never starts smaller than you can read, and start_at names the boxes to begin with. A phone shows all of them first. With readonly nobody moves or joins them.",
+          "On a wide screen it never starts smaller than you can read, and start_at names the boxes to begin with. A phone shows them all first. With readonly nobody moves or joins them.",
           ~S"""
           <.flow_canvas
             id="packages"
