@@ -14,7 +14,7 @@ defmodule LanternDemoWeb.ComponentsLive do
   @wide ~w(input textarea slider date-picker data-table table sortable
            charts stat timeline log-view alert toast empty-state skeleton
            diff-viewer settings split-pane
-           modal alert-dialog sheet command popover tooltip app-shell accordion)
+           modal alert-dialog sheet command file-upload popover tooltip app-shell accordion)
 
   def mount(_params, _session, socket), do: {:ok, socket}
 
@@ -58,10 +58,10 @@ defmodule LanternDemoWeb.ComponentsLive do
     assigns = assign(assigns, wide: @wide)
 
     ~H"""
-    <.shell current="/components" open_groups={@open_groups}>
+    <.shell current="/components">
       <div class="index">
         <h1>Components</h1>
-        <p class="lede">See them work together in <.link href="/app">a small ticket app</.link>.</p>
+        <p class="lede">See them work together in <.link href="/app">a small ticket app</.link>, or in <.link navigate="/looks/projects">one app in three looks</.link>.</p>
         <section :for={{purpose, components} <- Catalog.purposes()}>
           <h2>{purpose}</h2>
           <ul class="tiles">
@@ -88,7 +88,7 @@ defmodule LanternDemoWeb.ComponentsLive do
 
   def render(%{component: %{ready: false}} = assigns) do
     ~H"""
-    <.shell current={@component.path} open_groups={@open_groups}>
+    <.shell current={@component.path}>
       <article class="component">
         <h1>{@component.name}</h1>
         <p class="lede">{@component.summary}</p>
@@ -99,7 +99,7 @@ defmodule LanternDemoWeb.ComponentsLive do
 
   def render(assigns) do
     ~H"""
-    <.shell current={@component.path} open_groups={@open_groups} look={@look}>
+    <.shell current={@component.path} look={@look}>
       <article class="component">
         <h1>{@component.name}</h1>
         <p class="lede">{@component.summary}</p>

@@ -18,8 +18,12 @@ defmodule LanternDemoWeb.Examples.Card do
 
   example :flush, "Around a list", "Flush removes the padding, so rows reach the edge.", ~S"""
   <.card title="Team" flush>
+    <:actions>
+      <.button size="sm" variant="outline" phx-click="invite">Invite</.button>
+    </:actions>
     <.list_row title="Priya Shah" subtitle="Admin" />
     <.list_row title="Tom Becker" subtitle="Member" />
+    <.list_row :if={@invited} title="Lee Fox" subtitle="Invited" />
   </.card>
   """
 
@@ -35,6 +39,7 @@ defmodule LanternDemoWeb.Examples.Card do
   </.card_grid>
   """
 
-  def init(socket), do: assign(socket, paused: false)
+  def init(socket), do: assign(socket, paused: false, invited: false)
+  def handle_event("invite", _params, socket), do: {:noreply, assign(socket, invited: true)}
   def handle_event("pause", _params, socket), do: {:noreply, update(socket, :paused, &(!&1))}
 end

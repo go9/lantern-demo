@@ -16,23 +16,44 @@ defmodule LanternDemoWeb.Examples.Checkbox do
 
   example :list,
           "Several in a list",
-          "Put them in a fieldset with a legend that asks the question.",
+          "Put them in a form_group with a legend that asks the question.",
           ~S"""
           <form id="days-form" phx-change="days">
-            <fieldset>
-              <legend>Open on</legend>
-              <.stack gap="sm">
-                <.checkbox
-                  :for={day <- ~w(Monday Tuesday Wednesday)}
-                  id={"day-#{day}"}
-                  name={"days[#{day}]"}
-                  label={day}
-                  checked={day in @days}
-                />
-              </.stack>
-            </fieldset>
+            <.form_group legend="Open on">
+              <.checkbox
+                :for={day <- ~w(Monday Tuesday Wednesday)}
+                id={"day-#{day}"}
+                name={"days[#{day}]"}
+                label={day}
+                checked={day in @days}
+              />
+            </.form_group>
           </form>
           <p>{length(@days)} of 3 days</p>
+          """
+
+  example :some,
+          "Some of a list",
+          "A dash says that some are on. One click turns all of them on.",
+          ~S"""
+          <form id="access-form" phx-change="access">
+            <.stack gap="sm">
+              <.checkbox
+                id="access-all"
+                name="all"
+                label="All projects"
+                checked={length(@access) == 3}
+                indeterminate={length(@access) in 1..2}
+              />
+              <.checkbox
+                :for={project <- ~w(Website Shop Intranet)}
+                id={"access-#{project}"}
+                name={"access[#{project}]"}
+                label={project}
+                checked={project in @access}
+              />
+            </.stack>
+          </form>
           """
 
   example :states, "Error and disabled", "Say what is wrong next to the box.", ~S"""
@@ -44,10 +65,18 @@ defmodule LanternDemoWeb.Examples.Checkbox do
 
   @keyboard [{["Space"], "Turn the box on or off."}]
 
-  def init(socket), do: assign(socket, report: true, days: ["Monday"])
+  def init(socket), do: assign(socket, report: true, days: ["Monday"], access: ["Shop"])
 
   def handle_event("report", %{"report" => on}, socket),
     do: {:noreply, assign(socket, report: on == "true")}
+
+  def handle_event("access", %{"_target" => ["all"], "all" => all}, socket),
+    do:
+      {:noreply,
+       assign(socket, access: if(all == "true", do: ~w(Website Shop Intranet), else: []))}
+
+  def handle_event("access", %{"access" => access}, socket),
+    do: {:noreply, assign(socket, access: for({project, "true"} <- access, do: project))}
 
   def handle_event("days", %{"days" => days}, socket),
     do: {:noreply, assign(socket, days: for({day, "true"} <- days, do: day))}

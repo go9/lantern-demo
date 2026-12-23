@@ -161,7 +161,6 @@ defmodule LanternDemoWeb.App.Pages.Tickets do
         meta={@meta}
         path="/app/tickets"
         views={["table"]}
-        show_checkboxes={false}
         search_field={:title}
         search_placeholder="Search tickets…"
         page_size_options={[5, 8, 10, 25]}

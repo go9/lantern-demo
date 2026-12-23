@@ -15,6 +15,12 @@ defmodule LanternDemoWeb.Site.Catalog do
         "submit action link click cta icon"},
        {C.Dropdown, "Dropdown", "A button that opens a list of actions.",
         "menu actions more kebab context options"},
+       {C.CopyButton, "Copy button", "Puts a text, a command or a secret on the clipboard.",
+        "clipboard copy secret api key token command snippet reveal"},
+       {C.Shortcut, "Shortcut", "One key that does something from anywhere on the page.",
+        "keyboard hotkey keybinding keys list navigation j k"},
+       {C.Menu, "Menubar", "A row of menus for a screen with many commands.",
+        "menu bar file edit view editor commands desktop"},
        {C.Kbd, "Kbd", "A key or shortcut, drawn as keys.", "keyboard shortcut hotkey key"}
      ]},
     {"Forms",
@@ -27,8 +33,14 @@ defmodule LanternDemoWeb.Site.Catalog do
        {C.Autocomplete, "Autocomplete",
         "Type to find one option, from memory or from the server.",
         "combobox typeahead lookup search select suggestions"},
+       {C.TagsInput, "Tags input", "A field for a list of short texts.",
+        "chips tokens labels multiple emails list"},
+       {C.FileUpload, "File upload", "A drop area, and a row for each file.",
+        "dropzone drag drop attachment upload progress paste"},
        {C.Checkbox, "Checkbox", "Turn one option on, or several in a list.",
         "tick check multiple boolean"},
+       {C.ToggleGroup, "Toggle group", "Buttons to turn on and off, as many as you like.",
+        "segmented multiple choice buttons days checkbox group"},
        {C.Radio, "Radio", "Choose exactly one option.", "option group single choice cards"},
        {C.Switch, "Switch", "Turn a setting on or off.", "toggle on off boolean"},
        {C.ColorInput, "Color input", "Pick a color and see its hex value.",
@@ -64,10 +76,14 @@ defmodule LanternDemoWeb.Site.Catalog do
        {C.Stat, "Stat", "One number with its label and trend.", "metric kpi number tile"},
        {C.Timeline, "Timeline", "Events in the order they happened.",
         "history activity feed log steps"},
+       {C.RelativeTime, "Relative time", "How long ago something was, kept right.",
+        "ago timeago date timestamp since moment"},
        {C.LogView, "Log view", "Timestamped log lines with a severity.",
         "logs console terminal output"},
        {C.DiffViewer, "Diff viewer", "What changed between two texts.",
         "compare changes code revision version"},
+       {C.FlowCanvas, "Flow canvas", "Boxes and lines that people connect by dragging.",
+        "graph nodes edges diagram dependency topology network canvas workflow connect"},
        {C.Progress, "Progress", "How much of a task is done, as a bar or ring.",
         "bar ring percent loading completion meter gauge usage quota"}
      ]},
@@ -116,6 +132,8 @@ defmodule LanternDemoWeb.Site.Catalog do
         "path trail location"},
        {C.Accordion, "Accordion", "Sections that open and close in place.",
         "collapse expand faq disclosure"},
+       {C.Collapsible, "Collapsible", "One section that opens and closes.",
+        "disclosure details expand collapse show hide toggle"},
        {C.Card, "Card", "A titled surface for related content.", "panel box container tile"},
        {C.Separator, "Separator", "A line between two groups.", "divider rule hr line"}
      ]},
@@ -139,7 +157,7 @@ defmodule LanternDemoWeb.Site.Catalog do
         "ai answer markdown citations follow up"},
        {A.ApprovalCard, "Approval card", "Questions the agent asks before it acts.",
         "ai human in the loop confirm permission question"},
-       {A.ApprovalExpired, "Expired approval", "A request nobody answered in time.",
+       {A.ApprovalExpired, "Approval expired", "A request nobody answered in time.",
         "ai timeout lapsed countdown retry"},
        {A.AgentAsk, "Agent ask", "One thing the agent needs now. The rest waits behind it.",
         "ai question request queue stack"},
@@ -219,7 +237,7 @@ defmodule LanternDemoWeb.Site.Catalog do
   ]
 
   # Functions the library will fold into another one or remove. New code should not learn them.
-  @leaving ~w(dropdown_custom line_chart area_chart bar_chart chart_settings page_header
+  @leaving ~w(menu dropdown_custom line_chart area_chart page_header
               state_glyph run_glyph sync_glyph source_glyph form_actions form_group)a
 
   @doc "All components with a finished page, by name."

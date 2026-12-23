@@ -25,10 +25,10 @@ defmodule LanternDemo.MixProject do
   defp deps do
     [
       {:lantern, github: "go9/lantern"},
-      # lantern_ui 0.12.0 from git, at a pinned sha of epic/agent. Repin when
+      # lantern_ui 0.12.0 from git, at a pinned sha of epic/open-source-ready. Repin when
       # lantern-ui releases it.
       {:lantern_ui,
-       github: "go9/lantern-ui", ref: "5bcf669d7f7b652c0c5b71afa3169ac9816211ef", override: true},
+       github: "go9/lantern-ui", ref: "c91728756bc1e617478f036963aa85dd59a42328", override: true},
       {:lantern_s3, github: "go9/lantern-s3"},
       {:phoenix, "~> 1.8"},
       {:phoenix_live_view, "~> 1.1"},
@@ -36,6 +36,7 @@ defmodule LanternDemo.MixProject do
       {:jason, "~> 1.0"},
       {:bandit, "~> 1.7"},
       {:req, "~> 0.5"},
+      {:mdex, "~> 0.15"},
       {:esbuild, "~> 0.10", runtime: Mix.env() == :dev},
       {:lazy_html, ">= 0.1.0", only: :test}
     ]

@@ -30,7 +30,7 @@ defmodule LanternDemoWeb.Examples.Alert do
             id="tip"
             color="info"
             title="Press ⌘K to search"
-            hide_close={false}
+            closable
             on_close="hide-tip"
           />
           <.button :if={!@tip} size="sm" phx-click="show-tip">Show the tip again</.button>

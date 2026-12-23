@@ -30,7 +30,7 @@ defmodule LanternDemoWeb.GuidesLive do
 
   def render(assigns) do
     ~H"""
-    <.shell current={@guide.path} open_groups={@open_groups}>
+    <.shell current={@guide.path}>
       <article class="component">
         <h1>{@guide.name}</h1>
         <p class="lede">{@guide.summary}</p>
@@ -105,15 +105,34 @@ defmodule LanternDemoWeb.GuidesLive do
     <section>
       <h2>Install into your app</h2>
       <p>
-        Copies four skills and writes the rules, with a list of all components, into your <code>AGENTS.md</code>.
+        Copies the skill <code>lantern-page</code> for Claude and other agents, and writes a few
+        rules into your <code>AGENTS.md</code>.
       </p>
-      <div class="example"><.code id="ai-install" source="mix lantern_ui.install_skills" /></div>
+      <div class="example"><.code id="ai-install" source="mix lantern.install_skills" /></div>
+    </section>
+    <section>
+      <h2>Start from what is there</h2>
+      <p>
+        The first command lists your components and those of Lantern in <code>COMPONENTS.md</code>.
+        The second writes a page that works, with a test: a list, a detail page, settings or a
+        dashboard.
+      </p>
+      <div class="example">
+        <.code
+          id="ai-start"
+          source={~S'''
+          mix lantern.inventory
+          mix lantern.gen.page list Orders
+          '''}
+        />
+      </div>
     </section>
     <section>
       <h2>Check the result</h2>
       <p>
         Fails on raw colors, hand-made tables and buttons, and names of components or attributes
-        that do not exist. It suggests the right name.
+        that do not exist, and suggests the right name. It also finds a title that is there twice, a
+        card in a card and two solid buttons.
       </p>
       <div class="example"><.code id="ai-lint" source="mix lantern.lint" /></div>
     </section>
@@ -123,18 +142,18 @@ defmodule LanternDemoWeb.GuidesLive do
         <li>Build with Lantern components in HEEx, never with a JavaScript component library.</li>
         <li>Use <code>table</code>, <code>data_table</code> and <code>button</code> where they fit.</li>
         <li>Use Lantern's tokens for every color and size.</li>
-        <li>Show one flat list with a status column. Filter it with chips instead of grouping it.</li>
-        <li>Put the title and the actions of a page in its breadcrumb bar.</li>
-        <li>Copy a recipe for rows, status marks, rings and side panels.</li>
+        <li>Show one flat list with a status column and a filter, never a heading above rows.</li>
+        <li>Put the title and the actions of a page in its header, once.</li>
+        <li>Use tabs for views of one thing. Different things are different pages.</li>
       </ul>
     </section>
     <section>
       <h2>For a model without your code</h2>
       <p>
         <.link href="https://github.com/go9/lantern-ui/blob/main/llms.txt">llms.txt</.link>
-        has the rules and one line per component.
+        says which page to build from which parts.
         <.link href="https://github.com/go9/lantern-ui/blob/main/llms-full.txt">llms-full.txt</.link>
-        adds every attribute.
+        has every component with its attributes.
       </p>
     </section>
     """
