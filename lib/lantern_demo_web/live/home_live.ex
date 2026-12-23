@@ -69,7 +69,7 @@ defmodule LanternDemoWeb.HomeLive do
           An orders page made of these components. Ship an order or refund one: the server updates the numbers and draws the chart again.
         </p>
         <.live_component module={Orders} id="orders" order={@order} />
-        <details>
+        <details id="orders-source" phx-mounted={Phoenix.LiveView.JS.ignore_attributes("open")}>
           <summary>The template for this screen, {length(String.split(@source, "\n", trim: true))} lines, and its LiveComponent</summary>
           <.code id="orders-code" source={@source} />
           <.code id="orders-component" source={@component} language="elixir" />

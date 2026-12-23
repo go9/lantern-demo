@@ -147,7 +147,12 @@ defmodule LanternDemoWeb.ComponentsLive do
               Replay
             </.button>
             <.code id={"code-#{example.name}"} source={example.source} />
-            <details :if={needs = @needs[example.name]} class="needs">
+            <details
+              :if={needs = @needs[example.name]}
+              id={"needs-of-#{example.name}"}
+              class="needs"
+              phx-mounted={JS.ignore_attributes("open")}
+            >
               <summary>
                 {if needs.assigns == [] and needs.events == [],
                   do: "It also needs this line",
