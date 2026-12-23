@@ -7,7 +7,7 @@ export function connect({ hooks = {}, uploaders = {} } = {}) {
   const liveSocket = new LiveSocket("/live", Socket, {
     hooks: { ...LanternUIHooks, ...hooks },
     uploaders,
-    params: () => ({ _csrf_token: csrf, nav: document.cookie.match(/(?:^|; )nav=([^;]*)/)?.[1] }),
+    params: { _csrf_token: csrf },
   })
   liveSocket.connect()
   window.liveSocket = liveSocket
@@ -42,17 +42,3 @@ window.addEventListener("storage", ({ key, newValue }) => {
   document.documentElement.classList.toggle("dark", newValue === "dark")
   document.documentElement.classList.toggle("light", newValue !== "dark")
 })
-
-// Remember which sidebar groups are open. The shell keeps its own collapsed state.
-document.addEventListener(
-  "click",
-  ({ target }) => {
-    if (!target.closest('[data-part="nav-disclosure"]')) return
-    setTimeout(() => {
-      const open = document.querySelectorAll('[data-part="nav-disclosure"][data-expanded]')
-      const names = Array.from(open, (group) => group.title.replace(/\W+/g, "-")).join(".")
-      document.cookie = `nav=${names}; path=/; max-age=31536000; samesite=lax`
-    })
-  },
-  true // The shell stops this click when the sidebar is collapsed.
-)

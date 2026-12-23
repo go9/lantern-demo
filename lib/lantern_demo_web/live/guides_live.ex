@@ -30,7 +30,7 @@ defmodule LanternDemoWeb.GuidesLive do
 
   def render(assigns) do
     ~H"""
-    <.shell current={@guide.path} open_groups={@open_groups}>
+    <.shell current={@guide.path}>
       <article class="component">
         <h1>{@guide.name}</h1>
         <p class="lede">{@guide.summary}</p>
