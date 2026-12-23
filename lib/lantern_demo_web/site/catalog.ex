@@ -139,7 +139,7 @@ defmodule LanternDemoWeb.Site.Catalog do
         "ai answer markdown citations follow up"},
        {A.ApprovalCard, "Approval card", "Questions the agent asks before it acts.",
         "ai human in the loop confirm permission question"},
-       {A.ApprovalExpired, "Expired approval", "A request nobody answered in time.",
+       {A.ApprovalExpired, "Approval expired", "A request nobody answered in time.",
         "ai timeout lapsed countdown retry"},
        {A.AgentAsk, "Agent ask", "One thing the agent needs now. The rest waits behind it.",
         "ai question request queue stack"},
