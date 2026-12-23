@@ -53,6 +53,7 @@ defmodule LanternDemoWeb.Examples.Agent.InsightCards do
     <:card ask="If we look at seasonals, what changes?" on_ask="ask">
       <p>You have a lot in <.entity_chip name="@Vanilla" color="warning" />: <strong>72.5%</strong> of your case.</p>
       <.insight_split id="allocation" label="Vanilla allocation">
+        <:title><.entity_chip name="Vanilla" color="warning" /> allocation</:title>
         <:part name="Vanilla" percent={72.5} amount="$51,785" color="warning">
           Most of the stock is in one flavor. A late delivery would empty the case.
         </:part>
@@ -75,6 +76,27 @@ defmodule LanternDemoWeb.Examples.Agent.InsightCards do
      mint: [-2.9, -3.4, -3.05, -3.86, -3.52, -4.1, -3.82, -4.41],
      pistachio: [0.22, 0.58, 0.42, 0.91, 0.76, 1.08, 0.96, 1.15]}
   ])
+
+  example :chart, "A chart", "On its own, with a name for each point.", ~S"""
+  <.insight_chart
+    id="sales"
+    label="Cones a day"
+    labels={~w(Mon Tue Wed Thu Fri Sat Sun)}
+    style="max-width: 344px"
+  >
+    <:series name="This week" values={[120, 135, 128, 160, 210, 340, 310]} color="accent" />
+    <:series name="Last week" values={[110, 118, 131, 142, 190, 280, 265]} color="neutral" />
+    <b>1,403 cones</b> <small>13% more than last week</small>
+  </.insight_chart>
+  """
+
+  example :split, "A split", "On its own, without amounts.", ~S"""
+  <.insight_split id="channels" label="Where people buy" style="max-width: 344px">
+    <:part name="Shop" percent={61} color={1}>Most sales are on Saturday.</:part>
+    <:part name="Van" percent={27} color={3}>It sells more when it stands at the lake.</:part>
+    <:part name="Events" percent={12} color={4}>Three weddings in June.</:part>
+  </.insight_split>
+  """
 
   @keyboard [
     {["Tab"], "Goes to the arrows, the chart, its parts and the question."},
