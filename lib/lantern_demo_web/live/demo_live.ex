@@ -342,7 +342,7 @@ defmodule LanternDemoWeb.DemoLive do
       <%!-- Demo DB unavailable --%>
       <section :if={!@ready?} class="demo-panel demo-error">
         <h2>Demo database is not ready.</h2>
-        <p>{@error}</p>
+        <p style="overflow-wrap: anywhere">{@error}</p>
         <p>
           Start the bundled Postgres service with <code>docker compose up -d</code>, then run
           <code>mix setup</code> from <code>examples/demo</code>.
