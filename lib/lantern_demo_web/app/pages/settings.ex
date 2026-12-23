@@ -120,7 +120,7 @@ defmodule LanternDemoWeb.App.Pages.Settings do
     {:noreply,
      socket
      |> Phoenix.Component.assign(reset_confirm: "", reset_error: nil)
-     |> LanternUI.close_dialog("reset-dialog")
+     |> LanternUI.close("reset-dialog")
      |> LanternDemoWeb.AppLive.toast(
        :success,
        "Tickets, projects and the team are back to the seed data.",
@@ -201,7 +201,7 @@ defmodule LanternDemoWeb.App.Pages.Settings do
               <strong>Reset workspace data</strong>
               <p class="acme-muted">Restores the seed tickets, projects, team and notifications. Your sign-in stays.</p>
             </div>
-            <.button variant="solid" color="danger" size="sm" phx-click={LanternUI.open_dialog("reset-dialog")}>Reset workspace…</.button>
+            <.button variant="solid" color="danger" size="sm" phx-click={LanternUI.open("reset-dialog")}>Reset workspace…</.button>
           </div>
         </.card>
       </.stack>
@@ -222,7 +222,7 @@ defmodule LanternDemoWeb.App.Pages.Settings do
           />
         </form>
       </:description>
-      <:cancel><.button variant="outline" phx-click={LanternUI.close_dialog("reset-dialog")}>Cancel</.button></:cancel>
+      <:cancel><.button variant="outline" phx-click={LanternUI.close("reset-dialog")}>Cancel</.button></:cancel>
       <:action><.button variant="solid" color="danger" type="submit" form="reset-form">Reset workspace</.button></:action>
     </.alert_dialog>
     """

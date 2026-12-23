@@ -182,7 +182,7 @@ defmodule LanternDemoWeb.App.Pages.Projects do
             placeholder="What is this project for?"
           />
           <div class="acme-dialog-actions">
-            <.button type="button" variant="ghost" phx-click={LanternUI.close_dialog("new-project-dialog")}>Cancel</.button>
+            <.button type="button" variant="ghost" phx-click={LanternUI.close("new-project-dialog")}>Cancel</.button>
             <.button type="submit" variant="solid">Create project</.button>
           </div>
         </.stack>

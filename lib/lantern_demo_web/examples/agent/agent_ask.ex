@@ -80,16 +80,19 @@ defmodule LanternDemoWeb.Examples.Agent.AgentAsk do
     {1200, asks: tl(@asks)}
   ])
 
-  example :yes_no, "Yes or no", "Dismiss and Discuss put the question off.", ~S"""
+  example :yes_no, "Yes or no", "A button of your own puts the question off.", ~S"""
   <.agent_ask
     id="yes-no"
     type="yes_no"
     title="Is Harbor open on Sunday?"
-    dismiss="Dismiss"
-    discuss="Discuss"
     on_submit="answer"
   >
     The delivery needs someone at the door.
+    <:action>
+      <.button type="submit" name="action" value="discuss" size="sm" variant="ghost" formnovalidate>
+        Discuss
+      </.button>
+    </:action>
   </.agent_ask>
   """
 
@@ -104,7 +107,6 @@ defmodule LanternDemoWeb.Examples.Agent.AgentAsk do
     ]}
     recommended="wait"
     other="Something else…"
-    dismiss="Dismiss"
     on_submit="answer"
   />
   """
@@ -125,7 +127,6 @@ defmodule LanternDemoWeb.Examples.Agent.AgentAsk do
             ]}
             recommended="sell"
             other="Something else"
-            discuss="Discuss"
             on_submit="answer"
           >
             It melted a little on the way.

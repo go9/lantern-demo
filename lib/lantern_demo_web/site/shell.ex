@@ -126,7 +126,7 @@ defmodule LanternDemoWeb.Site.Shell do
 
   defp search_button(assigns) do
     ~H"""
-    <.button phx-click={LanternUI.open_dialog("search")}><.icon name="magnifying-glass" /> Search</.button>
+    <.button phx-click={LanternUI.open("search")}><.icon name="magnifying-glass" /> Search</.button>
     """
   end
 

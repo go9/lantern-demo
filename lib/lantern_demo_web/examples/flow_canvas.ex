@@ -29,7 +29,7 @@ defmodule LanternDemoWeb.Examples.FlowCanvas do
                 <h3 id="join-title">Connect {@join.source} to {@join.target}</h3>
                 <.input id="join-name" name="name" label="Name" value={@join.name} errors={@errors} autofocus />
                 <div class="row end">
-                  <.button type="button" phx-click={LanternUI.close_dialog("join")}>Cancel</.button>
+                  <.button type="button" phx-click={LanternUI.close("join")}>Cancel</.button>
                   <.button variant="solid">Connect</.button>
                 </div>
               </.stack>
@@ -190,7 +190,7 @@ defmodule LanternDemoWeb.Examples.FlowCanvas do
       name ->
         edge = %{source: join.source, target: join.target, label: String.slice(name, 0, 40)}
 
-        {:noreply, socket |> update(:edges, &(&1 ++ [edge])) |> LanternUI.close_dialog("join")}
+        {:noreply, socket |> update(:edges, &(&1 ++ [edge])) |> LanternUI.close("join")}
     end
   end
 
@@ -204,7 +204,7 @@ defmodule LanternDemoWeb.Examples.FlowCanvas do
 
     socket
     |> assign(join: %{source: source, target: target, name: name}, errors: [])
-    |> LanternUI.open_dialog("join")
+    |> LanternUI.open("join")
   end
 
   defp kind(socket, id), do: Enum.find_value(socket.assigns.nodes, &(&1.id == id && &1.kind))

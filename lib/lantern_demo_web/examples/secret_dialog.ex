@@ -12,15 +12,19 @@ defmodule LanternDemoWeb.Examples.SecretDialog do
           </.secret_dialog>
           """
 
-  example :codes, "More lines", "Under the secret there is room for what to do with it.", ~S"""
-  <.button phx-click="create-codes">New recovery codes</.button>
-  <.secret_dialog id="codes" title="Your recovery codes">
-    Each one works once.
-    <:more>
-      <.button variant="link" size="sm" href="/components/secret-dialog">How they work</.button>
-    </:more>
-  </.secret_dialog>
-  """
+  example :codes,
+          "More lines",
+          "Under the secret there is room for what to do with it. The page hears when it closes.",
+          ~S"""
+          <.button phx-click="create-codes">New recovery codes</.button>
+          <.form_status saved={@codes_kept && "You have your codes."} />
+          <.secret_dialog id="codes" title="Your recovery codes" on_close="codes-kept">
+            Each one works once.
+            <:more>
+              <.button variant="link" size="sm" href="/components/secret-dialog">How they work</.button>
+            </:more>
+          </.secret_dialog>
+          """
 
   example :done, "Your own button", "Let the button say what people have to do first.", ~S"""
   <.button phx-click="create-password">Reset the password</.button>
@@ -33,6 +37,11 @@ defmodule LanternDemoWeb.Examples.SecretDialog do
     "Only its own button closes it, so nobody loses the secret with Escape or a click outside.",
     "The secret can have the focus, to scroll it and to select it with the keyboard."
   ]
+
+  def init(socket), do: assign(socket, codes_kept: false)
+
+  def handle_event("codes-kept", _params, socket),
+    do: {:noreply, assign(socket, codes_kept: true)}
 
   def handle_event("create-key", _params, socket),
     do: {:noreply, LanternUI.show_secret(socket, "new-key", "acme_test_" <> code(24))}

@@ -8,7 +8,7 @@ defmodule LanternDemoWeb.Examples.Command do
           "Search",
           "The server gets the text and decides what matches. This one opens with ⌘J.",
           ~S"""
-          <.button phx-click={LanternUI.open_dialog("projects")}>
+          <.button phx-click={LanternUI.open("projects")}>
             Go to a project <.kbd keys={[:command, "J"]} size="xs" />
           </.button>
           <.command
@@ -29,7 +29,7 @@ defmodule LanternDemoWeb.Examples.Command do
           "Actions",
           "A fixed list is filtered in the browser. Each item runs its own event.",
           ~S"""
-          <.button phx-click={LanternUI.open_dialog("actions")}>Actions</.button>
+          <.button phx-click={LanternUI.open("actions")}>Actions</.button>
           <.command id="actions" label="Actions" hotkey={nil} on_search={nil}>
             <.command_group label="Create">
               <.command_item phx-click="new-ticket">
@@ -54,7 +54,7 @@ defmodule LanternDemoWeb.Examples.Command do
           """
 
   example :loading, "While it searches", "Set loading when the answer takes time.", ~S"""
-  <.button phx-click={LanternUI.open_dialog("slow")}>Search everything</.button>
+  <.button phx-click={LanternUI.open("slow")}>Search everything</.button>
   <.command id="slow" label="Search everything" hotkey={nil} on_search={nil} loading>
     <.command_empty>Still looking.</.command_empty>
     <:footer>Searching 12 projects</:footer>
@@ -65,7 +65,7 @@ defmodule LanternDemoWeb.Examples.Command do
           "An answer in its place",
           "Choose the first item. The answer takes the place of the list, and Back returns to what you typed.",
           ~S"""
-          <.button phx-click={LanternUI.open_dialog("help")}>Help</.button>
+          <.button phx-click={LanternUI.open("help")}>Help</.button>
           <.command id="help" label="Help" hotkey={nil} on_search="help" on_select={nil}>
             <.command_item keep_open phx-click="ask">
               <:icon><.icon name="sparkles" /></:icon>

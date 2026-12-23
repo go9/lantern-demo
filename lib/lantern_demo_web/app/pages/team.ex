@@ -214,7 +214,7 @@ defmodule LanternDemoWeb.App.Pages.Team do
           <.input id="invite-email" name="invite[email]" type="email" label="Email" placeholder="margaret@acme.test" value={@invite_form["email"]} errors={Map.get(@invite_errors, "email", [])} />
           <.select id="invite-role" name="invite[role]" label="Role" value={@invite_form["role"]} options={Helpers.role_options()} />
           <div class="acme-dialog-actions">
-            <.button type="button" variant="ghost" phx-click={LanternUI.close_dialog("invite-dialog")}>Cancel</.button>
+            <.button type="button" variant="ghost" phx-click={LanternUI.close("invite-dialog")}>Cancel</.button>
             <.button type="submit" variant="solid">Send invite</.button>
           </div>
         </.stack>
