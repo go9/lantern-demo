@@ -21,11 +21,16 @@ defmodule LanternDemoWeb.Examples.Agent.SidebarNav do
             <.sidebar_nav id="sidebar" label="Creamery Ops">
               <:logo><.icon name="sparkles" /></:logo>
               <:workspace name="Creamery Ops">
-                <.dropdown_button phx-click="workspace"><.icon name="check" />Creamery Ops</.dropdown_button>
+                <.dropdown_button phx-click="workspace">
+                  <.avatar initials="C" size="xs" shape="square" /> Creamery Ops <.icon name="check" />
+                </.dropdown_button>
                 <.dropdown_separator />
                 <.dropdown_button phx-click="workspace"><.icon name="plus" />New workspace</.dropdown_button>
                 <.dropdown_button phx-click="workspace">
                   <.icon name="adjustments-horizontal" />Workspace settings
+                </.dropdown_button>
+                <.dropdown_button phx-click="workspace">
+                  <.icon name="arrow-up-tray" />Invite team members
                 </.dropdown_button>
                 <.dropdown_separator />
                 <.dropdown_button phx-click="workspace"><.icon name="arrow-right" />Sign out</.dropdown_button>

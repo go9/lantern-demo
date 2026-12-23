@@ -20,6 +20,9 @@ defmodule LanternDemoWeb.Examples.Agent.Chat do
       <.button size="icon-sm" variant="ghost" aria-label="Earlier chats" phx-click="history">
         <.icon name="clock" />
       </.button>
+      <.button size="icon-sm" variant="ghost" aria-label="More" phx-click="more">
+        <.icon name="ellipsis-horizontal" />
+      </.button>
     </:actions>
     <.chat_message
       :for={message <- @chat.messages}

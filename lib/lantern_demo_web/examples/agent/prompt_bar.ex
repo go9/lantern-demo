@@ -13,44 +13,50 @@ defmodule LanternDemoWeb.Examples.Agent.PromptBar do
   ]
 
   example :bar, "Rounded", "Type @ for sources and / for commands, or use the plus.", ~S"""
-  <.prompt_bar
-    id="bar"
-    placeholder="Ask about your flavors"
-    on_send="send"
-    value={@bar.value}
-    streaming={@bar.streaming}
-    on_stop="stop"
-    on_change="typed"
-    upload={@uploads.pictures}
-    on_remove="remove_picture"
-    dictation
-  >
-    <:source name="Scoop data" description="Sales & churn metrics"><.icon name="chart-bar" /></:source>
-    <:source name="Flavor records" description="26 makers, tags, links">
-      <.icon name="circle-stack" />
-    </:source>
-    <:source name="Web search" description="Real-time news and info"><.icon name="globe-alt" /></:source>
-    <:source
-      name="Mail"
-      description="Read and manage mail"
-      connected={@bar.mail}
-      on_click="connect"
+  <div style="max-width: 26.25rem; margin-inline: auto">
+    <.prompt_bar
+      id="bar"
+      placeholder="Ask about your flavors"
+      on_send="send"
+      value={@bar.value}
+      streaming={@bar.streaming}
+      on_stop="stop"
+      on_change="typed"
+      upload={@uploads.pictures}
+      on_remove="remove_picture"
+      dictation
     >
-      <.icon name="inbox" />
-    </:source>
-    <:command name="compare" description="Flavor vs. last summer" />
-    <:command name="churn-plan" description="Draft a churn schedule" />
-    <:command name="restock" description="Build a reorder list" />
-    <:command name="draft-email" description="Write a supplier email" />
-    <:command name="summarize" description="Digest the thread so far" />
-    <:tools>
-      <.model_picker id="bar-model" value={@bar.model} on_change="model">
-        <:model value="sprinkles-5" description="Flagship" flagship>Sprinkles 5</:model>
-        <:model value="vanilla-1" description="Basic">Vanilla 1</:model>
-        <:model value="freezer-burn" description="Stale">Freezer Burn 0.4</:model>
-      </.model_picker>
-    </:tools>
-  </.prompt_bar>
+      <:source name="Scoop data" description="Sales & churn metrics"><.icon name="chart-bar" /></:source>
+      <:source name="Flavor records" description="26 makers, tags, links">
+        <.icon name="circle-stack" />
+      </:source>
+      <:source name="Web search" description="Real-time news and info"><.icon name="globe-alt" /></:source>
+      <:source name="Design files" description="Design-to-code workflows">
+        <.icon name="photo" />
+      </:source>
+      <:source name="Team chat" description="Read and manage messages"><.icon name="cloud" /></:source>
+      <:source
+        name="Mail"
+        description="Read and manage mail"
+        connected={@bar.mail}
+        on_click="connect"
+      >
+        <.icon name="inbox" />
+      </:source>
+      <:command name="compare" description="Flavor vs. last summer" />
+      <:command name="churn-plan" description="Draft a churn schedule" />
+      <:command name="restock" description="Build a reorder list" />
+      <:command name="draft-email" description="Write a supplier email" />
+      <:command name="summarize" description="Digest the thread so far" />
+      <:tools>
+        <.model_picker id="bar-model" value={@bar.model} on_change="model">
+          <:model value="sprinkles-5" description="Flagship" flagship>Sprinkles 5</:model>
+          <:model value="vanilla-1" description="Basic">Vanilla 1</:model>
+          <:model value="freezer-burn" description="Stale">Freezer Burn 0.4</:model>
+        </.model_picker>
+      </:tools>
+    </.prompt_bar>
+  </div>
   """
 
   script(:bar, [
