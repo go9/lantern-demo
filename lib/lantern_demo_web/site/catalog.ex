@@ -136,6 +136,8 @@ defmodule LanternDemoWeb.Site.Catalog do
      [
        {C.Layout, "App shell", "Top bar, sidebar and page header around an app.",
         "layout sidebar navigation header page stack"},
+       {C.Page, "Page layout", "Width, sections and a side column for the body of a page.",
+        "container section toolbar detail aside columns width"},
        {C.TopShell, "Top shell", "A bar with links, search and actions over the page.",
         "header navbar navigation bar topbar layout search trigger"},
        {C.Navlist, "Navlist", "Links in a column, with groups that open.",

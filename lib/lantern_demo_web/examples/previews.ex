@@ -651,6 +651,16 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
+  def preview(%{of: "page-layout"} = assigns) do
+    ~H"""
+    <.page_section title="People" description="Who can see this order.">
+      <:actions><.button size="sm">Invite</.button></:actions>
+      <.list_row title="Priya Shah" />
+      <.list_row title="Tom Becker" />
+    </.page_section>
+    """
+  end
+
   def preview(%{of: "side-panel"} = assigns) do
     ~H"""
     <.side_panel id="p-side-panel" aria-label="Properties">
