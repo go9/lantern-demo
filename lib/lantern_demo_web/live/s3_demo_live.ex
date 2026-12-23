@@ -297,7 +297,7 @@ defmodule LanternDemoWeb.S3DemoLive do
   @impl true
   def render(assigns) do
     ~H"""
-    <LanternDemoWeb.DocsShell.shell current="tools/s3" theme={@theme}>
+    <LanternDemoWeb.Site.Shell.shell current="/storage">
       <div class="demo-shell" data-demo-theme={@theme}>
         <section class="demo-hero">
           <p class="demo-eyebrow">Lantern S3</p>
@@ -394,7 +394,7 @@ defmodule LanternDemoWeb.S3DemoLive do
           </p>
         </section>
       </div>
-    </LanternDemoWeb.DocsShell.shell>
+    </LanternDemoWeb.Site.Shell.shell>
     """
   end
 end

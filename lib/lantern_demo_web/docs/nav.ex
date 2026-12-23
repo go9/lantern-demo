@@ -13,27 +13,12 @@ defmodule LanternDemoWeb.Docs.Nav do
     %{
       id: "getting-started",
       title: "Getting started",
-      icon: "sparkles",
-      desc: "Install lantern-ui, theme it, and see what changed recently.",
       pages: [
-        %{
-          id: "whats-new",
-          title: "What's new",
-          desc: "Everything shipped in this release, with live links.",
-          kind: :live,
-          path: "/whats-new"
-        },
         %{
           id: "installation",
           title: "Installation",
           desc: "Add lantern_ui to a Phoenix app in three steps.",
           kind: :static
-        },
-        %{
-          id: "theming",
-          title: "Theming",
-          desc: "Tokens, the shadcn preset, density and dark mode.",
-          kind: :live
         },
         %{
           id: "ai",
@@ -47,8 +32,6 @@ defmodule LanternDemoWeb.Docs.Nav do
     %{
       id: "foundations",
       title: "Foundations",
-      icon: "adjustments-horizontal",
-      desc: "Tokens and primitives every other component is built from.",
       pages: [
         %{
           id: "colors",
@@ -87,8 +70,6 @@ defmodule LanternDemoWeb.Docs.Nav do
     %{
       id: "layout",
       title: "Layout",
-      icon: "view-columns",
-      desc: "The chrome around a page: shell, panels and dividers.",
       pages: [
         %{
           id: "app-shell",
@@ -116,16 +97,7 @@ defmodule LanternDemoWeb.Docs.Nav do
     %{
       id: "forms",
       title: "Forms & inputs",
-      icon: "pencil-square",
-      desc: "Buttons and every way to collect a value.",
       pages: [
-        %{
-          id: "buttons",
-          title: "Buttons & actions",
-          desc: "Variants, colors, sizes and icon buttons.",
-          kind: :members,
-          members: ~w(button)
-        },
         %{
           id: "text-inputs",
           title: "Text inputs",
@@ -166,8 +138,6 @@ defmodule LanternDemoWeb.Docs.Nav do
     %{
       id: "data-display",
       title: "Data display",
-      icon: "circle-stack",
-      desc: "Tables, lists, stats and charts.",
       pages: [
         %{
           id: "tables-lists",
@@ -208,8 +178,6 @@ defmodule LanternDemoWeb.Docs.Nav do
     %{
       id: "feedback",
       title: "Feedback",
-      icon: "exclamation-circle",
-      desc: "Tell people what happened, what is loading, and what is empty.",
       pages: [
         %{
           id: "alerts",
@@ -244,8 +212,6 @@ defmodule LanternDemoWeb.Docs.Nav do
     %{
       id: "overlays",
       title: "Overlays",
-      icon: "window",
-      desc: "Layers above the page: dialogs, sheets, popovers, menus.",
       pages: [
         %{
           id: "dialogs",
@@ -287,8 +253,6 @@ defmodule LanternDemoWeb.Docs.Nav do
     %{
       id: "navigation",
       title: "Navigation",
-      icon: "map-pin",
-      desc: "Move between views and places.",
       pages: [
         %{
           id: "tabs",
@@ -316,8 +280,6 @@ defmodule LanternDemoWeb.Docs.Nav do
     %{
       id: "blocks",
       title: "Blocks",
-      icon: "squares-2x2",
-      desc: "Eight copy-paste page blocks, each live and interactive.",
       pages: [
         %{
           id: "app-shell",
@@ -380,8 +342,6 @@ defmodule LanternDemoWeb.Docs.Nav do
     %{
       id: "patterns",
       title: "Patterns",
-      icon: "inbox",
-      desc: "Larger compositions built from several components.",
       pages: [
         %{
           id: "chat-kit",
@@ -395,8 +355,6 @@ defmodule LanternDemoWeb.Docs.Nav do
     %{
       id: "tools",
       title: "Tools",
-      icon: "folder",
-      desc: "The standalone lantern tools, running on sandboxed data.",
       pages: [
         %{id: "db", title: "DB viewer", desc: "A Postgres table editor.", kind: :live, path: "/db"},
         %{
@@ -427,7 +385,6 @@ defmodule LanternDemoWeb.Docs.Nav do
     "inspector" => "Inspector",
     "separator" => "Separator",
     "scroll-area" => "Scroll area",
-    "button" => "Button",
     "input" => "Input",
     "textarea" => "Textarea",
     "color-input" => "Color input",
@@ -471,7 +428,6 @@ defmodule LanternDemoWeb.Docs.Nav do
     "chat-kit" => "Chat kit"
   }
 
-  def member_title(m), do: Map.fetch!(@member_titles, m)
   def member_titles, do: @member_titles
 
   def sections, do: @sections
@@ -490,22 +446,17 @@ defmodule LanternDemoWeb.Docs.Nav do
   @doc "Canonical path of a page."
   def path(%{path: path}, _section), do: path
   def path(%{id: id}, %{id: sid}), do: "/docs/#{sid}/#{id}"
-  def path(%{id: sid}), do: "/docs/#{sid}"
 
-  @doc "Every page as `{section, page}` — the flat list the search index is built from."
-  def all_pages do
-    for s <- @sections, p <- s.pages, do: {s, p}
-  end
-
-  @doc "Old `/components/:slug` slug → new path, so existing links keep working."
+  @doc "Where a component still lives in the old docs."
   def legacy_path(slug) do
-    all =
-      for s <- @sections,
-          s.id not in ["blocks", "tools"],
-          p <- s.pages,
-          m <- Map.get(p, :members, [p.id]),
-          do: {m, path(p, s)}
-
-    all |> Map.new() |> Map.get(slug)
+    Enum.find_value(@sections, fn section ->
+      Enum.find_value(section.pages, fn page ->
+        case page[:members] || (section.id not in ["blocks", "tools"] && [page.id]) do
+          [^slug] -> path(page, section)
+          members when is_list(members) -> if slug in members, do: "#{path(page, section)}##{slug}"
+          _ -> nil
+        end
+      end)
+    end)
   end
 end

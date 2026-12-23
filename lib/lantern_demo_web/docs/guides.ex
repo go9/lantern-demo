@@ -111,8 +111,7 @@ defmodule LanternDemoWeb.Docs.Guides do
       <div class="docs-prose">
         <p>
           Every color in lantern is a semantic CSS variable. Use the token, never a raw value — dark mode, the
-          shadcn preset and your own themes all work by redefining these. Swatches below are live: toggle dark
-          mode or the preset in the top bar.
+          shadcn preset and your own themes all work by redefining these. Swatches below follow the theme.
         </p>
       </div>
       <section :for={{group, names} <- @tokens} class="docs-member">
@@ -192,7 +191,7 @@ defmodule LanternDemoWeb.Docs.Guides do
       </.demo_section>
       <.demo_section
         title="Density"
-        description="Set data-lantern-density to compact or comfortable on any ancestor; controls, rows and tables follow. Use the Compact toggle in the top bar to try it."
+        description="Set data-lantern-density to compact or comfortable on any ancestor; controls, rows and tables follow."
         code={~S'<div data-lantern-density="compact">…</div>'}
       >
         <p class="docs-section-desc" style="margin:0">Control height <code>--lantern-control-h</code> and padding <code>--lantern-control-px</code> change with density.</p>

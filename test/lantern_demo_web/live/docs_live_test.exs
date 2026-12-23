@@ -106,93 +106,26 @@ defmodule LanternDemoWeb.DocsLiveTest do
      ]}
   ]
 
-  test "new component pages render permanent examples and shared appearance controls" do
+  test "component pages render permanent examples" do
     for {slug, fragments} <- @pages do
       html = build_conn() |> get(doc(slug)) |> html_response(200)
 
       for fragment <- fragments,
           do: assert(html =~ fragment, "missing #{inspect(fragment)} on #{slug}")
 
-      assert html =~ ~s(data-part="theme-toggle")
-      assert html =~ ~s(data-part="density-toggle")
-      assert html =~ ~s(data-part="preset-toggle")
       assert html =~ "API reference"
     end
   end
 
-  test "sidebar groups every page under a section, one entry per concept" do
-    html = build_conn() |> get("/docs/foundations/status") |> html_response(200)
-
-    for s <- LanternDemoWeb.Docs.Nav.sections() do
-      assert html =~ (s.title |> Phoenix.HTML.html_escape() |> Phoenix.HTML.safe_to_string())
-      for p <- s.pages, do: assert(html =~ ~s(href="#{LanternDemoWeb.Docs.Nav.path(p, s)}"), "missing #{p.id}")
-    end
-
-    refute html =~ ~s(href="/components/)
-    assert html =~ ~s(data-part="nav-disclosure")
-    assert html =~ ~s(id="docs-search")
-  end
-
   test "every docs page renders with the page template (title, description, props or guide)" do
-    for {s, p} <- LanternDemoWeb.Docs.Nav.all_pages(), p.kind in [:members, :static] do
+    for s <- LanternDemoWeb.Docs.Nav.sections(), p <- s.pages, p.kind in [:members, :static] do
       html = build_conn() |> get(LanternDemoWeb.Docs.Nav.path(p, s)) |> html_response(200)
       assert html =~ ~s(class="docs-page-title")
       assert html =~ p.desc |> Phoenix.HTML.html_escape() |> Phoenix.HTML.safe_to_string()
     end
   end
 
-  test "section landings and the docs index list their pages as cards" do
-    index = build_conn() |> get("/docs") |> html_response(200)
-    assert index =~ "docs-cards"
-
-    for s <- LanternDemoWeb.Docs.Nav.sections() do
-      html = build_conn() |> get("/docs/#{s.id}") |> html_response(200)
-      assert html =~ "docs-card"
-      for p <- s.pages, do: assert(html =~ p.title |> Phoenix.HTML.html_escape() |> Phoenix.HTML.safe_to_string())
-    end
-  end
-
-  test "search index covers every page and merged-page component, with introspected keywords" do
-    conn = build_conn() |> get("/docs/search.json")
-    assert json_response(conn, 200) |> length() >= 80
-    idx = json_response(conn, 200)
-
-    for {s, p} <- LanternDemoWeb.Docs.Nav.all_pages() do
-      assert Enum.any?(idx, &(&1["h"] == LanternDemoWeb.Docs.Nav.path(p, s))), "#{p.id} missing from the index"
-    end
-
-    kw = fn title -> idx |> Enum.find(&(&1["t"] == title)) |> Map.fetch!("k") end
-    assert kw.("Toasts") =~ "toast_group"
-    assert kw.("Data table") =~ "row_navigate"
-    assert kw.("Spacing & stack") =~ "stack"
-    assert kw.("Status & indicators") =~ "progress ring"
-    assert Enum.any?(idx, &(&1["t"] == "Tooltip" and &1["c"] =~ "Popover & tooltip"))
-
-    html = build_conn() |> get("/docs/forms/buttons") |> html_response(200)
-    assert html =~ ~s(id="docs-search")
-    refute html =~ "<dialog"
-  end
-
-  test "legacy /components URLs redirect into the new IA" do
-    for {old, new} <- [
-          {"/components/toast", "/docs/feedback/toasts"},
-          {"/components/state-glyph", "/docs/foundations/status"},
-          {"/components/data-table", "/docs/data-display/data-table"},
-          {"/components/theming", "/docs/getting-started/theming"},
-          {"/components/nope", "/docs"}
-        ] do
-      conn = build_conn() |> get(old)
-      assert redirected_to(conn, 301) == new
-    end
-  end
-
   test "0.8.2 consolidated attrs are documented on existing pages" do
-    button = build_conn() |> get(doc("button")) |> html_response(200)
-    assert button =~ "Icon buttons with label + kbd"
-    assert button =~ ~s(aria-label="Filter")
-    assert button =~ ~s(aria-label="Display")
-    assert button =~ ~s(aria-label="Promote to ticket")
-
     tabs = build_conn() |> get(doc("tabs")) |> html_response(200)
     assert tabs =~ "Standalone pill control"
     assert tabs =~ ~s(id="dense-scope")
@@ -407,44 +340,6 @@ defmodule LanternDemoWeb.DocsLiveTest do
              "Demo key revoked — no real credential was changed."
   end
 
-  test "demo chrome persists the long sidebar position across navigation" do
-    source = File.read!("priv/static/app.js")
-
-    assert source =~ ~s(const SIDEBAR_SCROLL_STORAGE_KEY = "lui-demo-sidebar-scroll")
-    assert source =~ "sessionStorage.setItem("
-    assert source =~ "nav.scrollTop = Number(saved.top)"
-    assert source =~ "nav.scrollLeft = Number(saved.left)"
-    assert source =~ "this.saveSidebarScroll()"
-  end
-
-  test "serves lantern_ui_hooks.js from the Hex lantern_ui package" do
-    hex_path = Application.app_dir(:lantern_ui, "priv/static/lantern_ui_hooks.js")
-    assert File.exists?(hex_path)
-
-    conn = build_conn() |> get("/lantern_ui_hooks.js")
-    assert conn.status == 200
-    assert conn.resp_body != ""
-    assert File.read!(hex_path) == conn.resp_body
-  end
-
-  test "serves the on-demand Zag widget chunks (else no Zag widget initializes)" do
-    for path <- ["zag/tooltip.js", "zag/dialog.js", "zag/select.js"] do
-      conn = build_conn() |> get("/#{path}")
-      assert conn.status == 200, "missing /#{path}"
-      assert conn.resp_body != ""
-    end
-
-    chunks =
-      :lantern_ui
-      |> Application.app_dir("priv/static/chunks")
-      |> File.ls!()
-
-    assert chunks != []
-
-    conn = build_conn() |> get("/chunks/#{hd(chunks)}")
-    assert conn.status == 200
-  end
-
   for {bar, event} <- [
         {"demo-bc-overflow", "logs"},
         {"demo-bc-overflow", "scale"},
@@ -463,7 +358,7 @@ defmodule LanternDemoWeb.DocsLiveTest do
     end
   end
 
-  defp doc(slug), do: LanternDemoWeb.Docs.Nav.legacy_path(slug)
+  defp doc(slug), do: slug |> LanternDemoWeb.Docs.Nav.legacy_path() |> String.replace(~r/#.*/, "")
 
   defp mount_components do
     LanternDemoWeb.DocsLive.mount(

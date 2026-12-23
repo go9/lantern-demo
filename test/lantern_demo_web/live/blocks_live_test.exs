@@ -7,7 +7,7 @@ defmodule LanternDemoWeb.BlocksLiveTest do
   @endpoint LanternDemoWeb.Endpoint
 
   @pages [
-    {"app-shell", ["id=\"demo-app\"", "Getting started", "← Blocks", "New ticket"]},
+    {"app-shell", ["id=\"demo-app\"", "Getting started", "← Components", "New ticket"]},
     {"dashboard",
      ["Merged per day", "Recent activity", "Open tickets", "dashboard-merged", "filter_activity"]},
     {"list",
@@ -39,50 +39,23 @@ defmodule LanternDemoWeb.BlocksLiveTest do
      ["Danger zone", "Delete workspace", "No tickets yet", "Loading tickets", "timed out"]}
   ]
 
-  test "what's new is a landing page: hero, one card per change, one deliberate button" do
-    html = build_conn() |> get("/whats-new") |> html_response(200)
+  test "only the component index links into /app" do
+    assert build_conn() |> get("/components") |> html_response(200) =~ ~s(href="/app")
 
-    assert html =~ "wn-hero"
-    assert html =~ "Open the demo app"
-    assert length(Regex.scan(~r/class="wn-card"/, html)) == 6
-
-    for title <- ["Page blocks", "Toast deck", "shadcn preset", "Zag widgets", "Flat lists", "AI legibility package"] do
-      assert html =~ title, "missing card #{title}"
-    end
-
-    for thumb <- ~w(blocks toast shadcn zag lists ai) do
-      assert html =~ "/wn/#{thumb}.jpg"
-      assert File.exists?("priv/static/wn/#{thumb}.jpg")
-    end
-
-    for path <- ["/docs/blocks", "/blocks/dashboard", "/blocks/list", "/docs/feedback/toasts",
-                 "/docs/getting-started/theming", "/docs/foundations/colors", "/docs/overlays/dialogs",
-                 "/docs/forms/select", "/docs/data-display/tables-lists", "/docs/getting-started/ai"] do
-      assert html =~ ~s(href="#{path}"), "missing link #{path} on whats-new"
-    end
-
-    # the single entry into the demo app; no other docs page links to it
-    assert length(Regex.scan(~r/href="\/app"/, html)) == 1
-    assert html =~ ~s(data-part="preset-toggle")
-  end
-
-  test "no docs page other than what's new links into /app" do
-    for {s, p} <- LanternDemoWeb.Docs.Nav.all_pages(), p.kind in [:members, :static] do
+    for s <- LanternDemoWeb.Docs.Nav.sections(), p <- s.pages, p.kind in [:members, :static] do
       html = build_conn() |> get(LanternDemoWeb.Docs.Nav.path(p, s)) |> html_response(200)
       refute html =~ ~s(href="/app), "#{p.id} links into the app"
     end
   end
 
-  test "every block page renders its recipe content and the chrome switch" do
+  test "every block page renders its recipe content and the theme control" do
     for {slug, fragments} <- @pages do
       html = build_conn() |> get("/blocks/#{slug}") |> html_response(200)
 
       for fragment <- fragments,
           do: assert(html =~ fragment, "missing #{inspect(fragment)} on /blocks/#{slug}")
 
-      assert html =~ ~s(data-part="theme-toggle"), "no theme toggle on #{slug}"
-      assert html =~ ~s(data-part="density-toggle"), "no density toggle on #{slug}"
-      assert html =~ ~s(data-part="preset-toggle"), "no preset toggle on #{slug}"
+      assert html =~ "data-theme-toggle", "no theme control on #{slug}"
     end
   end
 

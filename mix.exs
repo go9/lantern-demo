@@ -36,13 +36,16 @@ defmodule LanternDemo.MixProject do
       {:jason, "~> 1.0"},
       {:bandit, "~> 1.7"},
       {:req, "~> 0.5"},
+      {:esbuild, "~> 0.10", runtime: Mix.env() == :dev},
       {:lazy_html, ">= 0.1.0", only: :test}
     ]
   end
 
   defp aliases do
     [
-      setup: ["deps.get", "lantern_demo.seed"]
+      setup: ["deps.get", "assets.build", "lantern_demo.seed"],
+      "assets.build": ["esbuild site"],
+      "assets.deploy": ["esbuild site --minify", "phx.digest"]
     ]
   end
 end

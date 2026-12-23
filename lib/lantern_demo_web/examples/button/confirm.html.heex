@@ -1,0 +1,14 @@
+<.button color="danger" phx-click={LanternUI.open_dialog("delete-draft")}>
+  Delete draft
+</.button>
+
+<.alert_dialog id="delete-draft">
+  <:title>Delete this draft?</:title>
+  <:description>The draft and its comments are removed for everyone.</:description>
+  <:cancel>
+    <.button phx-click={LanternUI.close_dialog("delete-draft")}>Keep it</.button>
+  </:cancel>
+  <:action>
+    <.button variant="solid" color="danger" phx-click="delete">Delete draft</.button>
+  </:action>
+</.alert_dialog>

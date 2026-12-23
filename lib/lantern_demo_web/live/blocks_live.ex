@@ -13,7 +13,7 @@ defmodule LanternDemoWeb.BlocksLive do
   use Phoenix.LiveView
   use LanternUI
 
-  alias LanternDemoWeb.DocsShell
+  alias LanternDemoWeb.Site.Shell
 
   @blocks ~w(app-shell dashboard list detail settings form login destructive)
 
@@ -373,22 +373,12 @@ defmodule LanternDemoWeb.BlocksLive do
         </.nav_group>
       </:sidebar>
       <:sidebar_footer>
-        <.nav_link label="Documentation" icon="globe-alt" href="/docs/blocks" />
+        <.nav_link label="Documentation" icon="globe-alt" href="/components" />
       </:sidebar_footer>
-      <div id="blocks-bar" phx-hook="DemoChrome" data-shell="demo-app" class="blocks-topbar">
-        <.link navigate="/docs/blocks" class="blocks-topbar-back">← Blocks</.link>
+      <div class="blocks-topbar">
+        <.link navigate="/components" class="blocks-topbar-back">← Components</.link>
         <span class="blocks-topbar-title">App shell block — the chrome on this page is the recipe</span>
-        <span class="demo-chrome">
-          <.button variant="outline" size="sm" type="button" data-part="theme-toggle">
-            <span data-part="theme-label">Dark</span>
-          </.button>
-          <.button variant="outline" size="sm" type="button" data-part="density-toggle">
-            <span data-part="density-label">Compact</span>
-          </.button>
-          <.button variant="outline" size="sm" type="button" data-part="preset-toggle">
-            <span data-part="preset-label">Default</span>
-          </.button>
-        </span>
+        <.button variant="ghost" size="sm" data-theme-toggle>Theme</.button>
       </div>
       <.page_shell
         id="tickets-shell"
@@ -404,7 +394,6 @@ defmodule LanternDemoWeb.BlocksLive do
           <p style="margin: 0;">
             Pick a block from the recipe index, swap the fixture assigns for the host LiveView assigns, and ship.
           </p>
-          <:footer>Blocks render in the default theme and the shadcn preset — flip the switch up top.</:footer>
         </.card>
       </.page_shell>
     </.app_shell>
@@ -416,14 +405,13 @@ defmodule LanternDemoWeb.BlocksLive do
         color: var(--lantern-fg-muted); }
       .blocks-topbar-back:hover { color: var(--lantern-fg); }
       .blocks-topbar-title { font-size: 0.82rem; color: var(--lantern-fg-muted); flex: 1; }
-      .blocks-topbar .demo-chrome { display: inline-flex; gap: 0.4rem; }
     </style>
     """
   end
 
   def render(assigns) do
     ~H"""
-    <DocsShell.shell current={"blocks/#{@block}"}>
+    <Shell.shell current={"/blocks/#{@block}"}>
       <.toast_group id="blocks-toasts" flash={@flash} />
       <h1 :if={@block in ["list", "form"]} class="lui-sr-only">{Map.fetch!(@labels, @block)} block</h1>
       <article :if={@block == "dashboard"} class="docs-body docs-body-wide">
@@ -811,7 +799,7 @@ defmodule LanternDemoWeb.BlocksLive do
           </.stack>
         </.page_shell>
       </article>
-    </DocsShell.shell>
+    </Shell.shell>
     """
   end
 end

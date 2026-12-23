@@ -1,14 +1,14 @@
 defmodule LanternDemoWeb.DocsLive do
   @moduledoc """
-  The docs: landing (`/docs`), section landings (`/docs/:section`), and the
-  component / guide pages (`/docs/:section/:page`). Structure lives in
-  `LanternDemoWeb.Docs.Nav`; page bodies in the per-section modules under
-  `LanternDemoWeb.Docs.*`. This module owns only the shared demo state and the
-  event handlers the live previews fire.
+  Component and guide pages that have not moved to `/components/:slug` yet
+  (`/docs/:section/:page`). Structure lives in `LanternDemoWeb.Docs.Nav`; page bodies in
+  the per-section modules under `LanternDemoWeb.Docs.*`. This module owns only the shared
+  demo state and the event handlers the live previews fire.
   """
   use Phoenix.LiveView
 
   alias LanternDemoWeb.Docs.{Guides, Nav, Page}
+  alias LanternDemoWeb.Site.Shell
 
   @member_titles Nav.member_titles()
 
@@ -22,7 +22,6 @@ defmodule LanternDemoWeb.DocsLive do
     "inspector" => LanternDemoWeb.Docs.Structure,
     "separator" => LanternDemoWeb.Docs.Structure,
     "scroll-area" => LanternDemoWeb.Docs.Structure,
-    "button" => LanternDemoWeb.Docs.Forms,
     "input" => LanternDemoWeb.Docs.Forms,
     "textarea" => LanternDemoWeb.Docs.Forms,
     "color-input" => LanternDemoWeb.Docs.Forms,
@@ -486,67 +485,29 @@ defmodule LanternDemoWeb.DocsLive do
   defp resolve(socket, %{"section" => sid, "page" => pid}) do
     case Nav.page(sid, pid) do
       {s, p} ->
-        assign(socket,
-          view: :page,
-          section: s,
-          page: p,
-          page_id: p.id,
-          current: "#{s.id}/#{p.id}",
-          page_title: "#{p.title} — lantern-ui"
-        )
+        assign(socket, section: s, page: p, page_id: p.id, page_title: "#{p.title} · Lantern")
 
       nil ->
-        missing(socket)
+        push_navigate(socket, to: "/components")
     end
-  end
-
-  defp resolve(socket, %{"section" => sid}) do
-    case Nav.section(sid) do
-      nil ->
-        missing(socket)
-
-      s ->
-        assign(socket,
-          view: :section,
-          section: s,
-          current: "#{s.id}",
-          page_title: "#{s.title} — lantern-ui"
-        )
-    end
-  end
-
-  defp resolve(socket, _params) do
-    assign(socket, view: :index, current: "docs", page_title: "Documentation — lantern-ui")
-  end
-
-  defp missing(socket) do
-    assign(socket, view: :missing, current: "docs", page_title: "Not found — lantern-ui")
   end
 
   def render(assigns) do
     assigns = assign(assigns, :titles, @member_titles)
 
     ~H"""
-    <LanternDemoWeb.DocsShell.shell current={@current}>
-      <Page.index_landing :if={@view == :index} />
-      <div :if={@view == :missing} class="docs-page">
-        <h1 class="docs-page-title">Page not found</h1>
-        <p class="docs-page-desc">That docs page doesn't exist. <.link navigate="/docs">Back to the docs index.</.link></p>
-      </div>
-      <Page.section_landing :if={@view == :section} section={@section} />
-      <%= if @view == :page do %>
-        <%= if @page.kind == :static do %>
-          {Guides.page(assigns)}
-        <% else %>
-          <Page.members
-            section={@section}
-            page={@page}
-            titles={@titles}
-            render_member={fn m -> render_member(assigns, m) end}
-          />
-        <% end %>
+    <Shell.shell current={Nav.path(@page, @section)}>
+      <%= if @page.kind == :static do %>
+        {Guides.page(assigns)}
+      <% else %>
+        <Page.members
+          section={@section}
+          page={@page}
+          titles={@titles}
+          render_member={fn m -> render_member(assigns, m) end}
+        />
       <% end %>
-    </LanternDemoWeb.DocsShell.shell>
+    </Shell.shell>
     """
   end
 

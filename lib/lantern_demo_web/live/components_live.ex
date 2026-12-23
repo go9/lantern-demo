@@ -1,0 +1,168 @@
+defmodule LanternDemoWeb.ComponentsLive do
+  @moduledoc "The index at `/components` and the page of one component at `/components/:slug`."
+  use Phoenix.LiveView
+  use LanternUI
+
+  import LanternDemoWeb.Site.Code
+  import LanternDemoWeb.Site.Shell
+
+  alias LanternDemoWeb.Site.Catalog
+
+  def mount(_params, _session, socket), do: {:ok, socket}
+
+  def handle_params(%{"slug" => slug}, _uri, socket) do
+    case Catalog.get(slug) do
+      nil ->
+        {:noreply, push_navigate(socket, to: "/components")}
+
+      component ->
+        {:noreply,
+         assign(socket, component: component, page_title: "#{component.name} · Lantern")}
+    end
+  end
+
+  def handle_params(_params, _uri, socket),
+    do: {:noreply, assign(socket, component: nil, page_title: "Components · Lantern")}
+
+  # Events come from the examples, so the examples module answers them.
+  def handle_event(event, params, socket),
+    do: socket.assigns.component.examples.handle_event(event, params, socket)
+
+  def render(%{component: nil} = assigns) do
+    ~H"""
+    <.shell current="/components" nav={false}>
+      <div class="index">
+        <h1>Components</h1>
+        <p class="lede">See them work together in <.link href="/app">a small ticket app</.link>.</p>
+        <.entries list={Catalog.all()} />
+        <section :for={{group, pages} <- Catalog.groups()}>
+          <h2>{group}</h2>
+          <.entries list={pages} />
+        </section>
+      </div>
+    </.shell>
+    """
+  end
+
+  def render(assigns) do
+    ~H"""
+    <.shell current={@component.path}>
+      <article class="component">
+        <h1>{@component.name}</h1>
+        <p class="lede">{@component.summary}</p>
+
+        <section :for={{name, {title, about}} <- examples(@component)} id={"#{name}"}>
+          <h2>{title}</h2>
+          <p>{about}</p>
+          <div class="example">
+            <div class="stage">{apply(@component.examples, name, [assigns])}</div>
+            <.code id={"code-#{name}"} source={@component.examples.source(name)} />
+          </div>
+        </section>
+
+        <section id="attributes">
+          <h2>Attributes</h2>
+          <.api :for={{name, spec} <- Catalog.functions(@component)} name={name} spec={spec} />
+        </section>
+
+        <section :if={@component.examples} id="keyboard">
+          <h2>Keyboard</h2>
+          <dl class="keys">
+            <div :for={{keys, does} <- @component.examples.keyboard()}>
+              <dt><.kbd keys={keys} size="sm" /></dt>
+              <dd>{does}</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section :if={@component.examples} id="accessibility">
+          <h2>Accessibility</h2>
+          <ul>
+            <li :for={note <- @component.examples.accessibility()}>{note}</li>
+          </ul>
+        </section>
+
+        <p><.link href={source_url(@component)}>Source on GitHub</.link></p>
+      </article>
+      <.toast_group id="toasts" />
+    </.shell>
+    """
+  end
+
+  attr :list, :list, required: true
+
+  defp entries(assigns) do
+    ~H"""
+    <ul>
+      <li :for={entry <- @list}>
+        <.link {link_to(entry.path)}>{entry.name}</.link>
+        <span>{entry.summary}</span>
+      </li>
+    </ul>
+    """
+  end
+
+  attr :name, :atom, required: true
+  attr :spec, :map, required: true
+
+  defp api(assigns) do
+    ~H"""
+    <h3><code>&lt;.{@name}&gt;</code></h3>
+    <.table tabindex="0" role="region" aria-label={"Attributes of #{@name}"}>
+      <.table_head>
+        <:col>Name</:col>
+        <:col>Type</:col>
+        <:col>Default</:col>
+        <:col>What it does</:col>
+      </.table_head>
+      <.table_body>
+        <.table_row :for={attr <- @spec.attrs}>
+          <:cell><code>{attr.name}</code></:cell>
+          <:cell><code>{type(attr)}</code></:cell>
+          <:cell><code>{default(attr)}</code></:cell>
+          <:cell><.doc text={attr.doc} /></:cell>
+        </.table_row>
+        <.table_row :for={slot <- @spec.slots}>
+          <:cell><code>:{slot.name}</code></:cell>
+          <:cell>slot</:cell>
+          <:cell>{slot.required && "required"}</:cell>
+          <:cell><.doc text={slot.doc} /></:cell>
+        </.table_row>
+      </.table_body>
+    </.table>
+    """
+  end
+
+  # Attribute docs are Markdown, and backticks are all they use.
+  defp doc(assigns) do
+    ~H"""
+    <%= for {part, i} <- Enum.with_index(String.split(@text || "", "`")) do %><code :if={rem(i, 2) == 1}>{part}</code>{if rem(i, 2) == 0, do: part}<% end %>
+    """
+  end
+
+  defp examples(%{examples: nil}), do: []
+  defp examples(%{examples: module}), do: module.examples()
+
+  defp type(%{opts: opts, type: type}) do
+    case opts[:values] do
+      nil -> inspect(type)
+      values -> Enum.map_join(values, " ", &to_string/1)
+    end
+  end
+
+  defp default(%{required: true}), do: "required"
+  defp default(%{type: :global}), do: ""
+
+  defp default(%{opts: opts}),
+    do: if(Keyword.has_key?(opts, :default), do: inspect(opts[:default]), else: "")
+
+  defp source_url(%{module: module}) do
+    file =
+      module.module_info(:compile)[:source]
+      |> to_string()
+      |> String.split("/lantern_ui/lib/")
+      |> List.last()
+
+    "https://github.com/go9/lantern-ui/blob/main/lib/#{file}"
+  end
+end

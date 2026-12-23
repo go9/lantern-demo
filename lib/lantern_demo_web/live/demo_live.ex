@@ -223,7 +223,7 @@ defmodule LanternDemoWeb.DemoLive do
   @impl true
   def render(assigns) do
     ~H"""
-    <LanternDemoWeb.DocsShell.shell current="tools/db" theme={@theme}>
+    <LanternDemoWeb.Site.Shell.shell current="/db">
       <div class="demo-shell" data-demo-theme={@theme}>
       <section class="demo-hero">
         <p class="demo-eyebrow">Lantern</p>
@@ -394,7 +394,7 @@ defmodule LanternDemoWeb.DemoLive do
         style={lantern_style(@height, @accent, @theme)}
       />
       </div>
-    </LanternDemoWeb.DocsShell.shell>
+    </LanternDemoWeb.Site.Shell.shell>
     """
   end
 end

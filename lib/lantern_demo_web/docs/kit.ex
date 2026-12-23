@@ -73,7 +73,6 @@ defmodule LanternDemoWeb.Docs.Kit do
     "tabs" => [{Tabs, :tabs_list}, {Tabs, :tabs_panel}],
     "select" => [{Select, :select}],
     "badge" => [{Badge, :badge}],
-    "button" => [{Button, :button}],
     "icon" => [{Icon, :icon}],
     "input" => [{Form, :input}, {Form, :label}, {Form, :error}],
     "popover" => [{Popover, :popover}],
@@ -196,7 +195,7 @@ defmodule LanternDemoWeb.Docs.Kit do
 
   def snippet(assigns) do
     ~H"""
-    <pre class="docs-pre"><code>{String.trim(@code)}</code></pre>
+    <pre class="docs-pre" tabindex="0"><code>{String.trim(@code)}</code></pre>
     """
   end
 

@@ -120,7 +120,7 @@ defmodule LanternDemoWeb.DataTableDemo do
 
   def render(assigns) do
     ~H"""
-    <LanternDemoWeb.DocsShell.shell current="data-display/data-table" theme="system" density="compact">
+    <LanternDemoWeb.Site.Shell.shell current="/docs/data-display/data-table">
       <article class="docs-body docs-body-wide">
         <h1>Data table</h1>
         <p>
@@ -236,7 +236,7 @@ defmodule LanternDemoWeb.DataTableDemo do
           style="margin-top:1.25rem;"
         />
       </article>
-    </LanternDemoWeb.DocsShell.shell>
+    </LanternDemoWeb.Site.Shell.shell>
     """
   end
 
