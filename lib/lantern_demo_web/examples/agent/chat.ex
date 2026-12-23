@@ -62,6 +62,16 @@ defmodule LanternDemoWeb.Examples.Agent.Chat do
   </.chat>
   """
 
+  example :pending, "While it answers", "A message that is not final yet is soft.", ~S"""
+  <.chat id="pending" label="Order" streaming>
+    <.chat_message from="user">How much pistachio is left?</.chat_message>
+    <.chat_message title="Stock" detail="Freezer 2" pending>Counting the tubs.</.chat_message>
+    <:composer>
+      <.prompt_bar id="pending-prompt" on_send="send" on_stop="stop" streaming />
+    </:composer>
+  </.chat>
+  """
+
   @keyboard [
     {["Tab"], "Goes through the tabs, the actions, the conversation and the field."},
     {["↓", "↑"], "Scrolls the conversation while it has the focus."}

@@ -87,6 +87,16 @@ defmodule LanternDemoWeb.Examples.Agent.SidebarNav do
   </div>
   """
 
+  example :links, "Only links", "Without a workspace and a list.", ~S"""
+  <.sidebar_nav id="links" label="Components" collapsible={false}>
+    <:item label="Prompt bar" navigate="/components/prompt-bar"><.icon name="pencil-square" /></:item>
+    <:item label="Sidebar nav" navigate="/components/sidebar-nav" active>
+      <.icon name="view-columns" />
+    </:item>
+    <:item label="Search" navigate="/components/search" count={3}><.icon name="magnifying-glass" /></:item>
+  </.sidebar_nav>
+  """
+
   @keyboard [
     {["Tab"], "Goes through the rows. What is folded or closed is skipped."},
     {["Esc"], "Closes the search and shows all rows again."}
