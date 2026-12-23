@@ -19,7 +19,7 @@ defmodule LanternDemoWeb.Examples.DiffViewer do
 
   example :unified,
           "One column",
-          "Pass both texts. Long parts without a change are folded.",
+          "Pass both texts. A long part without a change is folded until you open it.",
           ~S"""
           <.stack>
             <.diff_viewer

@@ -13,9 +13,9 @@ defmodule LanternDemoWeb.Examples.Sortable do
                 id={"board-#{key}"}
                 key={key}
                 group="board"
+                aria-label={title}
                 accepts={if key == "done", do: ["doing"]}
                 on_drop="drop"
-                optimistic
                 reorder
               >
                 <ul>
@@ -47,7 +47,7 @@ defmodule LanternDemoWeb.Examples.Sortable do
 
   example :order, "In one list", "Set reorder to drop between items.", ~S"""
   <div class="board">
-    <.sortable id="steps" key="steps" group="steps" on_drop="sort-steps" reorder>
+    <.sortable id="steps" key="steps" group="steps" aria-label="Steps" on_drop="sort-steps" reorder>
       <ol>
         <li
           :for={step <- @steps}
@@ -70,7 +70,7 @@ defmodule LanternDemoWeb.Examples.Sortable do
           "Without reorder, a drop always adds to the end. The drop area says so.",
           ~S"""
           <div class="board">
-            <.sortable id="unread" key="unread" group="mail" on_drop="archive">
+            <.sortable id="unread" key="unread" group="mail" aria-label="Unread" on_drop="archive">
               <ul>
                 <li
                   :for={mail <- @mail}
@@ -84,7 +84,7 @@ defmodule LanternDemoWeb.Examples.Sortable do
                 </li>
               </ul>
             </.sortable>
-            <.sortable id="archive" key="archive" group="mail" on_drop="archive">
+            <.sortable id="archive" key="archive" group="mail" aria-label="Archive" on_drop="archive">
               <.drop_zone variant="target">Drop here to archive ({3 - length(@mail)})</.drop_zone>
             </.sortable>
           </div>
@@ -100,7 +100,8 @@ defmodule LanternDemoWeb.Examples.Sortable do
 
   @accessibility [
     "Give every item tabindex=\"0\", so it can be moved without a pointer.",
-    "Touch screens do not drag. Offer a button or a menu, as in the first example."
+    "Name every list with aria-label. After a move, screen readers hear the item, the list and its place.",
+    "On a touch screen, hold an item for a moment and then drag it."
   ]
 
   def init(socket) do
@@ -118,10 +119,10 @@ defmodule LanternDemoWeb.Examples.Sortable do
   def handle_event("drop", %{"ids" => ids, "to" => to, "before_id" => before}, socket) do
     board = move(socket.assigns.board, ids, to, before)
 
-    # The card has already moved in the browser; `ok: false` sends it back.
+    # The card has already moved in the browser. Without a change here it goes back.
     if allowed?(socket.assigns.board, board),
       do: {:noreply, assign(socket, board: board)},
-      else: {:reply, %{ok: false}, socket}
+      else: {:noreply, socket}
   end
 
   def handle_event("finish", %{"ticket" => ticket}, socket),

@@ -26,7 +26,7 @@ defmodule LanternDemoWeb.Examples.Timeline do
 
   example :detail, "With details", "People open the details when they need them.", ~S"""
   <.timeline>
-    <.timeline_item status="danger" label="Failed" at="10:32" title="Deploy of api">
+    <.timeline_item id="deploy-7" status="danger" label="Failed" at="10:32" title="Deploy of api">
       <:detail>The health check did not answer within 30 seconds.</:detail>
     </.timeline_item>
     <.timeline_item status="done" label="Done" at="10:34" title="Rolled back" />
