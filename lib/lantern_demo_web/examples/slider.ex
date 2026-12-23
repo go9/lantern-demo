@@ -2,7 +2,7 @@ defmodule LanternDemoWeb.Examples.Slider do
   @moduledoc false
   use LanternDemoWeb.Site.Example, stage: "narrow"
 
-  example :seats, "Pick a number", "The server hears about it when people let go.", ~S"""
+  example :seats, "Pick a number", "The server hears about it when the thumb stops.", ~S"""
   <form id="seats-form" phx-change="seats">
     <.slider
       id="seats"
@@ -12,6 +12,7 @@ defmodule LanternDemoWeb.Examples.Slider do
       max={50}
       value={@seats}
       value_text="{value} seats"
+      phx-debounce="100"
     />
   </form>
   <p>{@seats} seats cost ${@seats * 12} per month.</p>
@@ -44,8 +45,9 @@ defmodule LanternDemoWeb.Examples.Slider do
   """
 
   @keyboard [
-    {["→"], "One step up."},
-    {["←"], "One step down."},
+    {["→", "↑"], "One step up."},
+    {["←", "↓"], "One step down."},
+    {["Page Up", "Page Down"], "A tenth of the range."},
     {["Home"], "Go to the smallest value."},
     {["End"], "Go to the largest value."}
   ]

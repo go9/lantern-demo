@@ -17,6 +17,8 @@ defmodule LanternDemoWeb.Site.Catalog do
         "clipboard copy secret api key token command snippet reveal"},
        {C.Shortcut, "Shortcut", "One key that does something from anywhere on the page.",
         "keyboard hotkey keybinding keys list navigation j k"},
+       {C.Menu, "Menubar", "A row of menus for a screen with many commands.",
+        "menu bar file edit view editor commands desktop"},
        {C.Kbd, "Kbd", "A key or shortcut, drawn as keys.", "keyboard shortcut hotkey key"}
      ]},
     {"Forms",
@@ -172,7 +174,7 @@ defmodule LanternDemoWeb.Site.Catalog do
   ]
 
   # Functions the library will fold into another one or remove. New code should not learn them.
-  @leaving ~w(dropdown_custom line_chart area_chart bar_chart chart_settings page_header
+  @leaving ~w(menu dropdown_custom line_chart area_chart page_header
               state_glyph run_glyph sync_glyph source_glyph form_actions form_group)a
 
   @doc "All components, by name."

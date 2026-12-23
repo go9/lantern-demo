@@ -10,7 +10,7 @@ defmodule LanternDemoWeb.Examples.MessageScroller do
             <.message_scroller_item :for={{text, i} <- Enum.with_index(@messages)} id={"support-#{i}"}>
               <.message
                 align={if rem(i, 2) == 0, do: "start", else: "end"}
-                tone={if rem(i, 2) == 0, do: "surface", else: "primary"}
+                color={if rem(i, 2) == 0, do: "neutral", else: "primary"}
               >
                 {text}
               </.message>
@@ -35,7 +35,7 @@ defmodule LanternDemoWeb.Examples.MessageScroller do
           ~S"""
           <.message_scroller id="answer" label="Answer" busy style="height: 110px">
             <.message_scroller_item id="answer-1">
-              <.message>Looking at your last 12 orders <.loading variant="dots-fade" size="sm" /></.message>
+              <.message>Looking at your last 12 orders <.loading variant="dots" size="sm" /></.message>
             </.message_scroller_item>
           </.message_scroller>
           """

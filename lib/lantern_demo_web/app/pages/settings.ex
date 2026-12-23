@@ -97,8 +97,8 @@ defmodule LanternDemoWeb.App.Pages.Settings do
     appearance(socket, %{density: value}, "Density set to #{value}.")
   end
 
-  def handle_event("set_preset", %{"checked" => on?}, socket) do
-    if on?,
+  def handle_event("set_preset", params, socket) do
+    if params["value"],
       do: appearance(socket, %{preset: "shadcn"}, "shadcn preset on."),
       else: appearance(socket, %{preset: nil}, "Default preset on.")
   end
@@ -170,7 +170,6 @@ defmodule LanternDemoWeb.App.Pages.Settings do
               id="appearance-theme"
               name="theme"
               label="Theme"
-              controlled
               on_change="set_theme"
               value={@appearance.theme}
               options={[{"System", "system"}, {"Light", "light"}, {"Dark", "dark"}]}
@@ -179,7 +178,6 @@ defmodule LanternDemoWeb.App.Pages.Settings do
               id="appearance-density"
               name="density"
               label="Density"
-              controlled
               on_change="set_density"
               value={@appearance.density}
               options={[{"Compact", "compact"}, {"Comfortable", "comfortable"}]}
@@ -192,8 +190,7 @@ defmodule LanternDemoWeb.App.Pages.Settings do
               checked={@appearance.preset == "shadcn"}
               checked_value="shadcn"
               unchecked_value="default"
-              controlled
-              on_change="set_preset"
+              phx-click="set_preset"
             />
           </.stack>
         </.card>

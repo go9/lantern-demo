@@ -5,7 +5,6 @@ defmodule LanternDemoWeb.App.Pages.Dashboard do
 
   alias DemoApp.Store
   alias LanternDemoWeb.App.Helpers
-  alias LanternUI.Charts
 
   @throughput [3, 5, 2, 6, 4, 7, 5, 3, 8, 6, 9, 7, 5, 8]
 
@@ -16,15 +15,15 @@ defmodule LanternDemoWeb.App.Pages.Dashboard do
 
     today = Date.utc_today()
 
-    series =
+    points =
       for {v, i} <- Enum.with_index(@throughput) do
-        %{date: Date.add(today, i - 13), value: v}
+        %{x: Date.add(today, i - 13), y: v}
       end
 
     Phoenix.Component.assign(socket,
       dash_tickets: tickets,
       dash_projects: Enum.map(projects, &project_progress(&1, tickets)),
-      dash_series: series,
+      dash_series: [%{label: "Done", points: points}],
       activity_filter: Map.get(socket.assigns, :activity_filter, "all")
     )
   end
@@ -83,31 +82,31 @@ defmodule LanternDemoWeb.App.Pages.Dashboard do
           label="Open tickets"
           value={@counts.todo + @counts.in_progress}
           subtitle={"#{@counts.urgent} urgent"}
-          href="/app/tickets"
+          navigate="/app/tickets"
         />
         <:stat
           label="In progress"
           value={@counts.in_progress}
           subtitle="being worked on"
-          href="/app/tickets?filters[0][field]=status&filters[0][value]=in_progress"
+          navigate="/app/tickets?filters[0][field]=status&filters[0][value]=in_progress"
         />
         <:stat
           label="Done"
           value={@counts.done}
           subtitle="all time"
-          href="/app/tickets?filters[0][field]=status&filters[0][value]=done"
+          navigate="/app/tickets?filters[0][field]=status&filters[0][value]=done"
         />
-        <:stat label="Team" value={length(@members)} subtitle="members" href="/app/team" />
+        <:stat label="Team" value={length(@members)} subtitle="members" navigate="/app/team" />
       </.stat_grid>
 
       <.card_grid min="24rem">
         <.card title="Throughput" description="Tickets closed per day, last 14 days">
-          <Charts.area_chart id="dash-throughput" series={@dash_series} height={200} />
+          <.time_series_chart id="dash-throughput" type="area" series={@dash_series} height={200} aria_label="Tickets done per day" />
         </.card>
         <.card title="Projects" description="Done out of total tickets">
           <.stack gap="md">
             <div :for={p <- @dash_projects} class="acme-project-line">
-              <.progress shape="ring" completed={p.completed} scope={p.scope} size="sm" label={p.name} />
+              <.progress shape="ring" value={p.completed} max={p.scope} size="sm" label={p.name} />
               <.link patch={"/app/projects/#{p.id}"} class="acme-link">{p.name} <span class="acme-muted">{p.completed}/{p.scope} done</span></.link>
               <span class="acme-muted">{p.summary}</span>
             </div>

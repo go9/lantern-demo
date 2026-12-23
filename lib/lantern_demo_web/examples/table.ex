@@ -45,32 +45,82 @@ defmodule LanternDemoWeb.Examples.Table do
   </.table>
   """
 
-  example :numbers, "Numbers", "Line up numbers on the right with a class of your own.", ~S"""
-  <.table>
-    <.table_head>
-      <:col>Plan</:col>
-      <:col class="number">Seats</:col>
-      <:col class="number">Per month</:col>
-    </.table_head>
-    <.table_body>
-      <.table_row :for={
-        {plan, seats, price} <- [
-          {"Free", 3, "$0"},
-          {"Team", 20, "$240"},
-          {"Business", 150, "$2,100"}
-        ]
-      }>
-        <:cell>{plan}</:cell>
-        <:cell class="number">{seats}</:cell>
-        <:cell class="number">{price}</:cell>
-      </.table_row>
-    </.table_body>
-  </.table>
-  """
+  example :numbers,
+          "Numbers",
+          "Numeric lines them up on the right, so people can compare them.",
+          ~S"""
+          <.table>
+            <.table_head>
+              <:col>Plan</:col>
+              <:col numeric>Seats</:col>
+              <:col numeric>Per month</:col>
+            </.table_head>
+            <.table_body>
+              <.table_row :for={
+                {plan, seats, price} <- [
+                  {"Free", 3, "$0"},
+                  {"Team", 20, "$240"},
+                  {"Business", 150, "$2,100"}
+                ]
+              }>
+                <:cell>{plan}</:cell>
+                <:cell numeric>{seats}</:cell>
+                <:cell numeric>{price}</:cell>
+              </.table_row>
+            </.table_body>
+          </.table>
+          """
+
+  example :placeholder,
+          "Add a row",
+          "The last row is a button that adds one, or a link to the page that does.",
+          ~S"""
+          <.table>
+            <.table_head>
+              <:col>Guest</:col>
+              <:col>Table</:col>
+            </.table_head>
+            <.table_body>
+              <.table_row :for={{guest, i} <- Enum.with_index(@guests, 1)}>
+                <:cell>{guest}</:cell>
+                <:cell>{i}</:cell>
+              </.table_row>
+              <.table_placeholder_row colspan={2} label="Add guest" phx-click="add-guest" />
+            </.table_body>
+          </.table>
+          """
+
+  example :wide,
+          "Many columns",
+          "The table scrolls in its own box, and the edge that hides columns fades out. As a region with a tab stop, the arrow keys scroll it.",
+          ~S"""
+          <.table tabindex="0" role="region" aria-label="Temperatures">
+            <.table_head>
+              <:col :for={day <- ~w(City Mon Tue Wed Thu Fri Sat Sun Average)} numeric={day != "City"}>
+                {day}
+              </:col>
+            </.table_head>
+            <.table_body>
+              <.table_row :for={
+                {city, first} <- [{"San Francisco", 14}, {"Copenhagen", 3}, {"Buenos Aires", 27}]
+              }>
+                <:cell>{city}</:cell>
+                <:cell :for={day <- 0..7} numeric>{first + rem(day * 5, 7)}°</:cell>
+              </.table_row>
+            </.table_body>
+          </.table>
+          """
+
+  @accessibility [
+    "It is a real table with column headers, so a screen reader says the column with each cell.",
+    "Give a column without a title hidden text, as in “Marked row”.",
+    "Color alone does not mark a row for everyone. Say it in a cell too."
+  ]
 
   def init(socket) do
     assign(socket,
       region: "Paris",
+      guests: ["Aiko Mori", "Dan Weiss"],
       services: [
         {"web", "4f1c2ab", "info", "Deploying"},
         {"api", "9be0d13", "success", "Live"},
@@ -81,4 +131,7 @@ defmodule LanternDemoWeb.Examples.Table do
 
   def handle_event("region", %{"name" => name}, socket),
     do: {:noreply, assign(socket, region: name)}
+
+  def handle_event("add-guest", _params, socket),
+    do: {:noreply, update(socket, :guests, &(&1 ++ ["Guest #{length(&1) + 1}"]))}
 end

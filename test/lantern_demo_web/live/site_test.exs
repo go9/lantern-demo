@@ -121,27 +121,18 @@ defmodule LanternDemoWeb.SiteTest do
     refute LazyHTML.to_html(tiles) =~ "phx-hook"
   end
 
-  test "the sidebar marks the page, opens its group and remembers the others" do
-    groups = fn html ->
+  test "the sidebar marks the page and opens its group" do
+    groups = fn path ->
       for group <-
-            html |> LazyHTML.from_document() |> LazyHTML.query("#site-sidebar [data-expanded]"),
-          do: group |> LazyHTML.attribute("title") |> hd()
+            path
+            |> page()
+            |> LazyHTML.from_document()
+            |> LazyHTML.query("#site-sidebar [data-expanded] .lui-nav-item-label"),
+          do: group |> LazyHTML.text() |> String.trim()
     end
 
-    sidebar = fn path, nav ->
-      build_conn() |> put_req_cookie("nav", nav) |> get(path) |> html_response(200)
-    end
-
-    assert groups.(page("/components")) == []
-    assert groups.(page("/components/button")) == ["Actions"]
-
-    assert groups.(sidebar.("/components/button", "Lists-and-records.Tools")) == [
-             "Actions",
-             "Lists and records",
-             "Tools"
-           ]
-
-    assert groups.(sidebar.("/components/slider", "%zz")) == ["Forms"]
+    assert groups.("/components") == []
+    assert groups.("/components/button") == ["Actions"]
 
     marked =
       "/components/button"

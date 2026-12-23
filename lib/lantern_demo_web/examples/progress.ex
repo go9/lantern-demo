@@ -27,12 +27,12 @@ defmodule LanternDemoWeb.Examples.Progress do
   """
 
   example :unknown, "Unknown length", "When you cannot say how long it takes.", ~S"""
-  <.progress indeterminate label="Connecting" />
+  <.progress label="Connecting" />
   """
 
   example :quota, "Quota", "Change the color before the limit is reached.", ~S"""
   <div class="caption">Storage <span>82 of 100 GB</span></div>
-  <.progress label="Storage" value={82} color="warning" size="sm" />
+  <.progress label="Storage" value={82} max={100} color="warning" size="sm" />
   """
 
   def init(socket), do: assign(socket, done: 40)

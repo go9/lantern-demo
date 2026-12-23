@@ -118,7 +118,7 @@ defmodule LanternDemoWeb.App.Shell do
         </.nav_group>
       </:sidebar>
       <:sidebar_footer>
-        <.nav_link label="Sign out" icon="arrow-right" href="#" phx-click="sign_out" />
+        <.nav_link label="Sign out" icon="arrow-right" phx-click="sign_out" />
       </:sidebar_footer>
 
       <Theme.theme preset={@appearance.preset} id="acme-theme" />

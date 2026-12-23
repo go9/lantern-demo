@@ -235,7 +235,6 @@ defmodule LanternDemoWeb.App.Pages.Ticket do
                   id="ticket-status"
                   name="status"
                   label="Status"
-                  controlled
                   on_change="set_field"
                   value={Atom.to_string(@ticket.status)}
                   options={Helpers.status_options()}
@@ -244,7 +243,6 @@ defmodule LanternDemoWeb.App.Pages.Ticket do
                   id="ticket-priority"
                   name="priority"
                   label="Priority"
-                  controlled
                   on_change="set_field"
                   value={Atom.to_string(@ticket.priority)}
                   options={Helpers.priority_options()}
@@ -253,7 +251,6 @@ defmodule LanternDemoWeb.App.Pages.Ticket do
                   id="ticket-assignee"
                   name="assignee"
                   label="Assignee"
-                  controlled
                   on_change="set_field"
                   value={@ticket.assignee}
                   options={Helpers.member_options(@members)}

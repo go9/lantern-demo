@@ -16,7 +16,7 @@ defmodule LanternDemoWeb.Examples.Badge do
           ~S"""
           <.badge variant="soft" color="accent">Soft</.badge>
           <.badge variant="solid" color="accent">Solid</.badge>
-          <.badge variant="outline">Outline</.badge>
+          <.badge variant="outline" color="accent">Outline</.badge>
           """
 
   example :count, "Count", "Next to a word, in a button or a tab.", ~S"""
