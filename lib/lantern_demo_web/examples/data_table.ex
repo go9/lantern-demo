@@ -10,6 +10,7 @@ defmodule LanternDemoWeb.Examples.DataTable do
                id: 1048 - i,
                customer: Enum.at(@people, rem(i * 5, 8)),
                status: Enum.at(~w(paid shipped refunded), rem(i * 7, 3)),
+               placed: Date.add(~D[2026-12-01], -i),
                total: rem(i * 137, 400) + 12
              }
            end)
@@ -27,11 +28,13 @@ defmodule LanternDemoWeb.Examples.DataTable do
             search_placeholder="Search customers…"
           >
             <:filter field={:status} label="Status" options={~w(paid shipped refunded)} />
+            <:filter field={:placed} label="Placed" type={:date_range} />
             <:col :let={order} label="Order" field={:id} sortable>#{order.id}</:col>
             <:col :let={order} label="Customer" field={:customer} sortable>{order.customer}</:col>
             <:col :let={order} label="Status" field={:status}>
               <.badge>{order.status}</.badge>
             </:col>
+            <:col :let={order} label="Placed">{order.placed}</:col>
             <:col :let={order} label="Total" field={:total} sortable numeric>${order.total}</:col>
             <:empty>No order matches.</:empty>
           </.data_table>
@@ -39,7 +42,7 @@ defmodule LanternDemoWeb.Examples.DataTable do
 
   example :select,
           "Select and act",
-          "A bulk action adds the checkboxes, and shows up when something is selected. The server keeps the selection.",
+          "A bulk action adds the checkboxes, and shows up when something is selected. Shift-click selects every row in between. The server keeps the selection.",
           ~S"""
           <.data_table
             id="invites"
@@ -138,6 +141,7 @@ defmodule LanternDemoWeb.Examples.DataTable do
 
   @accessibility [
     "It is a real table. A sorted header says so, and hidden text names the column of row actions.",
+    "The first cell names the checkbox of its row.",
     "Give every row_menu a label that says which row it is.",
     "A row with row_navigate is one real link, named by its first cell."
   ]
@@ -170,8 +174,8 @@ defmodule LanternDemoWeb.Examples.DataTable do
 
   def params(params, socket) do
     filters =
-      for {_, %{"field" => field, "value" => value}} <- params["filters"] || %{},
-          do: {field, value}
+      for {_, %{"field" => field, "value" => value} = filter} <- params["filters"] || %{},
+          do: {field, filter["op"], value}
 
     order_by = Enum.find(~w(id customer total), "id", &(&1 in List.wrap(params["order_by"])))
     direction = if params["order_directions"] == ["asc"], do: "asc", else: "desc"
@@ -207,10 +211,19 @@ defmodule LanternDemoWeb.Examples.DataTable do
     %{id: id, page: page, from: from}
   end
 
-  defp match(order, {"customer", name}),
+  defp match(order, {"customer", _, name}),
     do: String.contains?(String.downcase(order.customer), String.downcase(name))
 
-  defp match(order, {"status", status}), do: status in ["", order.status]
+  defp match(order, {"status", _, status}), do: status in ["", order.status]
+
+  defp match(order, {"placed", op, text}) do
+    case {op, Date.from_iso8601(text)} do
+      {">=", {:ok, date}} -> not Date.before?(order.placed, date)
+      {"<=", {:ok, date}} -> not Date.after?(order.placed, date)
+      _ -> true
+    end
+  end
+
   defp match(_order, _filter), do: true
 
   defp number(text, default) do
@@ -220,9 +233,12 @@ defmodule LanternDemoWeb.Examples.DataTable do
     end
   end
 
-  def handle_event("toggle_select", %{"id" => id}, socket) do
-    id = String.to_integer(id)
-    {:noreply, update(socket, :selected, &MapSet.symmetric_difference(&1, MapSet.new([id])))}
+  # After a Shift-click `ids` has the whole range, and all of it follows the clicked row.
+  def handle_event("toggle_select", %{"id" => id} = params, socket) do
+    ids = MapSet.new(params["ids"] || [id], &String.to_integer/1)
+    on? = String.to_integer(id) not in socket.assigns.selected
+    change = if on?, do: &MapSet.union/2, else: &MapSet.difference/2
+    {:noreply, update(socket, :selected, &change.(&1, ids))}
   end
 
   def handle_event("select_all_page", _params, %{assigns: assigns} = socket) do
