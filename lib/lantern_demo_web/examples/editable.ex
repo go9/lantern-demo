@@ -9,7 +9,7 @@ defmodule LanternDemoWeb.Examples.Editable do
           <.editable
             id="edit-title"
             tag="h3"
-            style="font-size: 1.5rem; font-weight: 600"
+            class="demo-title"
             value={@title}
             label="Title"
             on_save="rename"

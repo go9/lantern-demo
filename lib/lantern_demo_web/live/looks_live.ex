@@ -200,13 +200,9 @@ defmodule LanternDemoWeb.LooksLive do
 
     ~H"""
     <.stack>
-      <.index_toolbar>
-        <:search>
-          <form id="search" phx-change="search" phx-submit="search" role="search">
-            <.input size="sm" name="query" value={@query} aria-label="Search projects" placeholder="Search projects" />
-          </form>
-        </:search>
-      </.index_toolbar>
+      <form id="search" phx-change="search" phx-submit="search" role="search" style="max-width: 14rem">
+        <.input size="sm" name="query" value={@query} aria-label="Search projects" placeholder="Search projects" />
+      </form>
       <.empty_state :if={@projects == []} title="No project has that name" />
       <.table :if={@projects != []}>
         <.table_head>

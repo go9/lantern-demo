@@ -155,13 +155,16 @@ defmodule LanternDemoWeb.App.Shell do
 
   defp action(%{action: %{kind: :panel_toggle}} = assigns) do
     ~H"""
-    <.side_panel_toggle
-      id="ticket-panel-toggle"
-      panel_id="ticket-panel"
-      panel_key="acme-ticket"
-      open={@action.open}
-      kbd="]"
-    />
+    <.button
+      size="icon-sm"
+      variant="outline"
+      label={@action.label}
+      pressed={@action.open}
+      aria-controls="ticket-panel"
+      phx-click={@action.event}
+    >
+      <.icon name="view-columns" />
+    </.button>
     """
   end
 
