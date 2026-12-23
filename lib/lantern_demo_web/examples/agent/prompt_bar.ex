@@ -12,6 +12,8 @@ defmodule LanternDemoWeb.Examples.Agent.PromptBar do
     %{id: "sorbet-mini", name: "Sorbet Mini", tag: "Cheap", maker: "Dolce"}
   ]
 
+  @flavors ~w(Pistachio Peach Mint Mango Vanilla Coffee)
+
   example :bar, "Rounded", "Type @ for sources and / for commands, or use the plus.", ~S"""
   <div style="max-width: 26.25rem; margin-inline: auto">
     <.prompt_bar
@@ -86,17 +88,36 @@ defmodule LanternDemoWeb.Examples.Agent.PromptBar do
   </.prompt_bar>
   """
 
-  example :files, "Files", "Pick, drop or paste them. A long paste becomes a file.", ~S"""
-  <.prompt_bar
-    id="files"
-    placeholder="Drop a picture here"
-    on_send="send_files"
-    on_change="typed"
-    upload={@uploads.files}
-    on_remove="remove_file"
-    paste_as_file={500}
-  />
-  """
+  example :files,
+          "Files",
+          "Pick, drop or paste them. A long paste becomes a file. A search can stand in the bar.",
+          ~S"""
+          <.prompt_bar
+            id="files"
+            placeholder="Drop a picture here"
+            on_send="send_files"
+            on_change="typed"
+            upload={@uploads.files}
+            on_remove="remove_file"
+            paste_as_file={500}
+          >
+            <:tools>
+              <.popover id="files-flavor">
+                <.button type="button" size="sm" variant="ghost">{@flavor || "Flavor"}</.button>
+                <:content>
+                  <.search
+                    id="files-search"
+                    placeholder="Search flavors"
+                    on_search="find_flavor"
+                    on_select="take_flavor"
+                  >
+                    <:result :for={flavor <- @flavors} value={flavor}>{flavor}</:result>
+                  </.search>
+                </:content>
+              </.popover>
+            </:tools>
+          </.prompt_bar>
+          """
 
   example :large, "Large", "For an empty page, with a second way to send.", ~S"""
   <.prompt_bar id="large" size="lg" placeholder="What should we churn next?" on_send="send" ready={@order}>
@@ -158,7 +179,9 @@ defmodule LanternDemoWeb.Examples.Agent.PromptBar do
       level: "medium",
       order: true,
       error: nil,
-      chat: "orders"
+      chat: "orders",
+      flavor: nil,
+      flavors: Enum.take(@flavors, 3)
     )
     |> allow_upload(:pictures, accept: :any, max_entries: 3, auto_upload: true)
     |> allow_upload(:files,
@@ -176,6 +199,14 @@ defmodule LanternDemoWeb.Examples.Agent.PromptBar do
     consume_uploaded_entries(socket, :pictures, fn _, _ -> {:ok, nil} end)
     {:noreply, play(socket, :bar, [{0, value: nil, streaming: true}, {2400, streaming: false}])}
   end
+
+  def handle_event("find_flavor", %{"query" => query}, socket) do
+    found = Enum.filter(@flavors, &(String.downcase(&1) =~ String.downcase(query)))
+    {:noreply, assign(socket, flavors: Enum.take(found, 3))}
+  end
+
+  def handle_event("take_flavor", %{"value" => flavor}, socket),
+    do: {:noreply, assign(socket, flavor: flavor)}
 
   def handle_event("chat", %{"tab" => chat}, socket), do: {:noreply, assign(socket, chat: chat)}
   def handle_event("stop", _params, socket), do: change(socket, :bar, streaming: false)
