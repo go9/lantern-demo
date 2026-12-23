@@ -53,7 +53,7 @@
         id="orders-refund-open"
         aria-disabled={@order.status == :refunded && "true"}
         data-disabled={@order.status == :refunded}
-        phx-click={@order.status != :refunded && LanternUI.open_dialog("orders-refund")}
+        phx-click={@order.status != :refunded && LanternUI.open("orders-refund")}
       >
         Refund
       </.button>
@@ -64,7 +64,7 @@
     <:title>Refund order #{@order.id}?</:title>
     <:description>{@order.customer} gets {money(@order.total)} back. This cannot be undone.</:description>
     <:cancel>
-      <.button phx-click={LanternUI.close_dialog("orders-refund")}>Keep the order</.button>
+      <.button phx-click={LanternUI.close("orders-refund")}>Keep the order</.button>
     </:cancel>
     <:action>
       <.button variant="solid" color="danger" phx-click="refund" phx-target={@myself}>Refund</.button>

@@ -105,7 +105,7 @@ defmodule LanternDemoWeb.Examples.Settings do
             </.danger_zone_item>
             <.danger_zone_item title="Delete the project" description="Its tickets are gone for good.">
               <:action>
-                <.button variant="solid" color="danger" phx-click={LanternUI.open_dialog("delete-project")}>Delete</.button>
+                <.button variant="solid" color="danger" phx-click={LanternUI.open("delete-project")}>Delete</.button>
               </:action>
             </.danger_zone_item>
           </.danger_zone>
@@ -113,7 +113,7 @@ defmodule LanternDemoWeb.Examples.Settings do
             <:title>Delete Website?</:title>
             <:description>Its 12 tickets are deleted too.</:description>
             <:cancel>
-              <.button phx-click={LanternUI.close_dialog("delete-project")}>Keep it</.button>
+              <.button phx-click={LanternUI.close("delete-project")}>Keep it</.button>
             </:cancel>
             <:action><.button variant="solid" color="danger" phx-click="delete">Delete</.button></:action>
           </.alert_dialog>
@@ -180,7 +180,7 @@ defmodule LanternDemoWeb.Examples.Settings do
     do:
       {:noreply,
        socket
-       |> LanternUI.close_dialog("delete-project")
+       |> LanternUI.close("delete-project")
        |> LanternUI.send_toast(:info, "This is where the project goes away.")}
 
   defp check("public", "true"), do: {:error, "Not saved. Add a domain first."}

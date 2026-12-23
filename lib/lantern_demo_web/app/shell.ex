@@ -49,7 +49,7 @@ defmodule LanternDemoWeb.App.Shell do
           type="button"
           class="acme-search-btn"
           aria-label="Search"
-          phx-click={LanternUI.open_dialog("acme-palette")}
+          phx-click={LanternUI.open("acme-palette")}
         >
           <.icon name="magnifying-glass" /> <span class="acme-search-label">Search</span>
           <kbd class="acme-kbd">⌘K</kbd>

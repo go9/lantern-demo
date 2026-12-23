@@ -3,7 +3,7 @@ defmodule LanternDemoWeb.Examples.Sheet do
   use LanternDemoWeb.Site.Example, stage: "row"
 
   example :filters, "Filters", "The page stays in view while people change it.", ~S"""
-  <.button phx-click={LanternUI.open_dialog("filters")}><.icon name="funnel" /> Filters</.button>
+  <.button phx-click={LanternUI.open("filters")}><.icon name="funnel" /> Filters</.button>
   <span>{if @show == [], do: "Nothing shown", else: "Shows " <> Enum.join(@show, " and ")}</span>
   <.sheet id="filters" title="Filters">
     <form id="filters-form" phx-change="filter">
@@ -17,7 +17,7 @@ defmodule LanternDemoWeb.Examples.Sheet do
         />
       </.stack>
     </form>
-    <:footer><.button phx-click={LanternUI.close_dialog("filters")}>Done</.button></:footer>
+    <:footer><.button phx-click={LanternUI.close("filters")}>Done</.button></:footer>
   </.sheet>
   """
 
@@ -58,7 +58,7 @@ defmodule LanternDemoWeb.Examples.Sheet do
           """
 
   example :sides, "Other sides", "Left for navigation, bottom for actions on a phone.", ~S"""
-  <.button :for={side <- ~w(left top bottom)} phx-click={LanternUI.open_dialog("sheet-#{side}")}>{side}</.button>
+  <.button :for={side <- ~w(left top bottom)} phx-click={LanternUI.open("sheet-#{side}")}>{side}</.button>
   <.sheet
     :for={side <- ~w(left top bottom)}
     id={"sheet-#{side}"}
@@ -80,7 +80,7 @@ defmodule LanternDemoWeb.Examples.Sheet do
     do: {:noreply, assign(socket, show: Enum.filter(~w(open closed), &(params[&1] == "true")))}
 
   def handle_event("service", %{"name" => name}, socket),
-    do: {:noreply, socket |> assign(service: name) |> LanternUI.open_dialog("service")}
+    do: {:noreply, socket |> assign(service: name) |> LanternUI.open("service")}
 
   def handle_event("ticket", %{"id" => id}, socket), do: {:noreply, assign(socket, ticket: id)}
   def handle_event("close-ticket", _params, socket), do: {:noreply, assign(socket, ticket: nil)}

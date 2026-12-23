@@ -77,7 +77,7 @@ defmodule LanternDemoWeb.Examples.Orders do
   def handle_event("ship", _params, socket), do: {:noreply, put_status(socket, :shipped)}
 
   def handle_event("refund", _params, socket),
-    do: {:noreply, socket |> put_status(:refunded) |> LanternUI.close_dialog("orders-refund")}
+    do: {:noreply, socket |> put_status(:refunded) |> LanternUI.close("orders-refund")}
 
   defp put_status(%{assigns: %{order: %{id: id}}} = socket, status) do
     socket

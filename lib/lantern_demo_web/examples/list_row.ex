@@ -48,14 +48,22 @@ defmodule LanternDemoWeb.Examples.ListRow do
 
   example :frame,
           "A list in a frame",
-          "With a button in a row, a row that opens, and the rest behind one line.",
+          "A row that opens can have a link and a button too. The rest is behind one line.",
           ~S"""
           <.list_rows label="Servers">
             <.list_row title="web-1" subtitle="Frankfurt">
               <:trailing><.status_dot color="success">Running</.status_dot></:trailing>
             </.list_row>
-            <.list_row title="web-2" subtitle="Oslo">
+            <.list_row
+              id="web-2"
+              title="web-2"
+              subtitle="Oslo"
+              patch="/components/list-row?server=web-2"
+            >
               <:trailing><.status_dot color="danger">Down</.status_dot></:trailing>
+              <:action>
+                <.button size="xs" variant="ghost" phx-click={LanternUI.open("restart")}>Restart</.button>
+              </:action>
               <:content>The disk is full since 9:40. It restarts by itself when there is room.</:content>
             </.list_row>
             <.show_more label="Show 1 more" less_label="Show less">
@@ -64,6 +72,7 @@ defmodule LanternDemoWeb.Examples.ListRow do
               </.list_row>
             </.show_more>
           </.list_rows>
+          <.modal id="restart" title="Restart web-2?" size="sm">It takes about a minute.</.modal>
           """
 
   example :choose,

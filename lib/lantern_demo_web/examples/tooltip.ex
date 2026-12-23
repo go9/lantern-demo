@@ -33,7 +33,7 @@ defmodule LanternDemoWeb.Examples.Tooltip do
 
   example :content, "With a shortcut", "Use the content slot for more than text.", ~S"""
   <.tooltip id="search-hint">
-    <.button phx-click={LanternUI.open_dialog("search")}>Search</.button>
+    <.button phx-click={LanternUI.open("search")}>Search</.button>
     <:content>Search <.kbd keys={[:command, "K"]} size="xs" /></:content>
   </.tooltip>
   """

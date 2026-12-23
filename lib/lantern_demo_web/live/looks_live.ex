@@ -129,7 +129,7 @@ defmodule LanternDemoWeb.LooksLive do
             <.dropdown_separator />
             <.dropdown_button data-theme-toggle>Light or dark</.dropdown_button>
           </.dropdown>
-          <.button variant="solid" size="sm" phx-click={LanternUI.open_dialog("new-project")}>
+          <.button variant="solid" size="sm" phx-click={LanternUI.open("new-project")}>
             <.icon name="plus" /> New
           </.button>
         </:actions>
@@ -153,13 +153,13 @@ defmodule LanternDemoWeb.LooksLive do
       </.app_shell>
 
       <.modal id="new-project" title="New project">
-        <form phx-submit={LanternUI.close_dialog("new-project")}>
+        <form phx-submit={LanternUI.close("new-project")}>
           <.stack>
             <.input name="name" value="" label="Name" placeholder="Website" />
             <.select name="owner" value="Priya Shah" label="Owner" options={owners()} />
             <.checkbox name="private" label="Only people I invite can see it" checked />
             <.form_actions>
-              <.button variant="outline" phx-click={LanternUI.close_dialog("new-project")}>Cancel</.button>
+              <.button variant="outline" phx-click={LanternUI.close("new-project")}>Cancel</.button>
               <.button variant="solid" type="submit">Create project</.button>
             </.form_actions>
           </.stack>

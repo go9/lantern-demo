@@ -7,14 +7,14 @@ defmodule LanternDemoWeb.Examples.Modal do
           "The server checks the name and closes the window when it is saved.",
           ~S"""
           <span>Project: <strong>{@name}</strong></span>
-          <.button phx-click={LanternUI.open_dialog("rename")}>Rename</.button>
+          <.button phx-click={LanternUI.open("rename")}>Rename</.button>
 
           <.modal id="rename" title="Rename the project">
             <form id="rename-form" phx-submit="rename">
               <.stack>
                 <.input id="new-name" name="name" label="New name" value={@name} errors={@errors} />
                 <div class="row end">
-                  <.button phx-click={LanternUI.close_dialog("rename")}>Cancel</.button>
+                  <.button phx-click={LanternUI.close("rename")}>Cancel</.button>
                   <.button type="submit" variant="solid">Rename</.button>
                 </div>
               </.stack>
@@ -23,7 +23,7 @@ defmodule LanternDemoWeb.Examples.Modal do
           """
 
   example :top, "At the top", "For content that changes height, such as search results.", ~S"""
-  <.button phx-click={LanternUI.open_dialog("whats-new")}>What is new</.button>
+  <.button phx-click={LanternUI.open("whats-new")}>What is new</.button>
   <.modal id="whats-new" title="New this week" placement="top">
     <ul>
       <li>Export orders to CSV</li>
@@ -36,10 +36,10 @@ defmodule LanternDemoWeb.Examples.Modal do
           "Must be answered",
           "Escape and a click outside do nothing. Use it rarely.",
           ~S"""
-          <.button phx-click={LanternUI.open_dialog("terms")}>Open</.button>
+          <.button phx-click={LanternUI.open("terms")}>Open</.button>
           <.modal id="terms" title="The terms have changed" prevent_closing>
             <div class="row end">
-              <.button variant="solid" phx-click={JS.push("accept") |> LanternUI.close_dialog("terms")}>Accept</.button>
+              <.button variant="solid" phx-click={JS.push("accept") |> LanternUI.close("terms")}>Accept</.button>
             </div>
           </.modal>
           """
@@ -48,14 +48,14 @@ defmodule LanternDemoWeb.Examples.Modal do
           "Buttons that stay",
           "The content scrolls, the buttons do not. On a phone the main one is on top.",
           ~S"""
-          <.button phx-click={LanternUI.open_dialog("invite")}>Invite people</.button>
+          <.button phx-click={LanternUI.open("invite")}>Invite people</.button>
           <.modal id="invite" title="Invite people" size="lg">
             <:description>They get an email with a link that works for a week.</:description>
-            <form id="invite-form" phx-submit={LanternUI.close_dialog("invite")}>
+            <form id="invite-form" phx-submit={LanternUI.close("invite")}>
               <.input id="invite-email" type="email" name="email" value="" label="Email" />
             </form>
             <:footer>
-              <.button phx-click={LanternUI.close_dialog("invite")}>Cancel</.button>
+              <.button phx-click={LanternUI.close("invite")}>Cancel</.button>
               <.button variant="solid" form="invite-form">Invite</.button>
             </:footer>
           </.modal>
@@ -74,7 +74,7 @@ defmodule LanternDemoWeb.Examples.Modal do
         {:noreply, assign(socket, errors: ["can't be blank"])}
 
       name ->
-        {:noreply, socket |> assign(name: name, errors: []) |> LanternUI.close_dialog("rename")}
+        {:noreply, socket |> assign(name: name, errors: []) |> LanternUI.close("rename")}
     end
   end
 end
