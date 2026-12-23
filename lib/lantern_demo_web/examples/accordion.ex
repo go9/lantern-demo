@@ -30,16 +30,16 @@ defmodule LanternDemoWeb.Examples.Accordion do
 
   example :server,
           "The server opens the next one",
-          "With controlled, the list in value decides what is open.",
+          "Give value. People still open and close sections, and your next change wins.",
           ~S"""
-          <.accordion id="checkout" controlled value={@open} on_change="toggle">
-            <.accordion_item id="checkout-address">
+          <.accordion id="checkout" value={@open} on_change="toggle">
+            <.accordion_item id="checkout-address" expanded={"checkout-address" in @open}>
               <:header>1. Address</:header>
               <:panel>
                 <.button size="sm" phx-click="step" phx-value-section="payment">Use this address</.button>
               </:panel>
             </.accordion_item>
-            <.accordion_item id="checkout-payment">
+            <.accordion_item id="checkout-payment" expanded={"checkout-payment" in @open}>
               <:header>2. Payment</:header>
               <:panel>
                 <.button size="sm" phx-click="step" phx-value-section="address">Back to the address</.button>
@@ -51,7 +51,9 @@ defmodule LanternDemoWeb.Examples.Accordion do
   @keyboard [
     {["Enter"], "Open or close the section."},
     {["↓"], "Go to the next heading."},
-    {["Home"], "Go to the first heading."}
+    {["↑"], "Go to the previous heading."},
+    {["Home"], "Go to the first heading."},
+    {["End"], "Go to the last heading."}
   ]
 
   def init(socket), do: assign(socket, open: ["checkout-address"])

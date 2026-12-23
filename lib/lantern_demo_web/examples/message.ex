@@ -10,12 +10,20 @@ defmodule LanternDemoWeb.Examples.Message do
       The export works again. Can you check?
       <:footer>17:52</:footer>
     </.message>
-    <.message align="end" tone="primary">
+    <.message align="end" color="primary">
       <:header>You</:header>
       Just tried it, all good. Thanks!
       <:footer>17:53</:footer>
     </.message>
   </.stack>
+  """
+
+  example :quote, "Replying to something", "Quote what is being answered above the reply.", ~S"""
+  <.message align="end" color="primary">
+    <:header>You</:header>
+    <:quote>The export stops at 500 rows.</:quote>
+    Fixed in version 2.4. It is described at <a href="#">the release notes</a>.
+  </.message>
   """
 
   example :content, "More than text", "A message can hold other components.", ~S"""
@@ -36,7 +44,7 @@ defmodule LanternDemoWeb.Examples.Message do
   example :plain, "Without extras", "Leave the name out when it is clear who is talking.", ~S"""
   <.stack gap="sm">
     <.message>Is anyone there?</.message>
-    <.message align="end" tone="primary">Yes, how can I help?</.message>
+    <.message align="end" color="primary">Yes, how can I help?</.message>
   </.stack>
   """
 

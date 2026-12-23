@@ -23,6 +23,9 @@ defmodule LanternDemoWeb.Examples.AppShell do
                 />
               </.nav_group>
             </:sidebar>
+            <:sidebar_footer>
+              <.nav_link label="Sign out" icon="arrow-right" phx-click="sign-out" />
+            </:sidebar_footer>
             <h2>{@page}</h2>
           </.app_shell>
           """

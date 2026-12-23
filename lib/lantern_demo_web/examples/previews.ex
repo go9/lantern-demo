@@ -42,9 +42,19 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
+  def preview(%{of: "menubar"} = assigns) do
+    ~H"""
+    <.menubar id="p-menubar" label="Document">
+      <.menubar_menu :for={menu <- ~w(File Edit View)} id={"p-menubar-#{menu}"} label={menu}>
+        <.menu_item>Undo</.menu_item>
+      </.menubar_menu>
+    </.menubar>
+    """
+  end
+
   def preview(%{of: "dropdown"} = assigns) do
     ~H"""
-    <.dropdown id="p-dropdown" label="Actions" open>
+    <.dropdown id="p-dropdown" label="Actions">
       <.dropdown_button>Rename</.dropdown_button>
       <.dropdown_button>Duplicate</.dropdown_button>
       <.dropdown_separator />
@@ -68,7 +78,7 @@ defmodule LanternDemoWeb.Examples.Previews do
   def preview(%{of: "kbd"} = assigns) do
     ~H"""
     <div class="row">
-      <.kbd keys={[:command, "K"]} /><.kbd keys={["Shift", "Enter"]} /><.kbd keys="Esc" />
+      <.kbd keys={[:command, "K"]} /><.kbd keys={[:shift, :enter]} /><.kbd keys="Esc" />
     </div>
     """
   end
@@ -160,7 +170,7 @@ defmodule LanternDemoWeb.Examples.Previews do
 
   def preview(%{of: "datetime-field"} = assigns) do
     ~H"""
-    <.datetime_field id="p-datetime" mode={:datetime} value="2026-12-24T08:45" />
+    <.datetime_field id="p-datetime" mode="datetime" value="2026-12-24T08:45" />
     """
   end
 
@@ -185,7 +195,7 @@ defmodule LanternDemoWeb.Examples.Previews do
       )
 
     ~H"""
-    <.data_table id="p-data-table" rows={@rows} meta={@meta} path="/" pagination={false} selected_ids={[2]}>
+    <.data_table id="p-data-table" rows={@rows} meta={@meta} path="/" pagination={false} show_checkboxes selected_ids={[2]}>
       <:col :let={row} label="Name" field={:name} sortable>{row.name}</:col>
       <:col :let={row} label="Role" field={:role} sortable>{row.role}</:col>
     </.data_table>
@@ -251,7 +261,7 @@ defmodule LanternDemoWeb.Examples.Previews do
     <div class="board">
       <section :for={{key, title, tickets} <- @board} aria-label={title}>
         <h4>{title}</h4>
-        <.sortable id={"board-#{key}"} key={key} group="board" event="drop" reorder>
+        <.sortable id={"board-#{key}"} key={key} group="board" on_drop="drop" reorder>
           <ul>
             <li
               :for={ticket <- tickets}
@@ -298,7 +308,7 @@ defmodule LanternDemoWeb.Examples.Previews do
     ~H"""
     <.time_series_chart
       id="signups"
-      type={:bar}
+      type="bar"
       height={220}
       aria_label="Sign-ups per day in the last week"
       series={[
@@ -336,12 +346,12 @@ defmodule LanternDemoWeb.Examples.Previews do
   def preview(%{of: "timeline"} = assigns) do
     ~H"""
     <.timeline>
-      <.timeline_item status={:danger} label="Failed" at="10:32" title="Deploy of api stopped" open>
+      <.timeline_item status="danger" label="Failed" at="10:32" title="Deploy of api stopped" open>
         <:detail>The health check did not answer within 30 seconds.</:detail>
       </.timeline_item>
-      <.timeline_item status={:done} label="Done" at="10:34" title="Rolled back to the last version" />
-      <.timeline_item status={:active} label="Now" at="13:41" title="Fix is live, watching errors" />
-      <.timeline_item status={:pending} label="Next" at="Tomorrow" title="Write down what happened" />
+      <.timeline_item status="done" label="Done" at="10:34" title="Rolled back to the last version" />
+      <.timeline_item status="active" label="Now" at="13:41" title="Fix is live, watching errors" />
+      <.timeline_item status="pending" label="Next" at="Tomorrow" title="Write down what happened" />
     </.timeline>
     """
   end
@@ -349,9 +359,9 @@ defmodule LanternDemoWeb.Examples.Previews do
   def preview(%{of: "log-view"} = assigns) do
     ~H"""
     <.log_view label="api">
-      <.log_line at="14:02:07" severity={:info}>GET /orders 200 in 18 ms</.log_line>
-      <.log_line at="14:02:09" severity={:error}>POST /refunds 502 from payments</.log_line>
-      <.log_line at="14:02:11" severity={:warning}>retrying in 2 s</.log_line>
+      <.log_line at="14:02:07" severity="info">GET /orders 200 in 18 ms</.log_line>
+      <.log_line at="14:02:09" severity="error">POST /refunds 502 from payments</.log_line>
+      <.log_line at="14:02:11" severity="warning">retrying in 2 s</.log_line>
     </.log_view>
     """
   end
@@ -380,7 +390,7 @@ defmodule LanternDemoWeb.Examples.Previews do
 
   def preview(%{of: "alert"} = assigns) do
     ~H"""
-    <.alert id="p-alert" color="warning" title="Your card expires this month" hide_close>
+    <.alert id="p-alert" color="warning" title="Your card expires this month">
       Add a new one to keep the Team plan.
     </.alert>
     """
@@ -401,7 +411,7 @@ defmodule LanternDemoWeb.Examples.Previews do
   def preview(%{of: "loading"} = assigns) do
     ~H"""
     <div class="row">
-      <.loading :for={v <- ~w(ring dots-bounce dots-scale)} variant={v} />
+      <.loading :for={v <- ~w(ring dots)} variant={v} />
     </div>
     """
   end
@@ -420,7 +430,7 @@ defmodule LanternDemoWeb.Examples.Previews do
 
   def preview(%{of: "modal"} = assigns) do
     ~H"""
-    <.modal id="p-modal" aria_label="Rename project" open>
+    <.modal id="p-modal" title="Rename the project" open>
       <.stack>
         <.input id="p-modal-name" name="p-modal-name" label="New name" value="Website" />
         <div class="row end"><.button variant="solid">Rename</.button></div>
@@ -462,7 +472,7 @@ defmodule LanternDemoWeb.Examples.Previews do
 
   def preview(%{of: "tooltip"} = assigns) do
     ~H"""
-    <.tooltip id="p-tooltip" value="Copy the invite link" open>
+    <.tooltip id="p-tooltip" value="Copy the invite link">
       <.button>Copy</.button>
     </.tooltip>
     """
@@ -560,7 +570,7 @@ defmodule LanternDemoWeb.Examples.Previews do
         The export works again. Can you check?
         <:footer>17:52</:footer>
       </.message>
-      <.message align="end" tone="primary">
+      <.message align="end" color="primary">
         <:header>You</:header>
         Just tried it, all good. Thanks!
         <:footer>17:53</:footer>
@@ -575,7 +585,7 @@ defmodule LanternDemoWeb.Examples.Previews do
       <.message_scroller_item id="p-scroller-1"><.message>Is the export fixed?</.message></.message_scroller_item>
       <.message_scroller_item id="p-scroller-2"><.message>Yes, since this morning.</.message></.message_scroller_item>
       <.message_scroller_item id="p-scroller-3">
-        <.message align="end" tone="primary">Great, thanks.</.message>
+        <.message align="end" color="primary">Great, thanks.</.message>
       </.message_scroller_item>
     </.message_scroller>
     """

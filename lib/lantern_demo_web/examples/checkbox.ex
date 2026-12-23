@@ -16,21 +16,18 @@ defmodule LanternDemoWeb.Examples.Checkbox do
 
   example :list,
           "Several in a list",
-          "Put them in a fieldset with a legend that asks the question.",
+          "Put them in a form_group with a legend that asks the question.",
           ~S"""
           <form id="days-form" phx-change="days">
-            <fieldset>
-              <legend>Open on</legend>
-              <.stack gap="sm">
-                <.checkbox
-                  :for={day <- ~w(Monday Tuesday Wednesday)}
-                  id={"day-#{day}"}
-                  name={"days[#{day}]"}
-                  label={day}
-                  checked={day in @days}
-                />
-              </.stack>
-            </fieldset>
+            <.form_group legend="Open on">
+              <.checkbox
+                :for={day <- ~w(Monday Tuesday Wednesday)}
+                id={"day-#{day}"}
+                name={"days[#{day}]"}
+                label={day}
+                checked={day in @days}
+              />
+            </.form_group>
           </form>
           <p>{length(@days)} of 3 days</p>
           """
