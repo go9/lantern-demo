@@ -27,31 +27,35 @@ defmodule LanternDemoWeb.Docs.Guides do
       <div class="docs-prose">
         <h2>1. Add the dependency</h2>
         <p>lantern_ui ships from Hex. Add it to <code>mix.exs</code> and run <code>mix deps.get</code>.</p>
-        <.snippet id="inst-deps" code={~S'{:lantern_ui, "~> 0.8"}'} />
+        <.snippet id="inst-deps" code={~S'{:lantern_ui, "~> 0.10"}'} />
         <h2>2. Load the assets</h2>
-        <p>
-          Serve <code>lantern_ui.css</code>, <code>lantern_ui_theme.css</code> and the hooks bundle (plus its
-          <code>zag/</code> and <code>chunks/</code> directories — Zag widgets import them lazily) from <code>priv/static</code>.
-        </p>
+        <p>Import the styles and the hooks bundle from <code>deps/</code>. Your app's own Tailwind and esbuild pick them up.</p>
         <.snippet id="inst-assets" code={~S'''
-        plug Plug.Static, at: "/", from: {:lantern_ui, "priv/static"},
-          only: ~w(lantern_ui.css lantern_ui_theme.css lantern_ui_hooks.js zag chunks)
+        /* assets/css/app.css, after @import "tailwindcss" */
+        @import "../../deps/lantern_ui/priv/static/lantern_ui_theme.css";
+        @import "../../deps/lantern_ui/priv/static/lantern_ui.css";
 
-        # root layout
-        <link rel="stylesheet" href="/lantern_ui_theme.css" />
-        <link rel="stylesheet" href="/lantern_ui.css" />
+        // assets/js/app.js
+        import LanternUIHooks from "../../deps/lantern_ui/priv/static/lantern_ui_hooks.js"
 
-        // app.js
-        import LanternUIHooks from "/lantern_ui_hooks.js"
-        new LiveSocket("/live", Socket, { hooks: { ...LanternUIHooks } })
+        // add ...LanternUIHooks to the hooks your LiveSocket already has
+        hooks: {...colocatedHooks, ...LanternUIHooks},
         '''} />
         <h2>3. Import components and mount the theme</h2>
-        <p>Import what you use, and mount <code>&lt;.theme /&gt;</code> once in the layout to enable dark mode and presets.</p>
+        <p>
+          A new Phoenix app's <code>CoreComponents</code> defines some of the same names, so leave those out in
+          <code>html_helpers</code>. Then mount <code>&lt;.theme /&gt;</code> once in the root layout's
+          <code>&lt;head&gt;</code> to enable dark mode.
+        </p>
         <.snippet id="inst-use" code={~S'''
-        use LanternUI                      # imports every component
-        # or: import LanternUI.Components.Button
+        # lib/my_app_web.ex, in html_helpers, below import MyAppWeb.CoreComponents
+        use LanternUI, except: [button: 1, icon: 1, input: 1, table: 1, translate_error: 1]
 
-        <LanternUI.Components.Theme.theme preset="shadcn" />
+        # call the skipped ones by their full name
+        <LanternUI.Components.Button.button>Save</LanternUI.Components.Button.button>
+
+        # lib/my_app_web/components/layouts/root.html.heex
+        <LanternUI.Components.Theme.theme />
         '''} />
       </div>
     </Page.frame>

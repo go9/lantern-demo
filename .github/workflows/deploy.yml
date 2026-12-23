@@ -29,6 +29,9 @@ jobs:
         env:
           MIX_ENV: test
 
+      - name: Run tests
+        run: mix test
+
   deploy:
     needs: test
     if: github.event_name == 'push'

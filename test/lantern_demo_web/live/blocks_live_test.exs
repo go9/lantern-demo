@@ -131,6 +131,14 @@ defmodule LanternDemoWeb.BlocksLiveTest do
     refute html =~ "#241"
   end
 
+  test "detail block panel opens and closes" do
+    {:ok, view, html} = live(build_conn(), "/blocks/detail")
+    assert html =~ ~s(aria-pressed="true")
+
+    assert render_hook(view, "set_panel", %{"open" => false}) =~ ~s(aria-pressed="false")
+    assert view |> element("#ticket-panel-toggle") |> render_click() =~ ~s(aria-pressed="true")
+  end
+
   test "destructive confirm opens, cancels, and toasts on delete" do
     {:ok, socket} = mount_blocks()
 
