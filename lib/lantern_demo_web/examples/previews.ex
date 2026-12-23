@@ -13,7 +13,7 @@ defmodule LanternDemoWeb.Examples.Previews do
     ~H"<.preview of={@of} />"
     |> Phoenix.HTML.Safe.to_iodata()
     |> IO.iodata_to_binary()
-    |> String.replace(~r/ phx-(hook|mounted)="[^"]*"/, "")
+    |> String.replace(~r/ (data-)?phx-(hook|mounted)="[^"]*"/, "")
     |> Phoenix.HTML.raw()
   end
 
