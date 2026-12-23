@@ -52,7 +52,7 @@ defmodule LanternDemoWeb.Examples.Tabs do
           "For what people open themselves. Delete closes the tab too.",
           ~S"""
           <.tabs_list id="open-files" active_tab={@file} aria-label="Open files">
-            <:tab :for={file <- @files} name={file} phx-click="show-file" on_close="close-file">{file}</:tab>
+            <:tab :for={file <- @files} name={file} phx-click="show-file" on_close="close-file"><span>{file}</span></:tab>
           </.tabs_list>
           <.button size="icon-sm" variant="ghost" label="New file" phx-click="new-file">
             <.icon name="plus" />
@@ -101,7 +101,7 @@ defmodule LanternDemoWeb.Examples.Tabs do
         tab: "activity",
         period: "Week",
         file: "router.ex",
-        files: ~w(router.ex app.css mix.exs)
+        files: ~w(router.ex app.css customer_orders_controller_test.exs)
       )
 
   def params(params, socket),
