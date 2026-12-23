@@ -643,6 +643,15 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
+  def preview(%{of: "flowchart"} = assigns) do
+    ~H"""
+    <.flowchart id="p-flowchart" label="What happens to a new order">
+      <:step id="order" kind="Trigger" title="New order" icon="inbox" width={180} />
+      <:step id="ship" title="Pack and ship" icon="check" width={180} />
+    </.flowchart>
+    """
+  end
+
   def preview(%{of: "loading-state"} = assigns) do
     ~H"""
     <.loading_state id="p-loading-state" label="Reading 12 files" />
