@@ -54,6 +54,9 @@ defmodule LanternDemoWeb.Examples.Tabs do
           <.tabs_list id="open-files" active_tab={@file} aria-label="Open files">
             <:tab :for={file <- @files} name={file} phx-click="show-file" on_close="close-file">{file}</:tab>
           </.tabs_list>
+          <.button size="icon-sm" variant="ghost" label="New file" phx-click="new-file">
+            <.icon name="plus" />
+          </.button>
           <p>{@file || "No open files"}</p>
           """
 
@@ -71,6 +74,17 @@ defmodule LanternDemoWeb.Examples.Tabs do
     Orders this {String.downcase(@period)}: {%{"Day" => 21, "Week" => 148, "Month" => 573}[@period]}
   </p>
   """
+
+  example :small,
+          "Two or three words",
+          "Size xs is round and as low as a small button. Here each word is a link.",
+          ~S"""
+          <.tabs_list size="xs" active_tab={@inbox} aria-label="Inbox view">
+            <:tab :for={name <- ~w(open snoozed closed)} name={name} patch={"/components/tabs?inbox=#{name}"}>
+              {name}
+            </:tab>
+          </.tabs_list>
+          """
 
   @keyboard [
     {["→"], "Go to the next tab."},
@@ -98,6 +112,11 @@ defmodule LanternDemoWeb.Examples.Tabs do
 
   def handle_event("show-file", %{"tab" => file}, socket),
     do: {:noreply, assign(socket, file: file)}
+
+  def handle_event("new-file", _params, socket) do
+    name = Enum.find(Stream.map(1..100, &"untitled-#{&1}.ex"), &(&1 not in socket.assigns.files))
+    {:noreply, assign(socket, files: socket.assigns.files ++ [name], file: name)}
+  end
 
   def handle_event("close-file", %{"tab" => file}, socket) do
     files = List.delete(socket.assigns.files, file)

@@ -61,6 +61,24 @@ defmodule LanternDemoWeb.Examples.Command do
   </.command>
   """
 
+  example :page,
+          "An answer in its place",
+          "Choose the first item. The answer takes the place of the list, and Back returns to what you typed.",
+          ~S"""
+          <.button phx-click={LanternUI.open_dialog("help")}>Help</.button>
+          <.command id="help" label="Help" hotkey={nil} on_search="help" on_select={nil}>
+            <.command_item keep_open phx-click="ask">
+              <:icon><.icon name="sparkles" /></:icon>
+              Ask “{@question}”
+            </.command_item>
+            <.command_item>Open the guide</.command_item>
+            <:page :if={@answer}>
+              <.button size="sm" variant="ghost" phx-click="back"><.icon name="chevron-left" /> Back</.button>
+              <p>{@answer}</p>
+            </:page>
+          </.command>
+          """
+
   @keyboard [
     {["⌘", "K"], "Open or close it. The hotkey attribute sets the letter."},
     {["↓"], "Go to the next item. The first one is marked when it opens."},
@@ -74,7 +92,7 @@ defmodule LanternDemoWeb.Examples.Command do
     "The empty text is announced when nothing matches."
   ]
 
-  def init(socket), do: assign(socket, projects: @projects)
+  def init(socket), do: assign(socket, projects: @projects, question: "", answer: nil)
 
   def handle_event("find-project", %{"query" => query}, socket) do
     query = String.downcase(query)
@@ -84,6 +102,15 @@ defmodule LanternDemoWeb.Examples.Command do
        projects: Enum.filter(@projects, &String.contains?(String.downcase(&1), query))
      )}
   end
+
+  # Opening the palette searches for nothing: the old answer goes.
+  def handle_event("help", %{"query" => query}, socket),
+    do: {:noreply, assign(socket, question: query, answer: nil)}
+
+  def handle_event("ask", _params, socket),
+    do: {:noreply, assign(socket, answer: "You find it under Settings, in Export.")}
+
+  def handle_event("back", _params, socket), do: {:noreply, assign(socket, answer: nil)}
 
   def handle_event("go-to", %{"value" => project}, socket),
     do: {:noreply, LanternUI.send_toast(socket, :info, "Opening #{project}.")}

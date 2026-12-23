@@ -86,6 +86,13 @@ defmodule LanternDemoWeb.Examples.Settings do
           </.setting>
           """
 
+  example :undo, "What just happened", "One quiet line, with the way back.", ~S"""
+  <.button :if={!@archived} phx-click="archive">Archive the project</.button>
+  <.form_status saved={@archived && "Project archived."}>
+    <.button size="xs" phx-click="archive">Undo</.button>
+  </.form_status>
+  """
+
   example :danger,
           "Danger zone",
           "Put what cannot be undone at the bottom, and say what it does.",

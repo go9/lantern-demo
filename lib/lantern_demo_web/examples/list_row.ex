@@ -66,6 +66,38 @@ defmodule LanternDemoWeb.Examples.ListRow do
           </.list_rows>
           """
 
+  example :choose,
+          "Choose one",
+          "Framed links with an initial and an arrow.",
+          ~S"""
+          <.list_rows label="Your teams">
+            <.list_row
+              :for={{team, role} <- [{"Bakery", "Manager"}, {"Kitchen", "Member"}]}
+              title={team}
+              subtitle={role}
+              patch={"/components/list-row?team=#{team}"}
+            >
+              <:leading><.avatar size="sm" shape="square" initials={String.first(team)} /></:leading>
+              <:trailing><.icon name="chevron-right" /></:trailing>
+            </.list_row>
+          </.list_rows>
+          """
+
+  example :done,
+          "How far it is",
+          "A thin bar at the end of the row.",
+          ~S"""
+          <.list_row
+            :for={{title, done, all} <- [{"New checkout", 3, 8}, {"Faster search", 5, 6}]}
+            title={title}
+            subtitle={"#{done} of #{all} done"}
+          >
+            <:trailing>
+              <.progress size="sm" label={title} value={done} max={all} style="width: 3.5rem" />
+            </:trailing>
+          </.list_row>
+          """
+
   example :none, "An empty list", "The frame stays, with one line in it.", ~S"""
   <.list_rows label="Invites"><:empty>No open invites.</:empty></.list_rows>
   """

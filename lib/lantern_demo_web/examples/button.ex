@@ -39,6 +39,16 @@ defmodule LanternDemoWeb.Examples.Button do
           </.button>
           """
 
+  example :count,
+          "A count",
+          "For what is new: at the corner of an icon, or after the text. At 0 it goes away.",
+          ~S"""
+          <.button size="icon" variant="ghost" label="Messages" count={@unread} phx-click="read">
+            <.icon name="inbox" />
+          </.button>
+          <.button count={120} phx-click="read">Reviews</.button>
+          """
+
   example :colors,
           "Colors",
           "Color says what the action means. The text has to say it too.",
@@ -137,12 +147,15 @@ defmodule LanternDemoWeb.Examples.Button do
     "Name a group with aria-label."
   ]
 
-  def init(socket), do: Phoenix.Component.assign(socket, watching: true, saved: false)
+  def init(socket), do: Phoenix.Component.assign(socket, watching: true, saved: false, unread: 3)
 
   def handle_event("save", _params, socket) do
     Process.sleep(1000)
     {:noreply, LanternUI.send_toast(socket, :success, "Changes saved.")}
   end
+
+  def handle_event("read", _params, socket),
+    do: {:noreply, assign(socket, unread: max(socket.assigns.unread - 1, 0))}
 
   def handle_event("watch", _params, socket), do: {:noreply, update(socket, :watching, &(!&1))}
   def handle_event("bookmark", _params, socket), do: {:noreply, update(socket, :saved, &(!&1))}
