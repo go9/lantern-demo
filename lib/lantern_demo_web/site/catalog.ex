@@ -59,6 +59,8 @@ defmodule LanternDemoWeb.Site.Catalog do
      [
        {C.DataTable, "Data table", "Rows you can sort, filter, select and page through.",
         "grid sort filter pagination bulk admin list spreadsheet"},
+       {C.FilterBar, "Filter bar", "A chip for each filter, and a button that adds more.",
+        "chips filters facets query search conditions"},
        {C.Table, "Table", "Rows and columns, without the machinery.", "grid rows columns"},
        {C.Sortable, "Sortable", "Drag items to reorder or move them between lists.",
         "drag drop reorder kanban board"},

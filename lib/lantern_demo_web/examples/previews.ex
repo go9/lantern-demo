@@ -962,6 +962,15 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
+  def preview(%{of: "filter-bar"} = assigns) do
+    ~H"""
+    <.filter_bar id="p-filter-bar" on_change="none">
+      <:filter key="status" label="Status" options={["Open", "Closed"]} value="Open" />
+      <:filter key="owner" label="Owner" options={["Mira", "Jonas"]} value="Mira" />
+    </.filter_bar>
+    """
+  end
+
   def preview(%{of: "toggle-group"} = assigns) do
     ~H"""
     <.toggle_group name="p-days" label="Open on" value={["mon"]}>
