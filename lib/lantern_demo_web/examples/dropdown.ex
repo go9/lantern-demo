@@ -46,11 +46,30 @@ defmodule LanternDemoWeb.Examples.Dropdown do
           </.dropdown>
           """
 
-  example :choice, "Pick a value", "Show the choice in the label and mark it in the list.", ~S"""
+  example :choice, "Pick one", "Radio items: one of them is on.", ~S"""
   <.dropdown id="sort" label={"Sort: #{@sort}"}>
-    <.dropdown_button :for={sort <- ~w(Newest Oldest Name)} phx-click="sort" phx-value-by={sort}>
+    <.dropdown_button
+      :for={sort <- ~w(Newest Oldest Name)}
+      radio
+      checked={sort == @sort}
+      phx-click="sort"
+      phx-value-by={sort}
+    >
       {sort}
-      <.icon :if={sort == @sort} name="check" />
+    </.dropdown_button>
+  </.dropdown>
+  """
+
+  example :choices, "Pick more", "Check items that leave the list open.", ~S"""
+  <.dropdown id="columns" label={"Columns (#{length(@columns)})"}>
+    <.dropdown_button
+      :for={column <- ~w(Customer Total Status)}
+      checked={column in @columns}
+      keep_open
+      phx-click="column"
+      phx-value-name={column}
+    >
+      {column}
     </.dropdown_button>
   </.dropdown>
   """
@@ -63,7 +82,12 @@ defmodule LanternDemoWeb.Examples.Dropdown do
     {["Esc"], "Close the list and go back to the button."}
   ]
 
-  def init(socket), do: assign(socket, sort: "Newest")
+  def init(socket), do: assign(socket, sort: "Newest", columns: ~w(Customer Total))
 
   def handle_event("sort", %{"by" => sort}, socket), do: {:noreply, assign(socket, sort: sort)}
+
+  def handle_event("column", %{"name" => name}, socket),
+    do:
+      {:noreply,
+       update(socket, :columns, &if(name in &1, do: List.delete(&1, name), else: [name | &1]))}
 end
