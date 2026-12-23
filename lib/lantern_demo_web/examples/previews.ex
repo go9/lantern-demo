@@ -41,6 +41,16 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
+  def preview(%{of: "menubar"} = assigns) do
+    ~H"""
+    <.menubar id="p-menubar" label="Document">
+      <.menubar_menu :for={menu <- ~w(File Edit View)} id={"p-menubar-#{menu}"} label={menu}>
+        <.menu_item>Undo</.menu_item>
+      </.menubar_menu>
+    </.menubar>
+    """
+  end
+
   def preview(%{of: "dropdown"} = assigns) do
     ~H"""
     <.dropdown id="p-dropdown" label="Actions">
