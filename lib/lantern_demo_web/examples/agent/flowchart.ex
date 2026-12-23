@@ -83,7 +83,7 @@ defmodule LanternDemoWeb.Examples.Agent.Flowchart do
               color={step[:color]}
               from={step[:from]}
               from_label={step[:on]}
-              width={220}
+              width={step[:width] || 168}
               x={@places[step.id]["x"]}
               y={@places[step.id]["y"]}
             />
@@ -117,6 +117,7 @@ defmodule LanternDemoWeb.Examples.Agent.Flowchart do
           id: "warm",
           kind: "Trigger",
           title: "A freezer runs warm",
+          width: 220,
           icon: "exclamation-circle",
           color: "#9a5cff"
         },
@@ -124,10 +125,11 @@ defmodule LanternDemoWeb.Examples.Agent.Flowchart do
           id: "open",
           kind: "If / Else",
           title: "Is the shop open?",
+          width: 220,
           icon: "clock",
           color: "#f09a2f"
         },
-        %{id: "call", title: "Call the shift lead", icon: "sparkles", from: "open", on: "Yes"},
+        %{id: "call", title: "Call the lead", icon: "sparkles", from: "open", on: "Yes"},
         %{id: "move", title: "Book a cold van", icon: "map-pin", from: "open", on: "No"}
       ]
     )
