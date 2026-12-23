@@ -4,11 +4,24 @@ defmodule LanternDemoWeb.Examples.AppShell do
 
   example :shell,
           "Bar, sidebar and page",
-          "The frame of an app. It folds to icons, and on a phone it becomes a drawer. The example runs in its own frame.",
+          "The frame of an app. It folds to icons, also with ⌘B, and on a phone it becomes a drawer. The example runs in its own frame.",
           ~S"""
-          <.app_shell id="acme">
+          <.app_shell id="acme" toggle_key="b">
             <:brand>Acme</:brand>
             <:actions><.button size="sm" phx-click="new-ticket">New ticket</.button></:actions>
+            <:sidebar_header>
+              <.popover id="team">
+                <.nav_item label={@team}>
+                  <:leading><.avatar size="xs" shape="square" initials={String.first(@team)} /></:leading>
+                  <:trailing><.icon name="chevron-up-down" /></:trailing>
+                </.nav_item>
+                <:content>
+                  <.search id="teams" label="Find a team" placeholder="Find a team" on_select="team">
+                    <:result :for={team <- ~w(Bakery Kitchen Shop)} value={team}>{team}</:result>
+                  </.search>
+                </:content>
+              </.popover>
+            </:sidebar_header>
             <:sidebar>
               <.nav_group label="Workspace">
                 <.nav_item
@@ -18,13 +31,22 @@ defmodule LanternDemoWeb.Examples.AppShell do
                   label={page}
                   icon={icon}
                   active={page == @page}
+                  badge={if page == "Inbox", do: 3}
+                  badge_color="danger"
                   phx-click="page"
                   phx-value-name={page}
                 />
               </.nav_group>
             </:sidebar>
             <:sidebar_footer>
-              <.nav_link label="Sign out" icon="arrow-right" phx-click="sign-out" />
+              <.dropdown id="account" placement="top-start">
+                <:toggle>
+                  <.nav_item label="Priya Shah" subtitle="priya@example.com">
+                    <:leading><.avatar size="sm" initials="PS" /></:leading>
+                  </.nav_item>
+                </:toggle>
+                <.dropdown_button phx-click="sign-out">Sign out</.dropdown_button>
+              </.dropdown>
             </:sidebar_footer>
             <h2>{@page}</h2>
           </.app_shell>
@@ -69,6 +91,7 @@ defmodule LanternDemoWeb.Examples.AppShell do
   </.stack>
   """
 
-  def init(socket), do: assign(socket, page: "Projects")
+  def init(socket), do: assign(socket, page: "Projects", team: "Bakery")
+  def handle_event("team", %{"value" => team}, socket), do: {:noreply, assign(socket, team: team)}
   def handle_event("page", %{"name" => name}, socket), do: {:noreply, assign(socket, page: name)}
 end

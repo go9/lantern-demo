@@ -51,6 +51,28 @@ defmodule LanternDemoWeb.Examples.Agent.Search do
           </.search>
           """
 
+  example :groups,
+          "Groups, in a popover",
+          "To add things from a long list. With multiple it stays open.",
+          ~S"""
+          <.popover id="add-people">
+            <.button><.icon name="plus" /> Add people</.button>
+            <:content>
+              <.search
+                id="people"
+                label="Find people"
+                placeholder="Find people"
+                on_select="add"
+                empty="Nobody left"
+                multiple
+              >
+                <:result :for={{name, team} <- @people} value={name} group={team}>{name}</:result>
+              </.search>
+            </:content>
+          </.popover>
+          <p>{if @added == [], do: "Nobody added", else: Enum.join(@added, ", ")}</p>
+          """
+
   @keyboard [
     {["↓", "↑"], "Goes through the results. The focus stays in the field."},
     {["Enter"], "Takes the highlighted result."},
@@ -60,11 +82,29 @@ defmodule LanternDemoWeb.Examples.Agent.Search do
     "Screen readers hear the highlighted result, and once that nothing was found."
   ]
 
-  def init(socket), do: assign(socket, found: Enum.take(@flavors, 4))
+  def init(socket),
+    do:
+      assign(socket,
+        found: Enum.take(@flavors, 4),
+        added: [],
+        people: [
+          {"Ada Lund", "Design"},
+          {"Tom Berg", "Design"},
+          {"Lena Fox", "Sales"},
+          {"Omar Diaz", "Sales"}
+        ]
+      )
 
   def handle_event("find", %{"query" => query}, socket) do
     found = Enum.filter(@flavors, &String.contains?(String.downcase(&1), String.downcase(query)))
     {:noreply, assign(socket, found: Enum.take(found, 4))}
+  end
+
+  def handle_event("add", %{"value" => name}, socket) do
+    {:noreply,
+     socket
+     |> update(:added, &(&1 ++ [name]))
+     |> update(:people, &Enum.reject(&1, fn {n, _} -> n == name end))}
   end
 
   def handle_event("open", %{"value" => title}, socket),

@@ -1,6 +1,6 @@
 defmodule LanternDemoWeb.Examples.PageLayout do
   @moduledoc false
-  use LanternDemoWeb.Site.Example
+  use LanternDemoWeb.Site.Example, framed: [:auth]
 
   example :detail,
           "A page with a side",
@@ -49,9 +49,46 @@ defmodule LanternDemoWeb.Examples.PageLayout do
           </.page_container>
           """
 
+  example :short,
+          "Many short lists",
+          "Small sections with a grey label, a count and one action.",
+          ~S"""
+          <.page_section id="waiting" size="sm" title="Waiting for you" count={length(@notes)}>
+            <:actions>
+              <.button size="xs" variant="ghost" phx-click="add"><.icon name="plus" /> New</.button>
+            </:actions>
+            <.list_row :for={note <- @notes} title={note} />
+          </.page_section>
+          <.page_section id="running" size="sm" title="Running" count={1}>
+            <.list_row title="Nightly import" />
+          </.page_section>
+          """
+
+  example :auth,
+          "Without the app around it",
+          "For signing in, an invitation or the first steps. The example runs in its own frame.",
+          ~S"""
+          <.auth_shell title="Create your team" description="A team holds your projects and people.">
+            <:logo><.avatar shape="square" initials="A" /></:logo>
+            <form id="new-team" phx-submit="team">
+              <.stack>
+                <.input id="team-name" name="name" label="Name" />
+                <.input id="team-address" name="slug" label="Address">
+                  <:inner_prefix>acme.example/</:inner_prefix>
+                </.input>
+                <.button variant="solid">Create the team</.button>
+              </.stack>
+            </form>
+            <:footer>
+              Signed in as priya@example.com. <a href="#">Log out</a>
+            </:footer>
+          </.auth_shell>
+          """
+
   @projects ~w(Checkout Payments Search)
 
   @accessibility [
+    "auth_shell is the page's main landmark and has its h1.",
     "A section with an id is a landmark with the name of its heading.",
     "The heading of a section is an h3. The page's own title, the h1, comes from page_shell."
   ]
@@ -66,6 +103,6 @@ defmodule LanternDemoWeb.Examples.PageLayout do
     {:noreply, assign(socket, q: q, projects: found)}
   end
 
-  def handle_event(event, _params, socket),
-    do: {:noreply, LanternUI.send_toast(socket, :info, "The server got #{event}.")}
+  def handle_event("team", _params, socket),
+    do: {:noreply, LanternUI.send_toast(socket, :success, "Team created.")}
 end

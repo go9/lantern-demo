@@ -132,6 +132,33 @@ defmodule LanternDemoWeb.Examples.DataTable do
           </.data_table>
           """
 
+  example :tree,
+          "Rows below rows",
+          "Rows open in the browser, which remembers it. When the table is narrow, the other columns become a second line. With the keyboard: J, K, Enter and the arrows.",
+          ~S"""
+          <.data_table
+            id="tasks"
+            rows={[
+              %{id: 1, depth: 0, title: "Autumn catalog", state: "Doing"},
+              %{id: 2, depth: 1, title: "Photos", state: "Done"},
+              %{id: 3, depth: 1, title: "Prices", state: "To do"},
+              %{id: 4, depth: 2, title: "Ask the supplier in Turin about the new boxes", state: "To do"},
+              %{id: 5, depth: 0, title: "Winter window", state: "To do"}
+            ]}
+            meta={@one_page}
+            path="/components/data-table"
+            pagination={false}
+            row_depth={& &1.depth}
+            row_open={&(&1.id == 1)}
+            row_navigate={&"/components/tree?task=#{&1.id}"}
+            data-lantern-list-nav="page"
+          >
+            <:col :let={task} label="Task" truncate>{task.title}</:col>
+            <:col :let={task} label="State" hide_below="sm">{task.state}</:col>
+            <:stacked :let={task}>{task.state}</:stacked>
+          </.data_table>
+          """
+
   @keyboard [
     {["Tab"], "Move to the next control: header, checkbox, row menu, page."},
     {["Enter"], "Sort by the column, open the menu or go to the page."},

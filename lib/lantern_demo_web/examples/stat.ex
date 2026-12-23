@@ -35,6 +35,21 @@ defmodule LanternDemoWeb.Examples.Stat do
   />
   """
 
+  example :target,
+          "Against a target",
+          "Explain the number behind an i, and say in words whether it is good.",
+          ~S"""
+          <.stat_card
+            id="on-time"
+            label="On time"
+            value="93%"
+            hint="Parcels at the door before 6 pm, of all parcels of the day."
+            subtitle="Target: 90%"
+          >
+            <.badge size="sm" color="success">On target</.badge>
+          </.stat_card>
+          """
+
   def init(socket), do: assign(socket, revenue: 860, orders: 21)
 
   def handle_event("order", _params, socket),

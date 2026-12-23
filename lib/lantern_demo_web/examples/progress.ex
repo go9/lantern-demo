@@ -19,6 +19,28 @@ defmodule LanternDemoWeb.Examples.Progress do
           </.progress>
           """
 
+  example :several,
+          "Several things in one bar",
+          "Each part is as wide as its share and filled as far as it is done. Point at one, or press it.",
+          ~S"""
+          <.progress label="Folders" legend="none">
+            <:part label="Photos" value={60} done={41} failed={6} on_click="open" />
+            <:part label="Invoices" value={25} done={25} on_click="open" />
+            <:part label="Notes" value={12} done={3} on_click="open" />
+            <:part label="Old" value={3} done={0} on_click="open" />
+          </.progress>
+          <p>{@open || "Press a part"}</p>
+          """
+
+  example :steps, "A word under each", "For the few steps of one job.", ~S"""
+  <.progress label="Order 1047, 2 of 4 steps done" legend="below" size="sm">
+    <:part label="Pick" value={1} color="success" />
+    <:part label="Pack" value={1} color="success" />
+    <:part label="Ship" value={1} color="warning" />
+    <:part label="Deliver" value={1} done={0} />
+  </.progress>
+  """
+
   example :ring, "Ring", "For steps that are done, where there is little room.", ~S"""
   <div class="row">
     <.progress shape="ring" value={7} max={19} label="Tests done">7/19</.progress>
@@ -35,7 +57,10 @@ defmodule LanternDemoWeb.Examples.Progress do
   <.progress label="Storage" value={82} max={100} color="warning" size="sm" />
   """
 
-  def init(socket), do: assign(socket, done: 40)
+  def init(socket), do: assign(socket, done: 40, open: nil)
+
+  def handle_event("open", %{"label" => label}, socket),
+    do: {:noreply, assign(socket, open: label)}
 
   def handle_event("import", _params, socket),
     do: {:noreply, update(socket, :done, &min(&1 + 20, 100))}

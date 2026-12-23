@@ -63,9 +63,24 @@ defmodule LanternDemoWeb.Examples.Checkbox do
   </.stack>
   """
 
+  example :group, "One field, several values", "The form gets a list of what is on.", ~S"""
+  <form id="scopes-form" phx-change="scopes">
+    <.checkbox_group id="scopes" name="scopes" label="What the key may do" value={@scopes}>
+      <:checkbox value="read" label="Read" description="See orders and customers." />
+      <:checkbox value="write" label="Write" description="Change orders." />
+      <:checkbox value="admin" label="Admin" description="Only for owners." disabled />
+    </.checkbox_group>
+  </form>
+  <p>{if @scopes == [], do: "Nothing yet", else: Enum.join(@scopes, ", ")}</p>
+  """
+
   @keyboard [{["Space"], "Turn the box on or off."}]
 
-  def init(socket), do: assign(socket, report: true, days: ["Monday"], access: ["Shop"])
+  def init(socket),
+    do: assign(socket, scopes: ["read"], report: true, days: ["Monday"], access: ["Shop"])
+
+  def handle_event("scopes", params, socket),
+    do: {:noreply, assign(socket, scopes: Enum.reject(params["scopes"] || [], &(&1 == "")))}
 
   def handle_event("report", %{"report" => on}, socket),
     do: {:noreply, assign(socket, report: on == "true")}

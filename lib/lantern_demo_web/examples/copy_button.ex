@@ -36,6 +36,13 @@ defmodule LanternDemoWeb.Examples.CopyButton do
           </div>
           """
 
+  example :ask,
+          "A secret that stays on the server",
+          "The page does not have it. The eye and the copy button ask for it.",
+          ~S"""
+          <.copy_field id="db-password" label="Password" on_reveal="reveal" phx-value-id="main" />
+          """
+
   @keyboard [{["Enter"], "Copy, or show and hide the secret."}]
   @accessibility [
     "A screen reader hears “Copied”, or “Could not copy”.",
@@ -43,6 +50,9 @@ defmodule LanternDemoWeb.Examples.CopyButton do
   ]
 
   def init(socket), do: assign(socket, new_key: nil)
+
+  def handle_event("reveal", %{"id" => "main"}, socket),
+    do: {:reply, %{value: "acme_test_h7Qw2nLx"}, socket}
 
   def handle_event("create-key", _params, socket),
     do: {:noreply, assign(socket, new_key: "acme_test_" <> Base.url_encode64(:rand.bytes(12)))}

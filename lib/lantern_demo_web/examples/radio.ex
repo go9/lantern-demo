@@ -36,6 +36,13 @@ defmodule LanternDemoWeb.Examples.Radio do
   </.radio>
   """
 
+  example :segmented, "Segmented", "For short words side by side, in a form.", ~S"""
+  <.radio id="unit" name="unit" label="Weight in" value="kg" variant="segmented">
+    <:radio value="kg" label="Kilograms" />
+    <:radio value="lb" label="Pounds" />
+  </.radio>
+  """
+
   @keyboard [
     {["Tab"], "Move to the chosen option."},
     {["↓"], "Choose the next option."},

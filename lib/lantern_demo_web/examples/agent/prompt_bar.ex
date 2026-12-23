@@ -67,6 +67,18 @@ defmodule LanternDemoWeb.Examples.Agent.PromptBar do
     {900, model: "sprinkles-5"}
   ])
 
+  example :draft,
+          "A draft for each chat",
+          "Type something, change the chat, come back. It is there after a reload too.",
+          ~S"""
+          <.stack>
+            <.tabs_list active_tab={@chat} aria-label="Chat">
+              <:tab :for={chat <- ~w(orders supplies)} name={chat} phx-click="chat">{String.capitalize(chat)}</:tab>
+            </.tabs_list>
+            <.prompt_bar id="drafts" on_send="send" draft={"demo-#{@chat}"} />
+          </.stack>
+          """
+
   example :pill, "Pill", "The same bar with round ends.", ~S"""
   <.prompt_bar id="pill" variant="pill" placeholder="Ask about your flavors" on_send="send">
     <:command name="restock" description="Build a reorder list" />
@@ -140,7 +152,14 @@ defmodule LanternDemoWeb.Examples.Agent.PromptBar do
 
   def init(socket) do
     socket
-    |> assign(models: @models, model: "vanilla-1", level: "medium", order: true, error: nil)
+    |> assign(
+      models: @models,
+      model: "vanilla-1",
+      level: "medium",
+      order: true,
+      error: nil,
+      chat: "orders"
+    )
     |> allow_upload(:pictures, accept: :any, max_entries: 3, auto_upload: true)
     |> allow_upload(:files,
       accept: :any,
@@ -158,6 +177,7 @@ defmodule LanternDemoWeb.Examples.Agent.PromptBar do
     {:noreply, play(socket, :bar, [{0, value: nil, streaming: true}, {2400, streaming: false}])}
   end
 
+  def handle_event("chat", %{"tab" => chat}, socket), do: {:noreply, assign(socket, chat: chat)}
   def handle_event("stop", _params, socket), do: change(socket, :bar, streaming: false)
   def handle_event("connect", _params, socket), do: change(socket, :bar, mail: true)
   def handle_event("model", %{"model" => id}, socket), do: change(socket, :bar, model: id)

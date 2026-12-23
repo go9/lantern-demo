@@ -86,6 +86,13 @@ defmodule LanternDemoWeb.Examples.Settings do
           </.setting>
           """
 
+  example :undo, "What just happened", "One quiet line, with the way back.", ~S"""
+  <.button :if={!@archived} phx-click="archive">Archive the project</.button>
+  <.form_status saved={@archived && "Project archived."}>
+    <.button size="xs" phx-click="archive">Undo</.button>
+  </.form_status>
+  """
+
   example :danger,
           "Danger zone",
           "Put what cannot be undone at the bottom, and say what it does.",
@@ -160,7 +167,9 @@ defmodule LanternDemoWeb.Examples.Settings do
         {:noreply, assign(socket, settings: settings, saved_setting: name, setting_errors: %{})}
 
       {:error, message} ->
-        {:noreply, assign(socket, saved_setting: nil, setting_errors: %{name => message})}
+        socket = assign(socket, saved_setting: nil, setting_errors: %{name => message})
+        # A switch goes back. In a text field, people correct what they wrote.
+        {:noreply, if(name == "public", do: LanternUI.reset_field(socket, name), else: socket)}
     end
   end
 

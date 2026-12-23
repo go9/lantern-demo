@@ -48,13 +48,57 @@ defmodule LanternDemoWeb.Examples.LogView do
           </.log_view>
           """
 
+  example :trace,
+          "Thousands of lines",
+          "Truncate keeps each line to one row, and the browser draws only those on screen. Turning Follow on goes to the end.",
+          ~S"""
+          <.log_view id="trace" follow={@follow} truncate style="height: 12rem">
+            <:actions>
+              <.button_group aria-label="Kinds" style="margin-inline-end: auto">
+                <.button
+                  :for={{kind, icon} <- [{"web", "window"}, {"jobs", "clock"}]}
+                  size="xs"
+                  pressed={kind in @kinds}
+                  phx-click="kind"
+                  phx-value-kind={kind}
+                >
+                  <.icon name={icon} /> {String.capitalize(kind)}
+                </.button>
+              </.button_group>
+              <.switch id="trace-follow" name="follow" label="Follow" size="sm" checked={@follow} phx-click="follow" />
+            </:actions>
+            <.log_line
+              :for={n <- 1..2000}
+              :if={kind(n) in @kinds}
+              id={"trace-#{n}"}
+              at={"15:#{rem(n, 60) |> to_string() |> String.pad_leading(2, "0")}"}
+              text={"Step #{n}: read the list of orders, took the ones that were paid, and put them in the queue for the printer in hall B"}
+            >
+              <:leading><.icon name={if kind(n) == "web", do: "window", else: "clock"} /></:leading>
+              <:detail :if={n > 1990}><pre>{"{\"step\": #{n}}"}</pre></:detail>
+            </.log_line>
+            <:empty>No lines of these kinds.</:empty>
+          </.log_view>
+          """
+
+  def kind(n), do: if(rem(n, 3) == 0, do: "jobs", else: "web")
+
   def init(socket) do
     assign(socket,
+      follow: false,
+      kinds: ~w(web jobs),
       lines: [
         line(1, "info", "GET /orders 200 in 18 ms"),
         line(2, "error", "POST /refunds 502 from payments")
       ]
     )
+  end
+
+  def handle_event("follow", _params, socket), do: {:noreply, update(socket, :follow, &(!&1))}
+
+  def handle_event("kind", %{"kind" => kind}, socket) do
+    {:noreply,
+     update(socket, :kinds, &if(kind in &1, do: List.delete(&1, kind), else: [kind | &1]))}
   end
 
   # The list does not grow without end.

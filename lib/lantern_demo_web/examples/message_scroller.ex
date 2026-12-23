@@ -21,6 +21,25 @@ defmodule LanternDemoWeb.Examples.MessageScroller do
           </p>
           """
 
+  example :earlier,
+          "Earlier messages",
+          "Load them and you stay where you were. A line shows where the new ones start.",
+          ~S"""
+          <.message_scroller
+            id="history"
+            label="History"
+            on_earlier={@from > 1 && "earlier"}
+            style="height: 220px"
+          >
+            <%= for i <- @from..40 do %>
+              <.message_scroller_item :if={i == 38} id="unread"><.separator text="New" /></.message_scroller_item>
+              <.message_scroller_item id={"history-#{i}"}>
+                <.message>Message {i}</.message>
+              </.message_scroller_item>
+            <% end %>
+          </.message_scroller>
+          """
+
   example :top, "Start at the top", "For a transcript that people read from the start.", ~S"""
   <.message_scroller id="transcript" label="Transcript" follow={false} style="height: 160px">
     <.message_scroller_item :for={i <- 1..6} id={"transcript-#{i}"}>
@@ -51,7 +70,9 @@ defmodule LanternDemoWeb.Examples.MessageScroller do
     "Works. All 1,284 rows."
   ]
 
-  def init(socket), do: assign(socket, messages: Enum.take(@texts, 5))
+  def init(socket), do: assign(socket, messages: Enum.take(@texts, 5), from: 31)
+
+  def handle_event("earlier", _params, socket), do: {:noreply, update(socket, :from, &(&1 - 10))}
 
   def handle_event("write", _params, socket) do
     {:noreply,

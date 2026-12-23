@@ -75,6 +75,26 @@ defmodule LanternDemoWeb.Examples.Select do
   />
   """
 
+  example :text,
+          "As text",
+          "For the values of a detail page: text until people point at it. The options have groups and a dot of their own.",
+          ~S"""
+          <.select
+            id="task-state"
+            name="task-state"
+            aria-label="State"
+            value={@state}
+            variant="text"
+            on_change="state"
+            options={[
+              {"Open", [%{label: "To do", value: "todo", color: "info"}, %{label: "Doing", value: "doing", color: "warning"}]},
+              {"Closed", [%{label: "Done", value: "done", color: "success"}]}
+            ]}
+          >
+            <:option :let={option}><.status_dot color={option.color}>{option.label}</.status_dot></:option>
+          </.select>
+          """
+
   @keyboard [
     {["Enter"], "Open the list, or choose the marked option."},
     {["↓"], "Open the list, or go to the next option."},
@@ -91,10 +111,19 @@ defmodule LanternDemoWeb.Examples.Select do
   ]
 
   def init(socket),
-    do: assign(socket, role: "member", help: help("member"), notify: ["Orders", "Refunds"])
+    do:
+      assign(socket,
+        role: "member",
+        help: help("member"),
+        notify: ["Orders", "Refunds"],
+        state: "todo"
+      )
 
   def handle_event("role", %{"role" => role}, socket),
     do: {:noreply, assign(socket, role: role, help: help(role))}
+
+  def handle_event("state", %{"value" => [state]}, socket),
+    do: {:noreply, assign(socket, state: state)}
 
   # A form sends no `notify` when nothing is chosen.
   def handle_event("notify", params, socket),

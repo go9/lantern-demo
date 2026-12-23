@@ -52,8 +52,11 @@ defmodule LanternDemoWeb.Examples.Tabs do
           "For what people open themselves. Delete closes the tab too.",
           ~S"""
           <.tabs_list id="open-files" active_tab={@file} aria-label="Open files">
-            <:tab :for={file <- @files} name={file} phx-click="show-file" on_close="close-file">{file}</:tab>
+            <:tab :for={file <- @files} name={file} phx-click="show-file" on_close="close-file"><span>{file}</span></:tab>
           </.tabs_list>
+          <.button size="icon-sm" variant="ghost" label="New file" phx-click="new-file">
+            <.icon name="plus" />
+          </.button>
           <p>{@file || "No open files"}</p>
           """
 
@@ -72,6 +75,17 @@ defmodule LanternDemoWeb.Examples.Tabs do
   </p>
   """
 
+  example :small,
+          "Two or three words",
+          "Size xs is round and as low as a small button. Here each word is a link.",
+          ~S"""
+          <.tabs_list size="xs" active_tab={@inbox} aria-label="Inbox view">
+            <:tab :for={name <- ~w(open snoozed closed)} name={name} patch={"/components/tabs?inbox=#{name}"}>
+              {name}
+            </:tab>
+          </.tabs_list>
+          """
+
   @keyboard [
     {["→"], "Go to the next tab."},
     {["←"], "Go to the previous tab."},
@@ -87,7 +101,7 @@ defmodule LanternDemoWeb.Examples.Tabs do
         tab: "activity",
         period: "Week",
         file: "router.ex",
-        files: ~w(router.ex app.css mix.exs)
+        files: ~w(router.ex app.css customer_orders_controller_test.exs)
       )
 
   def params(params, socket),
@@ -98,6 +112,11 @@ defmodule LanternDemoWeb.Examples.Tabs do
 
   def handle_event("show-file", %{"tab" => file}, socket),
     do: {:noreply, assign(socket, file: file)}
+
+  def handle_event("new-file", _params, socket) do
+    name = Enum.find(Stream.map(1..100, &"untitled-#{&1}.ex"), &(&1 not in socket.assigns.files))
+    {:noreply, assign(socket, files: socket.assigns.files ++ [name], file: name)}
+  end
 
   def handle_event("close-file", %{"tab" => file}, socket) do
     files = List.delete(socket.assigns.files, file)

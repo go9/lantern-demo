@@ -275,6 +275,20 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
+  def preview(%{of: "board"} = assigns) do
+    ~H"""
+    <.board :let={b} id="p-board" label="Orders" on_drop="p-board" style="--lui-board-column: 7rem">
+      <.board_column board={b} key="new" title="New" count={2} accepts={[]}>
+        <.board_card id="p-board-1" value={1} locked>Two boxes of tape</.board_card>
+        <.board_card id="p-board-2" value={2} locked>Labels, A6</.board_card>
+      </.board_column>
+      <.board_column board={b} key="sent" title="Sent" count={1} accepts={[]}>
+        <.board_card id="p-board-3" value={3} locked>Shelf</.board_card>
+      </.board_column>
+    </.board>
+    """
+  end
+
   def preview(%{of: "sortable"} = assigns) do
     ~H"""
     <div class="board">
@@ -1084,9 +1098,51 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
+  def preview(%{of: "secret-dialog"} = assigns) do
+    ~H"""
+    <.copy_field id="p-secret" label="Your new key" value="acme_test_h7Qw2nLx" />
+    """
+  end
+
+  def preview(%{of: "editable"} = assigns) do
+    ~H"""
+    <.editable id="p-editable" value="Autumn catalog" label="Title" on_save="rename" />
+    """
+  end
+
+  def preview(%{of: "status-dot"} = assigns) do
+    ~H"""
+    <.stack>
+      <.status_dot color="success">Running</.status_dot>
+      <.status_dot color="danger">Down</.status_dot>
+    </.stack>
+    """
+  end
+
+  def preview(%{of: "info-tip"} = assigns) do
+    ~H"""
+    <span>Roles <.info_tip id="p-info-tip" label="About roles">An owner can delete the project.</.info_tip></span>
+    """
+  end
+
+  def preview(%{of: "prose"} = assigns) do
+    ~H"""
+    <.prose size="sm">
+      <h3>Returns</h3>
+      <p>Send it back within <strong>30 days</strong>.</p>
+    </.prose>
+    """
+  end
+
   def preview(%{of: "copy-button"} = assigns) do
     ~H"""
     <.copy_field id="p-copy" prompt="$" value="mix deps.get" />
+    """
+  end
+
+  def preview(%{of: "browser-storage"} = assigns) do
+    ~H"""
+    <.checkbox name="p-storage" id="p-storage" label="Do not show this again" checked />
     """
   end
 
@@ -1113,6 +1169,50 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
+  def preview(%{of: "filter-bar"} = assigns) do
+    ~H"""
+    <.filter_bar id="p-filter-bar" on_change="none">
+      <:filter key="status" label="Status" options={["Open", "Closed"]} value="Open" />
+      <:filter key="owner" label="Owner" options={["Mira", "Jonas"]} value="Mira" />
+    </.filter_bar>
+    """
+  end
+
+  def preview(%{of: "activity-feed"} = assigns) do
+    ~H"""
+    <.activity_feed id="p-activity-feed" label="Activity">
+      <.activity_item icon="document" at="2m ago">Read the order</.activity_item>
+      <.activity_item icon="check" color="success" at="now">Packed box 1</.activity_item>
+    </.activity_feed>
+    """
+  end
+
+  def preview(%{of: "steps"} = assigns) do
+    ~H"""
+    <.steps label="Progress">
+      <:step state="done">Paid</:step>
+      <:step state="current">Packed</:step>
+      <:step>Sent</:step>
+    </.steps>
+    """
+  end
+
+  def preview(%{of: "gantt"} = assigns) do
+    assigns = assign(assigns, :now, ~U[2026-12-01 12:00:00Z])
+
+    ~H"""
+    <.gantt id="p-gantt" label="Jobs" now={@now} from={~U[2026-11-30 10:00:00Z]}>
+      <.gantt_row
+        :for={{title, from, hours, color} <- [{"Count", -20, 8, "success"}, {"Print", -10, 6, "accent"}]}
+        from={~U[2026-11-30 10:00:00Z]}
+        id={"p-gantt-#{title}"}
+        title={title}
+        bars={[%{from: DateTime.add(@now, from, :hour), to: DateTime.add(@now, from + hours, :hour), color: color}]}
+      />
+    </.gantt>
+    """
+  end
+
   def preview(%{of: "toggle-group"} = assigns) do
     ~H"""
     <.toggle_group name="p-days" label="Open on" value={["mon"]}>
@@ -1120,6 +1220,28 @@ defmodule LanternDemoWeb.Examples.Previews do
       <:toggle value="tue">Tue</:toggle>
       <:toggle value="wed">Wed</:toggle>
     </.toggle_group>
+    """
+  end
+
+  def preview(%{of: "selection-bar"} = assigns) do
+    ~H"""
+    <.selection_bar count={3} on_clear="noop">
+      <.button size="sm">Archive</.button>
+    </.selection_bar>
+    """
+  end
+
+  def preview(%{of: "field-rows"} = assigns) do
+    ~H"""
+    <.field_rows rows={["ada@example.com", "tom@example.com"]} label="Alerts go to" on_add="noop" on_remove="noop">
+      <:row :let={email}><.input name="p-emails[]" value={email} aria-label="E-mail" size="sm" /></:row>
+    </.field_rows>
+    """
+  end
+
+  def preview(%{of: "env-input"} = assigns) do
+    ~H"""
+    <.env_input id="p-env" name="p-env" label="Variables" rows={3} placeholder="PORT=4000" />
     """
   end
 

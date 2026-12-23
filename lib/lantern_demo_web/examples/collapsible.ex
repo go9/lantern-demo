@@ -16,6 +16,14 @@ defmodule LanternDemoWeb.Examples.Collapsible do
   </.collapsible>
   """
 
+  example :subtitle, "With what is inside", "Say it in short, and put a badge at the end.", ~S"""
+  <.collapsible subtitle="3 people, 2 teams and everybody who has the link">
+    <:header><.icon name="eye" />Who may read it</:header>
+    <:trailing><.badge size="sm" color="warning">1 changed</.badge></:trailing>
+    Mira, Jonas and Ada.
+  </.collapsible>
+  """
+
   example :remember,
           "Remember the choice",
           "Open or close it and load the page again. The browser remembers it under this name.",
@@ -36,6 +44,13 @@ defmodule LanternDemoWeb.Examples.Collapsible do
           </.collapsible>
           <p><.button phx-click="comment">Add a comment</.button></p>
           """
+
+  example :quiet, "Without a box", "A small line for details inside other content.", ~S"""
+  <.collapsible id="quiet" variant="quiet">
+    <:header>Details</:header>
+    Checked against the last 30 days.
+  </.collapsible>
+  """
 
   @keyboard [{["Enter"], "Open or close the section."}, {["Space"], "The same."}]
   @accessibility [

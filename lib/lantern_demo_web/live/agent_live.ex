@@ -101,6 +101,8 @@ defmodule LanternDemoWeb.AgentLive do
               source={~S'''
               /* assets/css/app.css, after lantern_ui.css */
               @import "../../deps/lantern_ui/priv/static/lantern_ui_agent.css";
+              /* only for data-lantern-theme="beautiful" */
+              @import "../../deps/lantern_ui/priv/static/lantern_ui_preset_beautiful.css";
               '''}
             />
             <.code
