@@ -90,6 +90,35 @@ defmodule LanternDemoWeb.Examples.Sortable do
           </div>
           """
 
+  example :cards,
+          "As cards",
+          "A grip, a place, controls, and buttons for people who cannot drag. What is locked stays.",
+          ~S"""
+          <.sortable id="checks" key="checks" group="checks" aria-label="Checks" on_drop="sort-checks" reorder>
+            <.stack gap="sm">
+              <.sortable_item id="check-start" value="start" label="Start" locked>
+                <strong>Start</strong>
+                <p>Always the first.</p>
+              </.sortable_item>
+              <.sortable_item
+                :for={{check, n} <- Enum.with_index(@checks, 1)}
+                id={"check-#{check}"}
+                value={check}
+                position={n}
+                label={check}
+              >
+                <strong>{check}</strong>
+                <p>Runs on every order.</p>
+                <:actions><.switch id={"on-#{check}"} name={check} checked aria-label={check} /></:actions>
+                <:footer>
+                  <.badge size="sm">Draft</.badge>
+                  <.move_buttons label={check} />
+                </:footer>
+              </.sortable_item>
+            </.stack>
+          </.sortable>
+          """
+
   @keyboard [
     {["Tab"], "Move to an item."},
     {["Alt", "↑"], "Move it up in a reorder list."},
@@ -112,6 +141,7 @@ defmodule LanternDemoWeb.Examples.Sortable do
         {"done", "Done", ["Dark mode"]}
       ],
       steps: ~w(Build Test Release),
+      checks: ~w(Address Payment Stock),
       mail: ~w(Invoice Welcome Digest)
     )
   end
@@ -130,6 +160,9 @@ defmodule LanternDemoWeb.Examples.Sortable do
 
   def handle_event("sort-steps", %{"ids" => ids, "before_id" => before}, socket),
     do: {:noreply, update(socket, :steps, &put(&1, known(&1, ids), before))}
+
+  def handle_event("sort-checks", %{"ids" => ids, "before_id" => before}, socket),
+    do: {:noreply, update(socket, :checks, &put(&1, known(&1, ids), before))}
 
   def handle_event("archive", %{"ids" => ids, "to" => "archive"}, socket),
     do: {:noreply, update(socket, :mail, &(&1 -- ids))}

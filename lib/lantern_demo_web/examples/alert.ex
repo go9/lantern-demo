@@ -56,6 +56,19 @@ defmodule LanternDemoWeb.Examples.Alert do
           <.button :if={!@tip} size="sm" phx-click="show-tip">Show the tip again</.button>
           """
 
+  example :line,
+          "On one line",
+          "Without a title it is one line, with its button at the end.",
+          ~S"""
+          <.stack gap="sm">
+            <.alert color="warning">
+              You see an older version.
+              <:actions><.button size="sm" phx-click="show-tip">Show the newest</.button></:actions>
+            </.alert>
+            <.alert color="danger">2 of 14 orders could not be archived.</.alert>
+          </.stack>
+          """
+
   def init(socket), do: assign(socket, paid: false, tip: true)
 
   def handle_event("add-card", _params, socket), do: {:noreply, assign(socket, paid: true)}

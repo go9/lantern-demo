@@ -78,6 +78,18 @@ defmodule LanternDemoWeb.Examples.Input do
           </.stack>
           """
 
+  example :suggestions,
+          "Suggestions",
+          "The browser shows them while people type. They can write something else too.",
+          ~S"""
+          <.input
+            id="pickup"
+            name="city"
+            label="Pick up in"
+            suggestions={["Amsterdam", "Barcelona", "Berlin", "Lisbon"]}
+          />
+          """
+
   @accessibility [
     "The label, the help text and the error are tied to the field, so a screen reader reads them together.",
     "A placeholder is not a label. Always set label, or aria-label where there is no room."

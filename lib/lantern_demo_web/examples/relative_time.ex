@@ -35,7 +35,7 @@ defmodule LanternDemoWeb.Examples.RelativeTime do
   example :format, "The time itself", "In the time zone and the language of the reader.", ~S"""
   <.table>
     <.table_body>
-      <.table_row :for={format <- ~w(date datetime time full)}>
+      <.table_row :for={format <- ~w(date datetime time full numeric numeric_full)}>
         <:cell>{format}</:cell>
         <:cell><.relative_time datetime={@paid_at} format={format} /></:cell>
       </.table_row>

@@ -35,6 +35,14 @@ defmodule LanternDemoWeb.Examples.Pagination do
   />
   """
 
+  example :simple, "In a small place", "Only back, on, and where people are.", ~S"""
+  <.pagination
+    variant="simple"
+    meta={@meta}
+    patch_fn={&"/components/pagination?#{Plug.Conn.Query.encode(&1)}"}
+  />
+  """
+
   def params(params, socket) do
     size = number(params["page_size"], 10, 100)
     pages = ceil(248 / size)

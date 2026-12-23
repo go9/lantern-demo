@@ -1181,6 +1181,22 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
+  def preview(%{of: "selection-bar"} = assigns) do
+    ~H"""
+    <.selection_bar count={3} on_clear="noop">
+      <.button size="sm">Archive</.button>
+    </.selection_bar>
+    """
+  end
+
+  def preview(%{of: "field-rows"} = assigns) do
+    ~H"""
+    <.field_rows rows={["ada@example.com", "tom@example.com"]} label="Alerts go to" on_add="noop" on_remove="noop">
+      <:row :let={email}><.input name="p-emails[]" value={email} aria-label="E-mail" size="sm" /></:row>
+    </.field_rows>
+    """
+  end
+
   def preview(%{of: "theme"} = assigns) do
     ~H"""
     <div class="row">

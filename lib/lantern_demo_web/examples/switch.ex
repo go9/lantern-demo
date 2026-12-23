@@ -59,12 +59,39 @@ defmodule LanternDemoWeb.Examples.Switch do
   </.stack>
   """
 
+  example :row,
+          "With fields",
+          "While it is on, the row shows the fields that belong to it.",
+          ~S"""
+          <form id="hours-form" phx-submit="hours">
+            <.stack gap="sm">
+              <.switch_row
+                :for={{day, open} <- [{"Monday", true}, {"Saturday", true}, {"Sunday", false}]}
+                id={"open-#{day}"}
+                name={"open[#{day}]"}
+                label={day}
+                checked={open}
+                off="Closed"
+              >
+                <.input type="time" name={"from[#{day}]"} value="09:00" aria-label="From" size="sm" />
+                <.input type="time" name={"to[#{day}]"} value="17:00" aria-label="To" size="sm" />
+              </.switch_row>
+              <div><.button variant="solid">Save hours</.button></div>
+            </.stack>
+          </form>
+          """
+
   @keyboard [{["Space"], "Turn the switch on or off."}]
 
   def init(socket), do: assign(socket, public: false, asked: 1)
 
   def handle_event("public", %{"public" => on}, socket),
     do: {:noreply, assign(socket, public: on == "true")}
+
+  def handle_event("hours", %{"open" => open}, socket) do
+    days = for {day, "true"} <- open, do: day
+    {:noreply, LanternUI.send_toast(socket, :success, "Open on #{length(days)} days")}
+  end
 
   def handle_event("agree", _params, socket), do: {:noreply, assign(socket, asked: 2)}
 

@@ -43,6 +43,13 @@ defmodule LanternDemoWeb.Examples.Agent.CodeBlock do
   <.code_block filename="deploy.sh" code={@script} />
   """
 
+  example :folded,
+          "Folded, and as a file",
+          "Start folded when it is long. Download saves it under its name.",
+          ~S"""
+          <.code_block id="notes" filename="notes.txt" code={@notes} numbers={false} download folded />
+          """
+
   @accessibility [
     "Line numbers are not text, so nobody copies them along.",
     "Screen readers hear “Added” or “Removed” before a changed line."
@@ -53,6 +60,7 @@ defmodule LanternDemoWeb.Examples.Agent.CodeBlock do
       assign(socket,
         before: @before,
         now: @code,
+        notes: Enum.map_join(1..24, "\n", &"#{&1}. Call customer #{&1 * 7} back."),
         script: "mix assets.deploy\nmix release --overwrite"
       )
 

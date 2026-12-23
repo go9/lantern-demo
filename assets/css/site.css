@@ -139,6 +139,7 @@ summary:not(.stage *) { width: fit-content; cursor: pointer; }
 .example { position: relative; }
 .replay { position: absolute; top: 8px; right: 8px; }
 iframe { display: block; width: 100%; height: 260px; border: 0; }
+iframe[src$="/app-shell/shell"] { height: 420px; }
 .framed > :not(#acme, #recipes, #orders) { padding: 24px; }
 .service { display: flex; align-items: center; gap: 6px; font-weight: 600; }
 .service + small { color: var(--lantern-fg-muted); }

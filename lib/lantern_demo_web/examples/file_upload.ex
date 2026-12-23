@@ -42,6 +42,14 @@ defmodule LanternDemoWeb.Examples.FileUpload do
           </form>
           """
 
+  example :button, "Only a button", "For one more file where an area is too much.", ~S"""
+  <form id="logo-form" phx-change="validate">
+    <.file_upload upload={@uploads.logo} on_cancel="cancel-logo" variant="button">
+      Upload a logo
+    </.file_upload>
+  </form>
+  """
+
   @keyboard [
     {["Enter"], "On the area: open the dialog of your computer to choose files."},
     {["Ctrl", "V"], "Add the files you copied, from anywhere on the page."}
@@ -57,6 +65,7 @@ defmodule LanternDemoWeb.Examples.FileUpload do
     socket
     |> allow(:photos, accept: ~w(image/*), max_entries: 5)
     |> allow(:backup, accept: :any, max_entries: 3)
+    |> allow(:logo, accept: ~w(image/*), max_entries: 1)
     |> allow(:contract, accept: ~w(.pdf), max_entries: 1, max_file_size: 1_000_000)
   end
 
@@ -73,6 +82,9 @@ defmodule LanternDemoWeb.Examples.FileUpload do
 
   def handle_event("cancel-backup", %{"ref" => ref}, socket),
     do: {:noreply, cancel_upload(socket, :backup, ref)}
+
+  def handle_event("cancel-logo", %{"ref" => ref}, socket),
+    do: {:noreply, cancel_upload(socket, :logo, ref)}
 
   def handle_event("cancel-contract", %{"ref" => ref}, socket),
     do: {:noreply, cancel_upload(socket, :contract, ref)}

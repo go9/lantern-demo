@@ -28,7 +28,7 @@ defmodule LanternDemo.MixProject do
       # lantern_ui 0.12.0 from git, at a pinned sha of epic/open-source-ready. Repin when
       # lantern-ui releases it.
       {:lantern_ui,
-       github: "go9/lantern-ui", ref: "beb3d4b2afa7aed439e4c4e572c1cee0648b871c", override: true},
+       github: "go9/lantern-ui", ref: "dc1ff236a5162414f222ffd91ebb77e8d42ec36e", override: true},
       {:lantern_s3, github: "go9/lantern-s3"},
       {:phoenix, "~> 1.8"},
       {:phoenix_live_view, "~> 1.1"},

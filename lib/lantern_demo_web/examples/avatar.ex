@@ -19,4 +19,12 @@ defmodule LanternDemoWeb.Examples.Avatar do
   <.avatar :for={size <- ~w(xs sm md lg)} initials="PS" size={size} />
   <.avatar :for={size <- ~w(xs sm md lg)} initials="A" size={size} shape="square" />
   """
+
+  example :group, "Several people", "They overlap, and a number stands for the rest.", ~S"""
+  <.avatar_group label="Priya, Tom, Lena and 3 more" more={3}>
+    <.avatar initials="PS" size="sm" />
+    <.avatar initials="TB" size="sm" />
+    <.avatar initials="LF" size="sm" />
+  </.avatar_group>
+  """
 end

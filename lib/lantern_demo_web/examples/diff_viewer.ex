@@ -61,15 +61,19 @@ defmodule LanternDemoWeb.Examples.DiffViewer do
   />
   """
 
-  example :patch, "From a patch", "The changes of a file as Git writes them, with its name.", ~S"""
-  <.diff_viewer id="config-patch" filename="config/web.yaml" patch={@patch} style="max-height: 12rem" />
-  """
+  example :patch,
+          "From a patch",
+          "The changes of a file as Git writes them, with its name.",
+          ~S"""
+          <.diff_viewer id="config-patch" filename="config/web.yaml" patch={@patch} style="max-height: 12rem" />
+          """
 
   example :same, "Nothing changed", "Equal texts say so.", ~S"""
   <.diff_viewer id="config-same" old={@live} new={@live} />
   """
 
-  def init(socket), do: assign(socket, old: @old, new: @new, live: @old, draft: @new, patch: @patch)
+  def init(socket),
+    do: assign(socket, old: @old, new: @new, live: @old, draft: @new, patch: @patch)
 
   def handle_event("restore", _params, socket),
     do: {:noreply, assign(socket, new: socket.assigns.old)}

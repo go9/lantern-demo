@@ -83,8 +83,9 @@ defmodule LanternDemoWeb.Examples.Select do
             id="task-state"
             name="task-state"
             aria-label="State"
-            value="todo"
+            value={@state}
             variant="text"
+            on_change="state"
             options={[
               {"Open", [%{label: "To do", value: "todo", color: "info"}, %{label: "Doing", value: "doing", color: "warning"}]},
               {"Closed", [%{label: "Done", value: "done", color: "success"}]}
@@ -110,10 +111,19 @@ defmodule LanternDemoWeb.Examples.Select do
   ]
 
   def init(socket),
-    do: assign(socket, role: "member", help: help("member"), notify: ["Orders", "Refunds"])
+    do:
+      assign(socket,
+        role: "member",
+        help: help("member"),
+        notify: ["Orders", "Refunds"],
+        state: "todo"
+      )
 
   def handle_event("role", %{"role" => role}, socket),
     do: {:noreply, assign(socket, role: role, help: help(role))}
+
+  def handle_event("state", %{"value" => [state]}, socket),
+    do: {:noreply, assign(socket, state: state)}
 
   # A form sends no `notify` when nothing is chosen.
   def handle_event("notify", params, socket),

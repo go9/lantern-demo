@@ -22,7 +22,7 @@ defmodule LanternDemoWeb.Examples.Badge do
   example :count, "Count", "Next to a word, in a button or a tab.", ~S"""
   <.button phx-click="read">
     Inbox
-    <.badge :if={@unread > 0} size="sm" color="accent" variant="solid">{@unread}</.badge>
+    <.badge :if={@unread > 0} count size="sm" color="accent" variant="solid">{@unread}</.badge>
   </.button>
   """
 
