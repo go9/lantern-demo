@@ -96,6 +96,20 @@ defmodule LanternDemoWeb.Examples.Agent.TaskPlan do
   </.task_plan>
   """
 
+  example :finished, "Finished", "One line that opens to show the steps.", ~S"""
+  <.task_plan
+    id="finished"
+    title="Send the week's invoices"
+    state="done"
+    started_at={~U[2026-12-01 09:00:00Z]}
+    finished_at={~U[2026-12-01 09:01:12Z]}
+  >
+    <:step state="done" result="18 orders">Collect the orders</:step>
+    <:step state="done" result="18 invoices">Write the invoices</:step>
+    <:step state="skipped">Remind late payers</:step>
+  </.task_plan>
+  """
+
   @keyboard [
     {["Enter"], "In a step that is edited: adds one below."},
     {["Backspace"], "In an empty step: removes it."},

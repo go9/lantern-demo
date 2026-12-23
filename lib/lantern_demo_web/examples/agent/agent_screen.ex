@@ -43,6 +43,12 @@ defmodule LanternDemoWeb.Examples.Agent.AgentScreen do
   <.agent_screen id="connecting" name="Agent" connecting />
   """
 
+  example :recorded, "Recorded", "The red clock runs from the time you give it.", ~S"""
+  <.agent_screen id="recorded" name="Scoop Ops" recording_since={@since}>
+    <img src="/agent-screen.svg" alt="" />
+  </.agent_screen>
+  """
+
   @keyboard [
     {["Enter"], "Opens the large view."},
     {["Escape"], "Closes it. The focus goes back to the card."}
@@ -52,7 +58,7 @@ defmodule LanternDemoWeb.Examples.Agent.AgentScreen do
     "Screen readers hear when it connects and when a recording starts."
   ]
 
-  def init(socket), do: assign(socket, recording_since: nil)
+  def init(socket), do: assign(socket, recording_since: nil, since: DateTime.utc_now())
 
   def handle_event("record", _params, socket),
     do: {:noreply, assign(socket, recording_since: DateTime.utc_now())}

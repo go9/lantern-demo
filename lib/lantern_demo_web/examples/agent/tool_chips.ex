@@ -102,6 +102,16 @@ defmodule LanternDemoWeb.Examples.Agent.ToolChips do
     {2500, label: "2 tool calls", finished_at: DateTime.add(DateTime.utc_now(), 4)}
   ])
 
+  example :files,
+          "Only files",
+          "What a change touched. Without a diff a file is only text.",
+          ~S"""
+          <.tool_chips id="files" label="Edited 2 files" more={3}>
+            <:file name="prices.ex" added={6} removed={1} diff={"-  round(price)\n+  Decimal.round(price, 2)"} />
+            <:file name="README.md" added={2} />
+          </.tool_chips>
+          """
+
   @keyboard [
     {["Enter"], "Opens or closes the list, or the focused tool."},
     {["Tab"], "Shows the diff of the focused file."},
