@@ -31,6 +31,8 @@ defmodule LanternDemoWeb.Site.Catalog do
         "combobox typeahead lookup search select suggestions"},
        {C.TagsInput, "Tags input", "A field for a list of short texts.",
         "chips tokens labels multiple emails list"},
+       {C.FileUpload, "File upload", "A drop area, and a row for each file.",
+        "dropzone drag drop attachment upload progress paste"},
        {C.Checkbox, "Checkbox", "Turn one option on, or several in a list.",
         "tick check multiple boolean"},
        {C.Radio, "Radio", "Choose exactly one option.", "option group single choice cards"},

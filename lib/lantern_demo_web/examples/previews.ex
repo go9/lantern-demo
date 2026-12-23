@@ -664,6 +664,17 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
+  def preview(%{of: "file-upload"} = assigns) do
+    ~H"""
+    <.file_upload
+      id="p-upload"
+      label="Photos"
+      on_cancel="none"
+      upload={%Phoenix.LiveView.UploadConfig{name: :p, ref: "p-upload-input", accept: ".jpg,.png"}}
+    />
+    """
+  end
+
   def preview(%{of: "theme"} = assigns) do
     ~H"""
     <div class="row">
