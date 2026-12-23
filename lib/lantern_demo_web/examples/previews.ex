@@ -624,9 +624,43 @@ defmodule LanternDemoWeb.Examples.Previews do
 
   # Agent
 
+  def preview(%{of: "chat"} = assigns) do
+    ~H"""
+    <.chat id="p-chat">
+      <.chat_message from="user">Compare the summers</.chat_message>
+      <.chat_message title="Trends" detail="Sales" time="2s">Mint is up 12%.</.chat_message>
+    </.chat>
+    """
+  end
+
   def preview(%{of: "loading-state"} = assigns) do
     ~H"""
     <.loading_state id="p-loading-state" label="Reading 12 files" />
+    """
+  end
+
+  def preview(%{of: "prompt-bar"} = assigns) do
+    ~H"""
+    <.prompt_bar id="p-prompt-bar" placeholder="Ask about your flavors" on_send="send" />
+    """
+  end
+
+  def preview(%{of: "search"} = assigns) do
+    ~H"""
+    <.search id="p-search" placeholder="Search flavors…">
+      <:result>Compare seasonal flavors</:result>
+      <:result>Audit sugar costs</:result>
+    </.search>
+    """
+  end
+
+  def preview(%{of: "sidebar-nav"} = assigns) do
+    ~H"""
+    <.sidebar_nav id="p-sidebar-nav" search={false}>
+      <:item label="New chat"><.icon name="pencil-square" /></:item>
+      <:chat label="Supplier records" active />
+      <:chat label="Flavor page ticket" />
+    </.sidebar_nav>
     """
   end
 
