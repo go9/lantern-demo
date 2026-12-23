@@ -88,14 +88,14 @@ defmodule LanternDemoWeb.Examples.DataTable do
 
   example :layouts,
           "Columns and cards",
-          "People choose what they see. The layout is in the address, and the browser remembers hidden columns.",
+          "People choose what they see. The layout is in the address, and the browser remembers the columns. Type starts hidden.",
           ~S"""
           <.data_table
             id="files"
             rows={[
-              %{id: 1, name: "Annual report.pdf", owner: "Priya Shah", size: "2.4 MB"},
-              %{id: 2, name: "Logo.svg", owner: "Tom Becker", size: "12 KB"},
-              %{id: 3, name: "Interview.mp3", owner: "Lena Fischer", size: "48 MB"}
+              %{id: 1, name: "Annual report.pdf", owner: "Priya Shah", size: "2.4 MB", type: "PDF"},
+              %{id: 2, name: "Logo.svg", owner: "Tom Becker", size: "12 KB", type: "Image"},
+              %{id: 3, name: "Interview.mp3", owner: "Lena Fischer", size: "48 MB", type: "Sound"}
             ]}
             meta={@one_page}
             path="/components/data-table"
@@ -105,6 +105,7 @@ defmodule LanternDemoWeb.Examples.DataTable do
           >
             <:col :let={file} label="Name">{file.name}</:col>
             <:col :let={file} label="Owner">{file.owner}</:col>
+            <:col :let={file} label="Type" hidden>{file.type}</:col>
             <:col :let={file} label="Size" numeric>{file.size}</:col>
             <:card :let={file}>
               <strong>{file.name}</strong>
@@ -134,7 +135,7 @@ defmodule LanternDemoWeb.Examples.DataTable do
 
   example :tree,
           "Rows below rows",
-          "Rows open in the browser, which remembers it. When the table is narrow, the other columns become a second line. With the keyboard: J, K, Enter and the arrows.",
+          "Rows open in the browser, which remembers it. The arrow is in the main column. When the table is narrow, the other columns become a second line. With the keyboard: J, K, Enter and the arrows.",
           ~S"""
           <.data_table
             id="tasks"
@@ -153,7 +154,8 @@ defmodule LanternDemoWeb.Examples.DataTable do
             row_navigate={&"/components/tree?task=#{&1.id}"}
             data-lantern-list-nav="page"
           >
-            <:col :let={task} label="Task" truncate>{task.title}</:col>
+            <:col :let={task} label="No.">{task.id}</:col>
+            <:col :let={task} label="Task" main truncate>{task.title}</:col>
             <:col :let={task} label="State" hide_below="sm">{task.state}</:col>
             <:stacked :let={task}>{task.state}</:stacked>
           </.data_table>
@@ -168,9 +170,9 @@ defmodule LanternDemoWeb.Examples.DataTable do
 
   @accessibility [
     "It is a real table. A sorted header says so, and hidden text names the column of row actions.",
-    "The first cell names the checkbox of its row.",
+    "The main cell names the checkbox of its row.",
     "Give every row_menu a label that says which row it is.",
-    "A row with row_navigate is one real link, named by its first cell."
+    "A row with row_navigate is one real link, named by its main cell."
   ]
 
   @pages [{"/pricing", "Search"}, {"/docs", "Newsletter"}, {"/", "Direct"}]
