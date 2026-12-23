@@ -70,6 +70,16 @@ defmodule LanternDemoWeb.Examples.Agent.FineTuneCard do
   </.fine_tune_card>
   """
 
+  example :working,
+          "The agent at work",
+          "Without a label it says what the state is. Nothing here is required but a title.",
+          ~S"""
+          <.fine_tune_card id="cone" title="Cone" state="working" on_change="cone">
+            <:number name="scoops" label="Scoops" value={@cone["scoops"]} default={2} min={1} max={5} />
+            <:select name="shape" label="Shape" value={@cone["shape"]} options={["Waffle", "Sugar", "Cup"]} />
+          </.fine_tune_card>
+          """
+
   @keyboard [
     {["Tab"], "Goes to the next number, choice or list."},
     {["↑", "↓"], "One step up or down in a number."},
@@ -82,7 +92,11 @@ defmodule LanternDemoWeb.Examples.Agent.FineTuneCard do
   ]
 
   def init(socket),
-    do: assign(socket, voice: %{"tone" => "Warm", "speed" => "1.0", "pause" => "250"})
+    do:
+      assign(socket,
+        voice: %{"tone" => "Warm", "speed" => "1.0", "pause" => "250"},
+        cone: %{"scoops" => "3", "shape" => "Waffle"}
+      )
 
   def handle_event("tune", params, socket) do
     values = Map.take(params, Map.keys(@fresh))
@@ -91,4 +105,5 @@ defmodule LanternDemoWeb.Examples.Agent.FineTuneCard do
   end
 
   def handle_event("voice", params, socket), do: {:noreply, assign(socket, voice: params)}
+  def handle_event("cone", params, socket), do: {:noreply, assign(socket, cone: params)}
 end

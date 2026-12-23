@@ -79,6 +79,30 @@ defmodule LanternDemoWeb.Examples.Agent.AutomationSentence do
   </.automation_sentence>
   """
 
+  example :blank,
+          "From nothing",
+          "The options come up as you write. It can be turned on once it says when and what.",
+          ~S"""
+          <.automation_sentence
+            id="blank"
+            title="New automation"
+            placeholder="When an order ships, …"
+            value={@blank.value}
+            ready={ready?(@blank.value)}
+            enabled={@blank.enabled}
+            on_change="blank"
+            on_toggle="blank-toggle"
+          >
+            <:option
+              :for={option <- @options}
+              value={option.id}
+              label={option.label}
+              kind={option.kind}
+              after={option[:after]}
+            />
+          </.automation_sentence>
+          """
+
   @keyboard [
     {["Tab"],
      "Takes the option that stands in grey. Without one it goes on to the next control."},
@@ -93,8 +117,13 @@ defmodule LanternDemoWeb.Examples.Agent.AutomationSentence do
     "A tag is a menu button that says what it is, for instance “Trigger: an order ships”."
   ]
 
-  def init(socket),
-    do: assign(socket, options: @options, logo: "When {waves}, {mail} ")
+  def init(socket) do
+    assign(socket,
+      options: @options,
+      logo: "When {waves}, {mail} ",
+      blank: %{value: "", enabled: nil}
+    )
+  end
 
   def handle_event("write", %{"value" => value}, socket),
     do: {:noreply, play(socket, :rule, [{0, value: value, writing: false}])}
@@ -104,6 +133,12 @@ defmodule LanternDemoWeb.Examples.Agent.AutomationSentence do
 
   def handle_event("logo", %{"value" => value}, socket),
     do: {:noreply, assign(socket, logo: value)}
+
+  def handle_event("blank", %{"value" => value}, socket),
+    do: {:noreply, update(socket, :blank, &%{&1 | value: value})}
+
+  def handle_event("blank-toggle", %{"enabled" => enabled}, socket),
+    do: {:noreply, update(socket, :blank, &%{&1 | enabled: enabled})}
 
   # It needs something that starts it and something to do.
   defp ready?(value) do

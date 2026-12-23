@@ -90,6 +90,17 @@ defmodule LanternDemoWeb.Examples.Agent.Flowchart do
           </.flowchart>
           """
 
+  example :ways,
+          "Two ways in",
+          "A step can wait for more than one, and one that starts something follows none.",
+          ~S"""
+          <.flowchart id="ways" label="How an order gets to the kitchen">
+            <:step id="web" title="Web shop" caption="Paid online" width={168} />
+            <:step id="counter" title="Counter" caption="Paid in cash" from={[]} width={168} />
+            <:step id="ticket" title="Print a ticket" from={["web", "counter"]} width={220} />
+          </.flowchart>
+          """
+
   @keyboard [
     {["Tab"], "Goes through the cards and their lists, in the order of the steps."},
     {["Enter"], "Selects the card, and once more lets it go."},
