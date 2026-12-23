@@ -15,6 +15,24 @@ defmodule LanternDemoWeb.Site.Moved do
     ["docs", "tools"] => "/db"
   }
 
+  # Components that the library folds into another one or removes.
+  @replaced %{
+    "menu" => "dropdown",
+    "action-bar" => "dropdown",
+    "date-range-popover" => "date-picker",
+    "resource-list" => "list-row",
+    "inspector" => "description-list",
+    "side-panel" => "sheet",
+    "waterfall" => "timeline",
+    "meter" => "progress",
+    "navlist" => "app-shell",
+    "media-tile" => "card",
+    "thumbnail" => "card",
+    "price-grid" => "table",
+    "scroll-area" => "card",
+    "state-glyph" => "status-glyph"
+  }
+
   def init(opts), do: opts
 
   def call(conn, _opts) do
@@ -25,6 +43,9 @@ defmodule LanternDemoWeb.Site.Moved do
   end
 
   defp target(["components", "theming"]), do: "/docs/foundations/colors"
+
+  defp target(["components", slug]) when is_map_key(@replaced, slug),
+    do: "/components/#{@replaced[slug]}"
 
   # A component without examples here still has its old page.
   defp target(["components", slug]) do

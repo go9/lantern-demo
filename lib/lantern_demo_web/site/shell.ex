@@ -21,7 +21,7 @@ defmodule LanternDemoWeb.Site.Shell do
     "Status and feedback" => "check-circle",
     "Overlays" => "window",
     "Navigation and layout" => "map-pin",
-    "Chat, media and theme" => "photo",
+    "Chat and theme" => "photo",
     "Guides" => "information-circle",
     "Blocks" => "document",
     "Tools" => "folder"

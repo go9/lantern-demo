@@ -1,7 +1,8 @@
 defmodule LanternDemoWeb.Site.Catalog do
   @moduledoc """
-  Every Lantern component once: its name, what it is for, and the everyday words people
-  search with. Functions, attributes and slots come from the library itself.
+  Every Lantern component that stays: its name, what it is for, and the everyday words people
+  search with. Functions, attributes and slots come from the library itself, and the examples
+  from the module in `LanternDemoWeb.Examples` with the same name.
   """
   alias LanternDemoWeb.Docs.Nav
   alias LanternUI.Components, as: C
@@ -12,11 +13,8 @@ defmodule LanternDemoWeb.Site.Catalog do
        {C.Button, "Button", "Runs an action or follows a link.",
         "submit action link click cta icon"},
        {C.Dropdown, "Dropdown", "A button that opens a list of actions.",
-        "menu actions more kebab"},
-       {C.Menu, "Menu", "A menu button or a full menu bar.", "context actions menubar options"},
-       {C.Kbd, "Kbd", "A key or shortcut, drawn as keys.", "keyboard shortcut hotkey key"},
-       {C.ActionBar, "Action bar", "Page actions that fold into a menu when space runs out.",
-        "toolbar buttons overflow"}
+        "menu actions more kebab context options"},
+       {C.Kbd, "Kbd", "A key or shortcut, drawn as keys.", "keyboard shortcut hotkey key"}
      ]},
     {"Forms",
      [
@@ -40,9 +38,7 @@ defmodule LanternDemoWeb.Site.Catalog do
      [
        {C.Calendar, "Calendar", "One month of days to pick from.", "month date day grid"},
        {C.DatePicker, "Date picker", "Type or pick a date, a time or both.",
-        "calendar day time datetime date range"},
-       {C.DateRangePopover, "Date range popover", "Pick a period, with presets and a comparison.",
-        "date range period from to last 30 days compare"},
+        "calendar day time datetime date range period from to"},
        {C.DatetimeField, "Datetime field", "Edit a date or time one part at a time.",
         "date time segmented input"}
      ]},
@@ -54,14 +50,8 @@ defmodule LanternDemoWeb.Site.Catalog do
        {C.Sortable, "Sortable", "Drag items to reorder or move them between lists.",
         "drag drop reorder kanban board"},
        {C.ListRow, "List row", "One dense, clickable line in a list.", "item inbox issue row"},
-       {C.ResourceList, "Resource list", "A plain index of projects, files or servers.",
-        "index items cards list"},
        {C.DescriptionList, "Description list", "Labels and values for one record.",
         "details properties key value show page"},
-       {C.Inspector, "Inspector", "A side column with one record's properties.",
-        "properties details sidebar rail"},
-       {C.PriceGrid, "Price grid", "Pick one priced option from a matrix.",
-        "matrix variants options cells"},
        {C.Pagination, "Pagination", "Move through pages of results.", "pager next previous page"}
      ]},
     {"Charts and activity",
@@ -71,13 +61,10 @@ defmodule LanternDemoWeb.Site.Catalog do
        {C.Stat, "Stat", "One number with its label and trend.", "metric kpi number tile"},
        {C.Timeline, "Timeline", "Events in the order they happened.",
         "history activity feed log steps"},
-       {C.Waterfall, "Waterfall", "Steps drawn as bars on one time axis.",
-        "trace gantt spans timing"},
        {C.LogView, "Log view", "Timestamped log lines with a severity.",
         "logs console terminal output"},
-       {C.Meter, "Meter", "A value inside a known range.", "gauge usage quota level capacity"},
        {C.Progress, "Progress", "How much of a task is done, as a bar or ring.",
-        "bar ring percent loading completion"}
+        "bar ring percent loading completion meter gauge usage quota"}
      ]},
     {"Status and feedback",
      [
@@ -86,7 +73,7 @@ defmodule LanternDemoWeb.Site.Catalog do
        {C.Toast, "Toast", "A short message that goes away by itself.",
         "notification snackbar flash message"},
        {C.Badge, "Badge", "A short status or count.", "tag chip pill label status"},
-       {C.StateGlyph, "State glyph", "Small marks for status, priority and runs.",
+       {C.StateGlyph, "Status glyph", "Small marks for status and priority.",
         "status icon priority dot indicator"},
        {C.EmptyState, "Empty state", "What to show when there is nothing yet.",
         "blank zero no results placeholder"},
@@ -102,7 +89,7 @@ defmodule LanternDemoWeb.Site.Catalog do
        {C.AlertDialog, "Alert dialog", "Ask before something that cannot be undone.",
         "confirm confirmation delete are you sure"},
        {C.Sheet, "Sheet", "A panel that slides in from an edge.",
-        "drawer slideover side panel offcanvas"},
+        "drawer slideover side panel offcanvas inspector"},
        {C.Command, "Command", "Search and run anything from the keyboard.",
         "palette spotlight cmdk quick search shortcut"},
        {C.Popover, "Popover", "Content that floats next to its button.",
@@ -114,29 +101,22 @@ defmodule LanternDemoWeb.Site.Catalog do
      [
        {C.Layout, "App shell", "Top bar, sidebar and page header around an app.",
         "layout sidebar navigation header page stack"},
-       {C.SidePanel, "Side panel", "A right-hand panel people can close.",
-        "drawer sidebar collapsible"},
        {C.Tabs, "Tabs", "Switch between views of the same thing.",
         "segmented control pills views"},
        {C.Breadcrumb, "Breadcrumb", "The path from the top of the app to this page.",
         "path trail location"},
        {C.Accordion, "Accordion", "Sections that open and close in place.",
         "collapse expand faq disclosure"},
-       {C.Navlist, "Navlist", "A vertical list of links.", "sidebar navigation menu links"},
        {C.Card, "Card", "A titled surface for related content.", "panel box container tile"},
-       {C.ScrollArea, "Scroll area", "A region that scrolls on its own.", "overflow scrollbar"},
        {C.Separator, "Separator", "A line between two groups.", "divider rule hr line"}
      ]},
-    {"Chat, media and theme",
+    {"Chat and theme",
      [
        {C.Message, "Message", "One chat message with its sender and time.",
         "chat bubble conversation"},
        {C.MessageScroller, "Message scroller", "A transcript that follows new messages.",
         "chat conversation stream transcript"},
        {C.Avatar, "Avatar", "Initials or a picture for a person.", "user profile photo initials"},
-       {C.MediaTile, "Media tile", "An image tile for grids and galleries.",
-        "image gallery photo card grid thumbnail"},
-       {C.Thumbnail, "Thumbnail", "A small image that enlarges on hover.", "image preview photo"},
        {C.Theme, "Theme", "Change tokens while the app runs.",
         "dark mode light colors tokens branding"}
      ]}
@@ -152,8 +132,9 @@ defmodule LanternDemoWeb.Site.Catalog do
     "progress" => "progress-meter"
   }
 
-  # A component with its own examples module has moved to the new page.
-  @examples %{"button" => LanternDemoWeb.Examples.Button}
+  # Functions the library will fold into another one or remove. New code should not learn them.
+  @leaving ~w(dropdown_custom line_chart area_chart bar_chart chart_settings page_header
+              state_glyph run_glyph sync_glyph source_glyph)a
 
   @doc "All components, by name."
   def all, do: Enum.sort_by(entries(), & &1.name)
@@ -172,8 +153,8 @@ defmodule LanternDemoWeb.Site.Catalog do
         words: words,
         purpose: purpose,
         module: module,
-        examples: @examples[slug],
-        path: old_path(slug) || "/components/#{slug}"
+        examples: examples(name),
+        path: old_path(slug, name) || "/components/#{slug}"
       }
     end
   end
@@ -206,7 +187,9 @@ defmodule LanternDemoWeb.Site.Catalog do
 
   @doc "Public functions of a component with their attributes and slots, as the library declares them."
   def functions(%{module: module}) do
-    for {name, %{kind: :def} = spec} <- Enum.sort(module.__components__()), do: {name, spec}
+    for {name, %{kind: :def} = spec} <- Enum.sort(module.__components__()),
+        name not in @leaving,
+        do: {name, spec}
   end
 
   @doc "Components and pages that match every word, best first."
@@ -245,9 +228,18 @@ defmodule LanternDemoWeb.Site.Catalog do
         do: to_string(word)
   end
 
-  defp old_path(slug) do
-    if !@examples[slug], do: Nav.legacy_path(@old_names[slug] || slug)
+  defp examples(name) do
+    module =
+      Module.concat(
+        LanternDemoWeb.Examples,
+        name |> slug() |> String.replace("-", "_") |> Macro.camelize()
+      )
+
+    if Code.ensure_loaded?(module), do: module
   end
+
+  defp old_path(slug, name),
+    do: if(!examples(name), do: Nav.legacy_path(@old_names[slug] || slug))
 
   defp slug(name), do: name |> String.downcase() |> String.replace(" ", "-")
 end

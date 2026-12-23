@@ -10,25 +10,30 @@ defmodule LanternDemoWeb.ComponentsLive do
   alias LanternDemoWeb.Site.Catalog
 
   # Examples that need two columns of the index. Together they fill every row of six.
-  @wide ~w(action-bar input textarea slider date-picker date-range-popover data-table table sortable
-           charts stat timeline waterfall log-view alert toast empty-state skeleton
-           modal alert-dialog sheet command popover tooltip app-shell side-panel accordion)
+  @wide ~w(input textarea slider date-picker data-table table sortable
+           charts stat timeline log-view alert toast empty-state skeleton
+           modal alert-dialog sheet command popover tooltip app-shell accordion)
 
   def mount(_params, _session, socket), do: {:ok, socket}
 
-  def handle_params(%{"slug" => slug}, _uri, socket) do
+  def handle_params(%{"slug" => slug} = params, _uri, socket) do
     case Catalog.get(slug) do
-      nil ->
-        {:noreply, push_navigate(socket, to: "/components")}
-
-      component ->
-        {:noreply,
-         assign(socket, component: component, page_title: "#{component.name} · Lantern")}
+      nil -> {:noreply, push_navigate(socket, to: "/components")}
+      component -> {:noreply, component.examples.params(params, show(socket, component))}
     end
   end
 
   def handle_params(_params, _uri, socket),
     do: {:noreply, assign(socket, component: nil, page_title: "Components · Lantern")}
+
+  # A patch stays on the same page and keeps the state of its examples.
+  defp show(%{assigns: %{component: component}} = socket, component), do: socket
+
+  defp show(socket, component) do
+    socket
+    |> assign(component: component, page_title: "#{component.name} · Lantern")
+    |> component.examples.init()
+  end
 
   # Events come from the examples, so the examples module answers them.
   def handle_event(event, params, socket),
@@ -73,12 +78,14 @@ defmodule LanternDemoWeb.ComponentsLive do
         <h1>{@component.name}</h1>
         <p class="lede">{@component.summary}</p>
 
-        <section :for={{name, {title, about}} <- examples(@component)} id={"#{name}"}>
-          <h2>{title}</h2>
-          <p>{about}</p>
+        <section :for={example <- @component.examples.examples()} id={"example-#{example.name}"}>
+          <h2>{example.title}</h2>
+          <p>{example.about}</p>
           <div class="example">
-            <div class="stage">{apply(@component.examples, name, [assigns])}</div>
-            <.code id={"code-#{name}"} source={@component.examples.source(name)} />
+            <div class={["stage", @component.examples.stage()]}>
+              {@component.examples.example(example.name, assigns)}
+            </div>
+            <.code id={"code-#{example.name}"} source={example.source} />
           </div>
         </section>
 
@@ -87,7 +94,7 @@ defmodule LanternDemoWeb.ComponentsLive do
           <.api :for={{name, spec} <- Catalog.functions(@component)} name={name} spec={spec} />
         </section>
 
-        <section :if={@component.examples} id="keyboard">
+        <section :if={@component.examples.keyboard() != []} id="keyboard">
           <h2>Keyboard</h2>
           <dl class="keys">
             <div :for={{keys, does} <- @component.examples.keyboard()}>
@@ -97,7 +104,7 @@ defmodule LanternDemoWeb.ComponentsLive do
           </dl>
         </section>
 
-        <section :if={@component.examples} id="accessibility">
+        <section :if={@component.examples.accessibility() != []} id="accessibility">
           <h2>Accessibility</h2>
           <ul>
             <li :for={note <- @component.examples.accessibility()}>{note}</li>
@@ -148,9 +155,6 @@ defmodule LanternDemoWeb.ComponentsLive do
     <%= for {part, i} <- Enum.with_index(String.split(@text || "", "`")) do %><code :if={rem(i, 2) == 1}>{part}</code>{if rem(i, 2) == 0, do: part}<% end %>
     """
   end
-
-  defp examples(%{examples: nil}), do: []
-  defp examples(%{examples: module}), do: module.examples()
 
   defp type(%{opts: opts, type: type}) do
     case opts[:values] do

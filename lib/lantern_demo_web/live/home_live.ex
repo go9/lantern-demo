@@ -76,20 +76,14 @@ defmodule LanternDemoWeb.HomeLive do
         <.piece of="calendar" />
         <.piece of="sortable"><Previews.preview of="sortable" board={@board} moved={@moved} /></.piece>
         <.piece of="timeline" />
-        <.piece of="waterfall" />
+        <.piece of="charts" />
         <div class="stack">
           <.piece of="alert" />
           <.piece of="progress" />
-          <.piece of="meter" />
-        </div>
-        <div class="stack">
           <.piece of="message" />
-          <.piece of="log-view" />
         </div>
-        <div class="stack wide">
-          <.piece of="charts" />
-          <.piece of="accordion" />
-        </div>
+        <.piece of="accordion" />
+        <.piece of="log-view" />
 
         <p><.link navigate="/components">See all {length(Catalog.all())} components</.link></p>
       </section>

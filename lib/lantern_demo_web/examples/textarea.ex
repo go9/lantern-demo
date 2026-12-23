@@ -1,0 +1,34 @@
+defmodule LanternDemoWeb.Examples.Textarea do
+  @moduledoc false
+  use LanternDemoWeb.Site.Example, stage: "narrow"
+
+  example(
+    :limit,
+    "With a limit",
+    "Count on the server and say how much is left before it runs out.",
+    ~S"""
+    <form id="note-form" phx-change="count">
+      <.textarea
+        id="note"
+        name="note"
+        label="Note for the team"
+        value={@note}
+        errors={if String.length(@note) > 120, do: ["is too long"], else: []}
+        help_text={"#{120 - String.length(@note)} characters left"}
+      />
+    </form>
+    """
+  )
+
+  example(:rows, "Height", "Rows set the first height. People can drag the corner.", ~S"""
+  <.textarea id="reply" name="reply" label="Reply" rows={2} placeholder="Write a short answer" />
+  """)
+
+  example(:disabled, "Disabled", "The text stays readable but cannot change.", ~S"""
+  <.textarea id="closed" name="closed" label="Reason" value="Paid twice, one order refunded." rows={2} disabled />
+  """)
+
+  def init(socket), do: assign(socket, note: "Customer asked for a call on Monday.")
+
+  def handle_event("count", %{"note" => note}, socket), do: {:noreply, assign(socket, note: note)}
+end

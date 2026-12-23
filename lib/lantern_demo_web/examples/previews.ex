@@ -6,7 +6,7 @@ defmodule LanternDemoWeb.Examples.Previews do
   use Phoenix.Component
   use LanternUI
 
-  @doc "The example as markup that stays as it is: no hooks, so 63 of them load no scripts."
+  @doc "The example as markup that stays as it is: no hooks, so 50 of them load no scripts."
   def still(slug) do
     assigns = %{of: slug}
 
@@ -49,34 +49,6 @@ defmodule LanternDemoWeb.Examples.Previews do
       <.dropdown_separator />
       <.dropdown_button>Archive</.dropdown_button>
     </.dropdown>
-    """
-  end
-
-  def preview(%{of: "menu"} = assigns) do
-    ~H"""
-    <.menubar id="p-menu" label="Document">
-      <.menubar_menu id="p-menu-file" label="File">
-        <.menu_item>Open</.menu_item>
-      </.menubar_menu>
-      <.menubar_menu id="p-menu-edit" label="Edit">
-        <.menu_item>Undo</.menu_item>
-      </.menubar_menu>
-      <.menubar_menu id="p-menu-view" label="View">
-        <.menu_item>Zoom in</.menu_item>
-      </.menubar_menu>
-    </.menubar>
-    """
-  end
-
-  def preview(%{of: "action-bar"} = assigns) do
-    ~H"""
-    <.action_bar
-      id="p-action-bar"
-      actions={[
-        %{id: "edit", label: "Edit", icon: "pencil-square"},
-        %{id: "print", label: "Print", icon: "printer"}
-      ]}
-    />
     """
   end
 
@@ -185,12 +157,6 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
-  def preview(%{of: "date-range-popover"} = assigns) do
-    ~H"""
-    <.date_range_popover id="p-range" preset="30D" start_date="2026-11-23" end_date="2026-12-22" />
-    """
-  end
-
   def preview(%{of: "datetime-field"} = assigns) do
     ~H"""
     <.datetime_field id="p-datetime" mode={:datetime} value="2026-12-24T08:45" />
@@ -269,15 +235,6 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
-  def preview(%{of: "resource-list"} = assigns) do
-    ~H"""
-    <.resource_list>
-      <.resource_list_item title="api" subtitle="3 machines, healthy" />
-      <.resource_list_item title="web" subtitle="2 machines, healthy" />
-    </.resource_list>
-    """
-  end
-
   def preview(%{of: "description-list"} = assigns) do
     ~H"""
     <.description_list columns={1} layout="inline">
@@ -285,19 +242,6 @@ defmodule LanternDemoWeb.Examples.Previews do
       <:item label="Seats">12</:item>
       <:item label="Renews">1 March</:item>
     </.description_list>
-    """
-  end
-
-  def preview(%{of: "inspector"} = assigns) do
-    ~H"""
-    <.inspector aria-label="Ticket">
-      <.inspector_section title="Ticket">
-        <.description_list layout="dense">
-          <:item label="Status"><.badge color="success">Done</.badge></:item>
-          <:item label="Owner">Priya Shah</:item>
-        </.description_list>
-      </.inspector_section>
-    </.inspector>
     """
   end
 
@@ -333,32 +277,6 @@ defmodule LanternDemoWeb.Examples.Previews do
         </.sortable>
       </section>
     </div>
-    """
-  end
-
-  def preview(%{of: "price-grid"} = assigns) do
-    ~H"""
-    <.price_grid
-      label="Plans"
-      columns={[
-        %{key: "glass", label: "Starter"},
-        %{key: "led", label: "Team"},
-        %{key: "long", label: "Scale"}
-      ]}
-      rows={[%{key: "35", label: "5 seats"}, %{key: "70", label: "20 seats"}, %{key: "150", label: "50 seats"}]}
-      cells={
-        %{
-          {"35", "glass"} => %{price: "$12"},
-          {"35", "led"} => %{price: "$29"},
-          {"70", "glass"} => %{price: "$18"},
-          {"70", "led"} => %{price: "$41"},
-          {"70", "long"} => %{price: "$64"},
-          {"150", "led"} => %{price: "$88"},
-          {"150", "long"} => %{price: "$120"}
-        }
-      }
-      selected={{"70", "led"}}
-    />
     """
   end
 
@@ -404,13 +322,6 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
-  def preview(%{of: "meter"} = assigns) do
-    ~H"""
-    <div class="caption">Storage <span>82 of 100 GB</span></div>
-    <.meter label="Storage" value={82} low={70} high={90} optimum={10} value_text="82 of 100 GB" />
-    """
-  end
-
   def preview(%{of: "progress"} = assigns) do
     ~H"""
     <div class="caption">Importing contacts <span>68%</span></div>
@@ -428,21 +339,6 @@ defmodule LanternDemoWeb.Examples.Previews do
       <.timeline_item status={:active} label="Now" at="13:41" title="Fix is live, watching errors" />
       <.timeline_item status={:pending} label="Next" at="Tomorrow" title="Write down what happened" />
     </.timeline>
-    """
-  end
-
-  def preview(%{of: "waterfall"} = assigns) do
-    ~H"""
-    <.waterfall
-      label="Deploy"
-      ticks={for {s, pct} <- [{0, 0}, {20, 25}, {40, 50}, {60, 75}], do: %{label: "#{s} s", pct: pct}}
-    >
-      <.waterfall_lane label="Fetch code" status={:done} left={0.0} width={5.0} bar_label="4 s" />
-      <.waterfall_lane label="Install" status={:done} left={5.0} width={28.0} bar_label="22 s" />
-      <.waterfall_lane label="Run tests" status={:warning} left={33.0} width={39.0} bar_label="31 s" />
-      <.waterfall_lane label="Build image" status={:active} left={52.0} width={42.0} bar_label="34 s" />
-      <.waterfall_lane label="Release" status={:pending} queued bar_label="Waiting" />
-    </.waterfall>
     """
   end
 
@@ -469,12 +365,11 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
-  def preview(%{of: "state-glyph"} = assigns) do
+  def preview(%{of: "status-glyph"} = assigns) do
     ~H"""
     <div class="row">
       <.status_glyph :for={s <- ~w(todo in_progress done cancelled)} status={s} />
       <.priority_glyph :for={p <- ~w(low medium high)} priority={p} />
-      <.run_glyph :for={r <- ~w(running passed failed)} state={r} />
     </div>
     """
   end
@@ -604,16 +499,6 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
-  def preview(%{of: "navlist"} = assigns) do
-    ~H"""
-    <.navlist aria-label="Settings" heading="Settings">
-      <.navlink active>Profile</.navlink>
-      <.navlink>Team</.navlink>
-      <.navlink>Billing</.navlink>
-    </.navlist>
-    """
-  end
-
   def preview(%{of: "accordion"} = assigns) do
     ~H"""
     <.accordion id="p-accordion">
@@ -639,33 +524,6 @@ defmodule LanternDemoWeb.Examples.Previews do
       <:actions><.badge color="success">Active</.badge></:actions>
       Deployed 2 hours ago.
     </.card>
-    """
-  end
-
-  def preview(%{of: "side-panel"} = assigns) do
-    ~H"""
-    <div class="row top">
-      <.side_panel_toggle id="p-side-toggle" panel_id="p-side" panel_key="preview" open />
-      <.side_panel id="p-side" open>
-        <div class="pad">
-          <.description_list layout="dense">
-            <:item label="Owner">Priya Shah</:item>
-            <:item label="Priority">High</:item>
-            <:item label="Due">24 Dec</:item>
-          </.description_list>
-        </div>
-      </.side_panel>
-    </div>
-    """
-  end
-
-  def preview(%{of: "scroll-area"} = assigns) do
-    ~H"""
-    <.scroll_area label="Projects" style="height: 96px">
-      <p :for={name <- ["Website", "Mobile app", "Billing", "Data import", "Help center", "Status page"]}>
-        {name}
-      </p>
-    </.scroll_area>
     """
   end
 
@@ -716,21 +574,6 @@ defmodule LanternDemoWeb.Examples.Previews do
         <.message align="end" tone="primary">Great, thanks.</.message>
       </.message_scroller_item>
     </.message_scroller>
-    """
-  end
-
-  def preview(%{of: "media-tile"} = assigns) do
-    ~H"""
-    <.media_tile aspect_ratio="4 / 3">
-      <.sparkline id="p-media" series={[8, 12, 9, 15, 14, 21]} height={90} />
-      <:caption>report-q4.pdf</:caption>
-    </.media_tile>
-    """
-  end
-
-  def preview(%{of: "thumbnail"} = assigns) do
-    ~H"""
-    <.thumbnail id="p-thumbnail" src="/favicon.svg" alt="Lantern logo" />
     """
   end
 

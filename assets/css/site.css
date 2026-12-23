@@ -54,8 +54,8 @@ summary { width: fit-content; cursor: pointer; }
 .gallery > p { margin: 0; font-size: 17px; }
 .piece h3 { margin-bottom: 12px; }
 .stack { display: grid; gap: 40px; }
-.stack, [data-of="timeline"] { grid-column: span 5; }
-.stack.wide, [data-of="sortable"], [data-of="waterfall"] { grid-column: span 7; }
+.stack, [data-of="timeline"], [data-of="log-view"] { grid-column: span 5; }
+[data-of="sortable"], [data-of="charts"], [data-of="accordion"] { grid-column: span 7; }
 [data-of="table"] { grid-column: span 9; }
 [data-of="calendar"] { grid-column: span 3; justify-self: end; }
 
@@ -95,9 +95,9 @@ summary { width: fit-content; cursor: pointer; }
 .still > * { zoom: 0.7; max-width: 100%; }
 .still > .row { justify-content: center; }
 .still * { scrollbar-width: none; }
-.still:is([data-of="popover"], [data-of="tooltip"], [data-of="date-range-popover"], [data-of="menu"], [data-of="breadcrumb"], [data-of="thumbnail"], [data-of="calendar"], [data-of="stat"]) { justify-items: center; }
+.still:is([data-of="popover"], [data-of="tooltip"], [data-of="breadcrumb"], [data-of="calendar"], [data-of="stat"]) { justify-items: center; }
 .still:is([data-of="calendar"], [data-of="dropdown"]) { align-content: start; }
-.still:is([data-of="calendar"], [data-of="price-grid"], [data-of="message"]) > * { zoom: 0.58; }
+.still:is([data-of="calendar"], [data-of="message"]) > * { zoom: 0.58; }
 .still[data-of="command"] > * { padding-top: 24px; }
 .still[data-of="app-shell"] { padding: 0; }
 .still:is([data-of="dropdown"], [data-of="popover"], [data-of="tooltip"], [data-of="sheet"]) :is([popover], [data-part="content"]) { display: block; }
@@ -114,7 +114,13 @@ summary { width: fit-content; cursor: pointer; }
 .component section li + li { margin-top: 6px; }
 .component h3 { margin: 28px 0 10px; }
 .example { margin-top: 14px; border: 1px solid var(--lantern-border); border-radius: var(--lantern-radius-lg); overflow: hidden; }
-.stage { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 32px 24px; }
+.stage { padding: 32px 24px; }
+.stage.row { gap: 12px; }
+.stage.narrow > * { max-width: 420px; }
+.stage > p { margin: 12px 0 0; }
+.stage.row > p { margin: 0; }
+fieldset { margin: 0; padding: 0; border: 0; }
+legend { margin-bottom: 8px; padding: 0; font-size: 13px; font-weight: 600; }
 .keys { margin: 12px 0 0; }
 .keys div { display: flex; gap: 20px; padding: 8px 0; border-top: 1px solid var(--lantern-border); }
 .keys dt { width: 72px; }
