@@ -83,6 +83,15 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
+  def preview(%{of: "action-bar"} = assigns) do
+    ~H"""
+    <.action_bar
+      id="p-action-bar"
+      actions={[%{id: "ship", label: "Ship", icon: "check"}, %{id: "print", label: "Print", icon: "printer"}]}
+    />
+    """
+  end
+
   # Forms
 
   def preview(%{of: "input"} = assigns) do
@@ -151,6 +160,16 @@ defmodule LanternDemoWeb.Examples.Previews do
   def preview(%{of: "color-input"} = assigns) do
     ~H"""
     <.color_input id="p-color" name="p-color" label="Brand color" value="#e8590c" />
+    """
+  end
+
+  def preview(%{of: "price-cell"} = assigns) do
+    ~H"""
+    <.price_cell_group label="Condition">
+      <.price_cell label="New" price="$46" />
+      <.price_cell label="Like new" price="$39" selected />
+      <.price_cell label="Used" price="$28" />
+    </.price_cell_group>
     """
   end
 
@@ -302,6 +321,35 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
+  def preview(%{of: "media-tile"} = assigns) do
+    ~H"""
+    <.media_tile_grid columns={2}>
+      <.media_tile
+        :for={{id, name} <- [{"mug", "Blue mug"}, {"bowl", "Soup bowl"}]}
+        image_src={"/pictures/#{id}.svg"}
+        image_alt={name}
+        aspect_ratio="1/1"
+      >
+        <:caption>{name}</:caption>
+      </.media_tile>
+    </.media_tile_grid>
+    """
+  end
+
+  def preview(%{of: "thumbnail"} = assigns) do
+    ~H"""
+    <div class="row">
+      <.thumbnail
+        :for={id <- ~w(mug bowl vase)}
+        id={"p-thumbnail-#{id}"}
+        src={"/pictures/#{id}.svg"}
+        alt={id}
+      />
+      <.thumbnail id="p-thumbnail" />
+    </div>
+    """
+  end
+
   # Charts and activity
 
   def preview(%{of: "charts"} = assigns) do
@@ -366,6 +414,26 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
+  def preview(%{of: "meter"} = assigns) do
+    ~H"""
+    <.stack gap="sm">
+      <.meter value={35} low={60} high={85} optimum={0} label="Photos" />
+      <.meter value={72} low={60} high={85} optimum={0} label="Videos" />
+      <.meter value={94} low={60} high={85} optimum={0} label="Backups" />
+    </.stack>
+    """
+  end
+
+  def preview(%{of: "waterfall"} = assigns) do
+    ~H"""
+    <.waterfall label="Step" ticks={[%{label: "0s", pct: 0}, %{label: "60s", pct: 100}]}>
+      <.waterfall_lane label="Install" status="done" width={35} bar_label="21s" />
+      <.waterfall_lane label="Compile" status="done" left={35} width={30} bar_label="18s" />
+      <.waterfall_lane label="Test" status="active" left={65} width={35} bar_label="21s" />
+    </.waterfall>
+    """
+  end
+
   # Status and feedback
 
   def preview(%{of: "badge"} = assigns) do
@@ -423,6 +491,15 @@ defmodule LanternDemoWeb.Examples.Previews do
       <.skeleton variant="text" />
       <.skeleton variant="text" style="width: 60%" />
     </.stack>
+    """
+  end
+
+  def preview(%{of: "host-badge"} = assigns) do
+    ~H"""
+    <div class="row">
+      <.host_badge host="Fly" />
+      <.host_badge host="Neon" coming_soon />
+    </div>
     """
   end
 
@@ -548,6 +625,42 @@ defmodule LanternDemoWeb.Examples.Previews do
       <.separator text="or" />
       <span>Use your email address</span>
     </.stack>
+    """
+  end
+
+  def preview(%{of: "top-shell"} = assigns) do
+    ~H"""
+    <.top_shell id="p-top-shell">
+      <:brand><strong>Acme</strong></:brand>
+      <:nav>
+        <.top_nav_item label="Recipes" active />
+        <.top_nav_item label="Menus" />
+      </:nav>
+      Twelve recipes
+    </.top_shell>
+    """
+  end
+
+  def preview(%{of: "navlist"} = assigns) do
+    ~H"""
+    <.navlist heading="Account">
+      <.navlink icon="pencil-square" active>Profile</.navlink>
+      <.navlink icon="document">Billing</.navlink>
+      <.navlink icon="clock">Sign-ins</.navlink>
+    </.navlist>
+    """
+  end
+
+  def preview(%{of: "side-panel"} = assigns) do
+    ~H"""
+    <.side_panel id="p-side-panel" aria-label="Properties">
+      <.side_panel_section title="Properties">
+        <.description_list layout="dense">
+          <:item label="Status">In progress</:item>
+          <:item label="Owner">Priya Shah</:item>
+        </.description_list>
+      </.side_panel_section>
+    </.side_panel>
     """
   end
 

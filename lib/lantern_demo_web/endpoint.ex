@@ -17,7 +17,7 @@ defmodule LanternDemoWeb.Endpoint do
     at: "/",
     from: :lantern_demo,
     gzip: true,
-    only_matching: ~w(assets favicon fonts logo waves)
+    only_matching: ~w(assets favicon fonts logo pictures waves)
   )
 
   plug(Plug.RequestId)

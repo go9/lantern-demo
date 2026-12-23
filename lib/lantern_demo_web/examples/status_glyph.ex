@@ -22,7 +22,7 @@ defmodule LanternDemoWeb.Examples.StatusGlyph do
   </span>
   """
 
-  @accessibility ["Each mark has a name that is read out. Set label to use your own words."]
+  @accessibility ["A screen reader skips the mark, so write the word next to it, or set label."]
   @statuses ~w(todo in_progress done)
 
   def init(socket), do: assign(socket, status: "todo")

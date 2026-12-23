@@ -42,26 +42,22 @@ defmodule LanternDemoWeb.Site.Moved do
     "command" => "command",
     "tabs" => "tabs",
     "breadcrumb-pagination" => "breadcrumb",
-    "nav-list" => "app-shell",
+    "nav-list" => "navlist",
     "chat-kit" => "message"
   }
 
-  # Components that the library folds into another one or removes.
+  # Components that are part of another one now, or gone.
   @replaced %{
     "menu" => "dropdown",
-    "action-bar" => "dropdown",
     "date-range-popover" => "date-picker",
     "resource-list" => "list-row",
-    "inspector" => "description-list",
-    "side-panel" => "sheet",
-    "waterfall" => "timeline",
-    "meter" => "progress",
-    "navlist" => "app-shell",
-    "media-tile" => "card",
-    "thumbnail" => "card",
-    "price-grid" => "table",
+    "inspector" => "side-panel",
+    "price-grid" => "price-cell",
     "scroll-area" => "card",
-    "state-glyph" => "status-glyph"
+    "state-glyph" => "status-glyph",
+    "topology-svg" => "flow-canvas",
+    "matrix-table" => "table",
+    "stage-strip" => "timeline"
   }
 
   def init(opts), do: opts

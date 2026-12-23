@@ -17,6 +17,8 @@ defmodule LanternDemoWeb.Site.Catalog do
         "menu actions more kebab context options"},
        {C.CopyButton, "Copy button", "Puts a text, a command or a secret on the clipboard.",
         "clipboard copy secret api key token command snippet reveal"},
+       {C.ActionBar, "Action bar", "The buttons of a page, and a menu for the rest.",
+        "toolbar actions overflow more menu buttons notice"},
        {C.Shortcut, "Shortcut", "One key that does something from anywhere on the page.",
         "keyboard hotkey keybinding keys list navigation j k"},
        {C.Menu, "Menubar", "A row of menus for a screen with many commands.",
@@ -45,7 +47,9 @@ defmodule LanternDemoWeb.Site.Catalog do
        {C.Switch, "Switch", "Turn a setting on or off.", "toggle on off boolean"},
        {C.ColorInput, "Color input", "Pick a color and see its hex value.",
         "colour picker swatch hex"},
-       {C.Slider, "Slider", "Set a number by dragging.", "range volume drag number"}
+       {C.Slider, "Slider", "Set a number by dragging.", "range volume drag number"},
+       {C.PriceCell, "Price cell", "Pick one of several options that each have a price.",
+        "product variant condition size option choice shop card"}
      ]},
     {"Dates",
      [
@@ -65,6 +69,10 @@ defmodule LanternDemoWeb.Site.Catalog do
        {C.ListRow, "List row", "One dense, clickable line in a list.", "item inbox issue row"},
        {C.DescriptionList, "Description list", "Labels and values for one record.",
         "details properties key value show page"},
+       {C.MediaTile, "Media tile", "A picture with its caption, alone or in a grid.",
+        "gallery image photo grid catalog product card"},
+       {C.Thumbnail, "Thumbnail", "A small picture in a row, larger on hover.",
+        "image photo preview zoom table cell"},
        {C.Tree, "Tree", "Items inside items, such as files in folders.",
         "folders files nested hierarchy navigation outline"},
        {C.Pagination, "Pagination", "Move through pages of results.", "pager next previous page"}
@@ -85,7 +93,11 @@ defmodule LanternDemoWeb.Site.Catalog do
        {C.FlowCanvas, "Flow canvas", "Boxes and lines that people connect by dragging.",
         "graph nodes edges diagram dependency topology network canvas workflow connect"},
        {C.Progress, "Progress", "How much of a task is done, as a bar or ring.",
-        "bar ring percent loading completion meter gauge usage quota"}
+        "bar ring percent loading completion usage quota"},
+       {C.Meter, "Meter", "How much there is of something, and if that is good.",
+        "gauge storage battery level capacity score"},
+       {C.Waterfall, "Waterfall", "How long each step took, on one axis.",
+        "gantt trace duration steps build request timing"}
      ]},
     {"Status and feedback",
      [
@@ -94,8 +106,10 @@ defmodule LanternDemoWeb.Site.Catalog do
        {C.Toast, "Toast", "A short message that goes away by itself.",
         "notification snackbar flash message"},
        {C.Badge, "Badge", "A short status or count.", "tag chip pill label status"},
-       {C.StateGlyph, "Status glyph", "Small marks for status and priority.",
+       {C.StatusGlyph, "Status glyph", "Small marks for status and priority.",
         "status icon priority dot indicator"},
+       {C.HostBadge, "Host badge", "The service that runs an app or a database.",
+        "provider cloud platform region deployment"},
        {C.EmptyState, "Empty state", "What to show when there is nothing yet.",
         "blank zero no results placeholder"},
        {C.Skeleton, "Skeleton", "Grey shapes while content loads.",
@@ -110,7 +124,7 @@ defmodule LanternDemoWeb.Site.Catalog do
        {C.AlertDialog, "Alert dialog", "Ask before something that cannot be undone.",
         "confirm confirmation delete are you sure"},
        {C.Sheet, "Sheet", "A panel that slides in from an edge.",
-        "drawer slideover side panel offcanvas inspector"},
+        "drawer slideover offcanvas panel"},
        {C.Command, "Command", "Search and run anything from the keyboard.",
         "palette spotlight cmdk quick search shortcut"},
        {C.Popover, "Popover", "Content that floats next to its button.",
@@ -122,6 +136,12 @@ defmodule LanternDemoWeb.Site.Catalog do
      [
        {C.Layout, "App shell", "Top bar, sidebar and page header around an app.",
         "layout sidebar navigation header page stack"},
+       {C.TopShell, "Top shell", "A bar with links, search and actions over the page.",
+        "header navbar navigation bar topbar layout search trigger"},
+       {C.Navlist, "Navlist", "Links in a column, with groups that open.",
+        "sidebar navigation menu links vertical"},
+       {C.SidePanel, "Side panel", "Properties beside the content.",
+        "inspector properties details sidebar aside drawer"},
        {C.Settings, "Settings", "A page of forms that save on their own, and a danger zone.",
         "preferences account options danger zone form page"},
        {C.SplitPane, "Split pane", "Two columns that people can resize.",
@@ -237,8 +257,7 @@ defmodule LanternDemoWeb.Site.Catalog do
   ]
 
   # Functions the library will fold into another one or remove. New code should not learn them.
-  @leaving ~w(menu dropdown_custom line_chart area_chart page_header
-              state_glyph run_glyph sync_glyph source_glyph form_actions form_group)a
+  @leaving ~w(menu dropdown_custom line_chart area_chart page_header form_actions form_group)a
 
   @doc "All components with a finished page, by name."
   def all, do: entries() |> Enum.filter(& &1.ready) |> Enum.sort_by(& &1.name)
