@@ -17,30 +17,34 @@ defmodule LanternDemoWeb.Examples.ListRow do
 
   example :people,
           "Two lines",
-          "The subtitle carries what people need to pick the right one.",
+          "With phx-click the row is a button. The subtitle helps to pick the right one.",
           ~S"""
-          <.list_row title="Priya Shah" subtitle="priya@example.com">
-            <:leading><.avatar initials="PS" size="sm" /></:leading>
-            <:trailing>
-              <.badge color="accent">Admin</.badge>
-            </:trailing>
-          </.list_row>
-          <.list_row title="Tom Becker" subtitle="tom@example.com">
-            <:leading><.avatar initials="TB" size="sm" /></:leading>
-            <:trailing>
-              <.badge>Member</.badge>
-            </:trailing>
+          <.list_row
+            :for={{name, email, initials} <- @people}
+            title={name}
+            subtitle={email}
+            selected={email == @person}
+            phx-click="pick"
+            phx-value-email={email}
+          >
+            <:leading><.avatar initials={initials} size="sm" /></:leading>
           </.list_row>
           """
 
-  example :parent, "With its parent", "Say where the item belongs, in front of its title.", ~S"""
-  <.list_row parent="Billing" title="Retry failed refunds">
-    <:meta>
-      <.badge size="sm" variant="outline">api</.badge>
-    </:meta>
-    <:trailing>24 Dec</:trailing>
-  </.list_row>
-  """
+  example :parent,
+          "Parent, tags and long titles",
+          "A row that only shows something has no target. A long title ends in …",
+          ~S"""
+          <.list_row
+            parent="Billing"
+            title="Retry failed refunds when the payment provider answers after the timeout"
+          >
+            <:meta>
+              <.badge size="sm" variant="outline">api</.badge>
+            </:meta>
+            <:trailing>24 Dec</:trailing>
+          </.list_row>
+          """
 
   def init(socket) do
     assign(socket,
@@ -48,9 +52,14 @@ defmodule LanternDemoWeb.Examples.ListRow do
         {"241", "Export times out", "in_progress", "24 Dec"},
         {"240", "Invite by link", "todo", "22 Dec"},
         {"238", "Fix login redirect", "done", "19 Dec"}
-      ]
+      ],
+      people: [{"Priya Shah", "priya@example.com", "PS"}, {"Tom Becker", "tom@example.com", "TB"}],
+      person: "priya@example.com"
     )
   end
+
+  def handle_event("pick", %{"email" => email}, socket),
+    do: {:noreply, assign(socket, person: email)}
 
   def params(params, socket), do: assign(socket, ticket: params["ticket"] || "241")
 end
