@@ -31,10 +31,12 @@ Open <http://localhost:4001>. The components are at <http://localhost:4001/compo
 2. The page of a component is `lib/lantern_demo_web/examples/<slug>.ex`. Add an example with `example :name, "Title", "One line that helps to choose it.", ~S""" ... """`.
 3. Put its state in `init/1` and its events in `handle_event/3`. An event without a handler answers with a toast.
 4. For a new page, add the component to `site/catalog.ex` and a small preview to `examples/previews.ex`.
-5. Run `mix format` and `mix test`. The tests open every page and check that each code sample is formatted.
-6. Take pictures with `bin/shots <slug>` while the site runs. They land in `shots/`: 1440 and 390 px wide, light and dark. The first run may ask for `npx playwright install chromium`.
+5. To show a component going through its states, add a `script` with the name of the example. The server plays it and the page gets a Replay button. See `site/example.ex` and `examples/agent/thinking.ex`.
+6. Run `mix format` and `mix test`. The tests open every page and check that each code sample is formatted.
+7. Take pictures with `bin/shots <slug>` while the site runs. They land in `shots/`: 1440 and 390 px wide, light and dark. The first run may ask for `npx playwright install chromium`.
 
 To try another Lantern version, change the `ref` of `lantern_ui` in `mix.exs` and run `mix deps.get`.
+To work on both, replace `deps/lantern_ui` by a link to your copy, put `{:lantern_ui, path: "deps/lantern_ui", override: true}` in `mix.exs`, and do not commit that. Run `mix assets.build` after each `npm run build` there.
 
 Default database URL:
 

@@ -6,16 +6,20 @@ defmodule LanternDemoWeb.FrameLive do
   use Phoenix.LiveView
   use LanternUI, only: [:toast]
 
-  alias LanternDemoWeb.Site.Catalog
+  alias LanternDemoWeb.Site.{Catalog, Example}
 
-  def mount(%{"slug" => slug, "example" => name}, _session, socket) do
+  def mount(%{"slug" => slug, "example" => name} = params, _session, socket) do
     examples = Catalog.get(slug).examples
 
     example =
       Enum.find(examples.framed(), &(to_string(&1) == name)) ||
         raise Phoenix.Router.NoRouteError, conn: %Plug.Conn{}, router: LanternDemoWeb.Router
 
-    {:ok, socket |> assign(examples: examples, example: example) |> examples.init()}
+    {:ok,
+     socket
+     |> assign(examples: examples, example: example, look: params["look"])
+     |> examples.init()
+     |> Example.run(examples)}
   end
 
   def handle_event(event, params, socket),
@@ -23,7 +27,10 @@ defmodule LanternDemoWeb.FrameLive do
 
   def render(assigns) do
     ~H"""
-    <main class="framed">{@examples.example(@example, assigns)}</main>
+    <main class="framed" data-lantern-theme={@look}>
+      {if @example not in @examples.scripts() or assigns[@example],
+        do: @examples.example(@example, assigns)}
+    </main>
     <.toast_group id="toasts" />
     """
   end
