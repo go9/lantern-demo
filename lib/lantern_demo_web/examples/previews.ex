@@ -41,9 +41,19 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
+  def preview(%{of: "menubar"} = assigns) do
+    ~H"""
+    <.menubar id="p-menubar" label="Document">
+      <.menubar_menu :for={menu <- ~w(File Edit View)} id={"p-menubar-#{menu}"} label={menu}>
+        <.menu_item>Undo</.menu_item>
+      </.menubar_menu>
+    </.menubar>
+    """
+  end
+
   def preview(%{of: "dropdown"} = assigns) do
     ~H"""
-    <.dropdown id="p-dropdown" label="Actions" open>
+    <.dropdown id="p-dropdown" label="Actions">
       <.dropdown_button>Rename</.dropdown_button>
       <.dropdown_button>Duplicate</.dropdown_button>
       <.dropdown_separator />
@@ -419,7 +429,7 @@ defmodule LanternDemoWeb.Examples.Previews do
 
   def preview(%{of: "modal"} = assigns) do
     ~H"""
-    <.modal id="p-modal" aria_label="Rename project" open>
+    <.modal id="p-modal" title="Rename the project" open>
       <.stack>
         <.input id="p-modal-name" name="p-modal-name" label="New name" value="Website" />
         <div class="row end"><.button variant="solid">Rename</.button></div>
@@ -461,7 +471,7 @@ defmodule LanternDemoWeb.Examples.Previews do
 
   def preview(%{of: "tooltip"} = assigns) do
     ~H"""
-    <.tooltip id="p-tooltip" value="Copy the invite link" open>
+    <.tooltip id="p-tooltip" value="Copy the invite link">
       <.button>Copy</.button>
     </.tooltip>
     """

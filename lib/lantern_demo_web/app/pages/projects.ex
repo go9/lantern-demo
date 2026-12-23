@@ -47,8 +47,8 @@ defmodule LanternDemoWeb.App.Pages.Projects do
   # A non-controlled dialog is closed by the client (Esc, backdrop, Cancel) and
   # tells the server through on_change; keep the flag in step so the next
   # open_new_project is a real change.
-  def handle_event("project_dialog_change", %{"open" => o}, socket) do
-    {:noreply, Phoenix.Component.assign(socket, new_open: o in [true, "true"])}
+  def handle_event("close_new_project", _params, socket) do
+    {:noreply, Phoenix.Component.assign(socket, new_open: false)}
   end
 
   def handle_event("project_change", %{"project" => p}, socket) do
@@ -162,13 +162,10 @@ defmodule LanternDemoWeb.App.Pages.Projects do
       </:empty>
     </.data_table>
 
-    <.modal id="new-project-dialog" open={@new_open} on_change="project_dialog_change" aria_label="New project">
+    <.modal id="new-project-dialog" title="New project" open={@new_open} on_close={Phoenix.LiveView.JS.push("close_new_project")}>
       <form id="project-form" phx-change="project_change" phx-submit="create_project" class="acme-form">
         <.stack gap="md">
-          <div>
-            <h2 id="new-project-title" class="acme-dialog-title">New project</h2>
-            <p class="acme-muted">Group tickets and track their progress together.</p>
-          </div>
+          <p class="acme-muted">Group tickets and track their progress together.</p>
           <.input
             id="project-name"
             name="project[name]"
