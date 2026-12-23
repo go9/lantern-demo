@@ -21,6 +21,26 @@ defmodule LanternDemoWeb.Examples.AlertDialog do
           </.alert_dialog>
           """
 
+  example :confirm,
+          "Type the name",
+          "For what cannot come back at all. The button unlocks when the name is right, and the server checks it again.",
+          ~S"""
+          <.button color="danger" phx-click={LanternUI.open_dialog("delete-workspace")}>Delete Acme</.button>
+          <.alert_dialog
+            id="delete-workspace"
+            confirm="Acme"
+            on_confirm="delete-workspace"
+            error={@delete_error}
+          >
+            <:title>Delete Acme?</:title>
+            <:description>All 40 projects and their files are deleted too.</:description>
+            <:cancel>
+              <.button phx-click={LanternUI.close_dialog("delete-workspace")}>Keep it</.button>
+            </:cancel>
+            <:action><.button variant="solid" color="danger">Delete</.button></:action>
+          </.alert_dialog>
+          """
+
   example :server,
           "From the server",
           "The server can ask too, with LanternUI.open_dialog(socket, id).",
@@ -53,10 +73,14 @@ defmodule LanternDemoWeb.Examples.AlertDialog do
     {["Tab"], "Move between the two buttons. The safe one has the focus first."}
   ]
 
-  def init(socket), do: assign(socket, deleted: false)
+  def init(socket), do: assign(socket, deleted: false, delete_error: nil)
 
   def handle_event("delete-project", _params, socket),
     do: {:noreply, socket |> assign(deleted: true) |> LanternUI.close_dialog("delete-project")}
+
+  # This demo always refuses, so you can see the error.
+  def handle_event("delete-workspace", %{"confirm" => "Acme"}, socket),
+    do: {:noreply, assign(socket, delete_error: "One invoice is still open. Pay it first.")}
 
   def handle_event("leave", _params, socket),
     do: {:noreply, LanternUI.open_dialog(socket, "last-admin")}
