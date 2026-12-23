@@ -4,7 +4,7 @@ defmodule LanternDemoWeb.Examples.TagsInput do
 
   example :field,
           "In a form",
-          "Type and press Enter, or a comma. Paste a whole list at once.",
+          "Type and press Enter, or a comma, or paste a whole list. This server takes five at most.",
           ~S"""
           <.form for={@form} id="ticket-form" phx-change="edit" phx-submit="save">
             <.stack gap="md">
@@ -65,7 +65,7 @@ defmodule LanternDemoWeb.Examples.TagsInput do
     do: {:noreply, assign(socket, emails: Enum.reject(emails, &(&1 == "")))}
 
   defp labels(socket, labels) do
-    labels = Enum.reject(labels, &(&1 == ""))
+    labels = labels |> Enum.reject(&(&1 == "")) |> Enum.take(5)
     assign(socket, labels: labels, form: to_form(%{"labels" => labels}, as: :ticket))
   end
 end
