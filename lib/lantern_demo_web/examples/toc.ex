@@ -77,7 +77,7 @@ defmodule LanternDemoWeb.Examples.Toc do
 
   @html """
   <h3 id="shorter">Shorter forms</h3><p>An order now takes one page. Address and payment are side by side.</p>
-  <h3 id="search">Search &amp; filters</h3><p>Search finds an order by the name of the customer too.</p>
+  <h3 id="find-orders">Search &amp; filters</h3><p>Search finds an order by the name of the customer too.</p>
   <h3 id="fixed">Fixed</h3><p>The total was one cent off in Norway.</p>
   """
 
