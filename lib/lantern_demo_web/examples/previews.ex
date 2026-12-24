@@ -416,6 +416,16 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
+  def preview(%{of: "diagram"} = assigns) do
+    ~H"""
+    <.diagram
+      id="p-diagram"
+      label="How an order is paid"
+      source={"flowchart LR\n  Cart --> Pay[Payment] --> Paid"}
+    />
+    """
+  end
+
   def preview(%{of: "thumbnail"} = assigns) do
     ~H"""
     <div class="row">
@@ -731,6 +741,19 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
+  def preview(%{of: "toc"} = assigns) do
+    ~H"""
+    <.toc>
+      <:item for="p-toc-pack">Pack the parcel</:item>
+      <:item for="p-toc-label">Print the label</:item>
+      <.prose size="sm">
+        <h3 id="p-toc-pack">Pack the parcel</h3>
+        <p>Use the box it came in.</p>
+      </.prose>
+    </.toc>
+    """
+  end
+
   def preview(%{of: "page-layout"} = assigns) do
     ~H"""
     <.page_section title="People" description="Who can see this order.">
@@ -1032,7 +1055,7 @@ defmodule LanternDemoWeb.Examples.Previews do
     ~H"""
     <.task_rows>
       <.task_row id="p-task-1" state="done">Verify the vendor records</.task_row>
-      <.task_row id="p-task-2" state="running" rank={2}>
+      <.task_row id="p-task-2" state="running">
         Build the reorder list<:end>7 SKUs</:end>
       </.task_row>
     </.task_rows>

@@ -32,7 +32,7 @@ defmodule LanternDemoWeb.Site.Catalog do
     {"Forms",
      [
        {C.Form, "Input", "A labelled field with help text and errors.",
-        "text field textbox form email number password"},
+        "text field textbox form email number password otp one-time code verification 2fa pin"},
        {C.Textarea, "Textarea", "Text over several lines.", "multiline comment notes long text"},
        {C.Editable, "Editable", "A text that people change where it stands.",
         "inline edit title rename in place"},
@@ -180,6 +180,8 @@ defmodule LanternDemoWeb.Site.Catalog do
         "header navbar navigation bar topbar layout search trigger"},
        {C.Navlist, "Navlist", "Links in a column, with groups that open.",
         "sidebar navigation menu links vertical"},
+       {C.Toc, "Toc", "The headings of a long page, with a mark where people read.",
+        "table of contents on this page outline headings scrollspy docs article"},
        {C.SidePanel, "Side panel", "Properties beside the content.",
         "inspector properties details sidebar aside drawer"},
        {C.Settings, "Settings", "A page of forms that save on their own, and a danger zone.",
@@ -199,6 +201,8 @@ defmodule LanternDemoWeb.Site.Catalog do
         "typography article markdown rich text html"},
        {C.PostCard, "Post card", "One entry in a list of articles, posts or release notes.",
         "blog post article news changelog release notes entry feed"},
+       {C.Diagram, "Diagram", "A flow or sequence chart written as text, such as Mermaid.",
+        "mermaid flowchart sequence chart graph drawing svg markdown blog"},
        {C.Separator, "Separator", "A line between two groups.", "divider rule hr line"}
      ]},
     {"Chat and theme",
@@ -289,6 +293,8 @@ defmodule LanternDemoWeb.Site.Catalog do
        {"/blocks/detail", "Detail", "A record with its properties at the side."},
        {"/blocks/settings", "Settings", "Grouped settings forms."},
        {"/blocks/form", "Create form", "A form that checks what people type."},
+       {"/blocks/editor", "Editor", "A long text with its settings and versions."},
+       {"/blocks/requests", "Request log", "A table with the open row beside it."},
        {"/blocks/login", "Login", "A sign-in card."},
        {"/blocks/destructive", "Destructive flow", "Confirm before you delete."}
      ]},

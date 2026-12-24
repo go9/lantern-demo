@@ -17,6 +17,20 @@ defmodule LanternDemoWeb.Examples.Button do
   </form>
   """
 
+  example :saved,
+          "A Save that answers",
+          "It says “Saved” itself, for two seconds. Take the name out, and the field says why it was not saved.",
+          ~S"""
+          <form id="name-form" phx-submit="rename">
+            <.stack>
+              <.input id="name" name="name" label="Name" value={@name} errors={@name_errors} />
+              <.form_actions>
+                <.button variant="solid" saved={@name_saved?}>Save</.button>
+              </.form_actions>
+            </.stack>
+          </form>
+          """
+
   example :links,
           "Links",
           "With navigate, patch or href it is a link that looks like a button.",
@@ -144,14 +158,33 @@ defmodule LanternDemoWeb.Examples.Button do
   @accessibility [
     "It is a real button, or a real link when it has navigate, patch or href.",
     "A disabled link has no target, is not a tab stop and is announced as disabled.",
-    "Name a group with aria-label."
+    "Name a group with aria-label.",
+    "With saved, a screen reader hears “Saved” once, and the button keeps the focus."
   ]
 
-  def init(socket), do: assign(socket, watching: true, saved: false, unread: 3)
+  def init(socket),
+    do:
+      assign(socket,
+        watching: true,
+        saved: false,
+        unread: 3,
+        name: "Priya Shah",
+        name_errors: [],
+        name_saved?: false
+      )
 
   def handle_event("save", _params, socket) do
     Process.sleep(1000)
     {:noreply, LanternUI.send_toast(socket, :success, "Changes saved.")}
+  end
+
+  def handle_event("rename", %{"name" => name}, socket) do
+    Process.sleep(600)
+
+    if String.trim(name) == "",
+      do:
+        {:noreply, assign(socket, name: name, name_errors: ["write a name"], name_saved?: false)},
+      else: {:noreply, assign(socket, name: name, name_errors: [], name_saved?: true)}
   end
 
   def handle_event("read", _params, socket),

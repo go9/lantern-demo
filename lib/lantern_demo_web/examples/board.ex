@@ -89,6 +89,30 @@ defmodule LanternDemoWeb.Examples.Board do
           </.board>
           """
 
+  example :loading,
+          "While it loads",
+          "With loading, a column keeps the place of its cards, so nothing jumps when they come.",
+          ~S"""
+          <.board :let={b} id="slow" label="Reports" on_drop="move">
+            <.board_column
+              :for={{key, title, cards} <- Enum.take(@reports, 2)}
+              board={b}
+              key={key}
+              title={title}
+              count={length(cards)}
+              loading={@loading && length(cards)}
+              accepts={[]}
+            >
+              <.board_card :for={card <- cards} id={"slow-#{card.id}"} value={card.id} locked>
+                <:header><.badge size="sm">{card.kind}</.badge><span>{card.age}</span></:header>
+                {card.title}
+                <:footer>{card.by}</:footer>
+              </.board_card>
+            </.board_column>
+          </.board>
+          <p><.button size="sm" phx-click="load" disabled={@loading}>Load again</.button></p>
+          """
+
   @keyboard [
     {["↑", "↓", "←", "→"], "Go from card to card."},
     {["Enter"], "Open the card."},
@@ -103,6 +127,7 @@ defmodule LanternDemoWeb.Examples.Board do
   def init(socket) do
     assign(socket,
       closed?: false,
+      loading: false,
       moved: nil,
       said: "Press a card to open it.",
       reports: [
@@ -122,6 +147,13 @@ defmodule LanternDemoWeb.Examples.Board do
       ]
     )
   end
+
+  def handle_event("load", _params, socket) do
+    Process.send_after(self(), "loaded", 1500)
+    {:noreply, assign(socket, loading: true)}
+  end
+
+  def handle_event("loaded", _params, socket), do: {:noreply, assign(socket, loading: false)}
 
   # Every move comes from the browser, so it is checked here too.
   def handle_event("move", %{"ids" => [id], "from" => "review", "to" => to}, socket)

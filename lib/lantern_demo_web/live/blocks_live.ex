@@ -1,6 +1,6 @@
 defmodule LanternDemoWeb.BlocksLive do
   @moduledoc """
-  The eight lantern-ui page blocks, live.
+  The lantern-ui page blocks, live.
 
   HEEx is copied from `test/support/blocks/*.html.heex` at the pinned
   lantern-ui ref (see `docs/recipes.md` there), with the fixture assigns
@@ -13,9 +13,11 @@ defmodule LanternDemoWeb.BlocksLive do
   use Phoenix.LiveView
   use LanternUI
 
+  alias LanternDemoWeb.BlocksLive.Recipes
+  alias LanternDemoWeb.BlocksLive.Samples
   alias LanternDemoWeb.Site.Shell
 
-  @blocks ~w(app-shell dashboard list detail settings form login destructive)
+  @blocks ~w(app-shell dashboard list detail settings form editor requests login destructive)
 
   @labels %{
     "app-shell" => "App shell",
@@ -24,6 +26,8 @@ defmodule LanternDemoWeb.BlocksLive do
     "detail" => "Detail with a side panel",
     "settings" => "Settings",
     "form" => "Form",
+    "editor" => "Editor",
+    "requests" => "Request log",
     "login" => "Login",
     "destructive" => "Destructive flow"
   }
@@ -49,12 +53,23 @@ defmodule LanternDemoWeb.BlocksLive do
       |> assign(:page_title, "#{Map.fetch!(@labels, name)} block — lantern-ui")
 
     socket =
-      if name == "list" do
-        socket
-        |> assign(:list_params, Map.drop(params, ["name"]))
-        |> assign_list(socket.assigns.tickets)
-      else
-        socket
+      case name do
+        "list" ->
+          socket
+          |> assign(:list_params, Map.drop(params, ["name"]))
+          |> assign_list(socket.assigns.tickets)
+
+        "requests" ->
+          assign_requests(socket, Map.drop(params, ["name"]))
+
+        "editor" ->
+          version =
+            Enum.find(socket.assigns.versions, &(to_string(&1.number) == params["version"]))
+
+          assign(socket, :version, version)
+
+        _ ->
+          socket
       end
 
     {:noreply, socket}
@@ -123,10 +138,46 @@ defmodule LanternDemoWeb.BlocksLive do
     {Enum.slice(rows, (page - 1) * page_size, page_size), meta}
   end
 
-  defp parse_int(nil, default), do: default
+  defp assign_requests(socket, params) do
+    all = socket.assigns.all_requests
+
+    # Anyone can type anything into the address.
+    filters = if is_map(params["filters"]), do: params["filters"], else: %{}
+    filters = for {_, %{"field" => field, "value" => value}} <- filters, do: {field, value}
+    list = Map.delete(params, "request")
+
+    rows =
+      Enum.filter(all, fn request ->
+        Enum.all?(filters, fn
+          {"failed", "true"} -> request.status >= 400
+          {"path", text} when is_binary(text) -> String.contains?(request.path, text)
+          _ -> true
+        end)
+      end)
+
+    page_size = parse_int(params["page_size"], 25)
+    total_pages = max(1, ceil(length(rows) / page_size))
+    page = min(parse_int(params["page"], 1), total_pages)
+
+    assign(socket,
+      params: params,
+      request: Enum.find(all, &(&1.id == params["request"])),
+      list_path: "/blocks/requests?#{Plug.Conn.Query.encode(list)}",
+      open: &"/blocks/requests?#{Plug.Conn.Query.encode(Map.put(list, "request", &1.id))}",
+      requests: Enum.slice(rows, (page - 1) * page_size, page_size),
+      failed: Enum.count(all, &(&1.status >= 400)),
+      requests_meta: %{
+        params: params,
+        current_page: page,
+        total_pages: total_pages,
+        page_size: page_size,
+        total_count: length(rows)
+      }
+    )
+  end
 
   defp parse_int(value, default) do
-    case Integer.parse(to_string(value)) do
+    case is_binary(value) && Integer.parse(value) do
       {n, _} when n > 0 -> n
       _ -> default
     end
@@ -232,6 +283,38 @@ defmodule LanternDemoWeb.BlocksLive do
     end
   end
 
+  # ── editor: an old version is read in the same field, and the button uses it ──
+
+  def handle_event("validate_template", %{"template" => params}, socket),
+    do: {:noreply, assign_template(socket, params)}
+
+  def handle_event("save_template", %{"template" => params}, socket) do
+    %{version: version, versions: [last | _] = versions} = socket.assigns
+    params = if version, do: Map.put(params, "text", version.text), else: params
+    socket = assign_template(socket, params)
+    text = socket.assigns.template_form.params["text"]
+
+    {versions, message} =
+      if text == last.text do
+        {versions, "Saved."}
+      else
+        new = %{number: last.number + 1, saved_at: DateTime.utc_now(), text: text}
+        {Enum.take([new | versions], 5), "Saved as version #{new.number}."}
+      end
+
+    {:noreply,
+     socket
+     |> assign(:versions, versions)
+     |> LanternUI.send_toast(:success, message)
+     |> push_patch(to: "/blocks/editor", replace: true)}
+  end
+
+  # While an old version is open the form has no text in it, and what people typed stays.
+  defp assign_template(socket, params) do
+    params = Map.merge(socket.assigns.template_form.params, params)
+    assign(socket, :template_form, to_form(params, as: :template))
+  end
+
   # ── fixtures (copied from LanternUI.Blocks.fixture_assigns at the pin) ──
 
   defp filtered_activity(assigns) do
@@ -243,6 +326,11 @@ defmodule LanternDemoWeb.BlocksLive do
 
   defp assign_fixtures(socket) do
     assign(socket,
+      template: %{name: "Welcome email"},
+      template_form: to_form(Samples.template(), as: :template),
+      versions: Samples.versions(),
+      version: nil,
+      all_requests: Samples.requests(),
       shell_crumbs: [
         %{label: "Acme", path: "/"},
         %{label: "Tickets", path: nil}
@@ -711,6 +799,29 @@ defmodule LanternDemoWeb.BlocksLive do
             </.card>
           </.stack>
         </div>
+      </article>
+
+      <article :if={@block == "editor"}>
+        <Recipes.editor
+          template={@template}
+          template_form={@template_form}
+          version={@version}
+          versions={@versions}
+        />
+        <Recipes.code title="Editor page" />
+      </article>
+
+      <article :if={@block == "requests"}>
+        <Recipes.request_log
+          params={@params}
+          requests={@requests}
+          request={@request}
+          meta={@requests_meta}
+          failed={@failed}
+          open={@open}
+          list_path={@list_path}
+        />
+        <Recipes.code title="Request log" />
       </article>
 
       <article :if={@block == "login"}>
