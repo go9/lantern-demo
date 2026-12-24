@@ -148,7 +148,15 @@ defmodule LanternDemoWeb.Examples.Agent.AgentAsk do
               decline_reason="What has to change?"
               on_submit="answer"
             />
-            <.agent_ask id="comment" title="Print 200 menus?" comment="Add a comment" on_submit="answer">
+            <.agent_ask
+              id="comment"
+              title="Print 200 menus?"
+              comment="Add a comment"
+              state={if @print, do: "done"}
+              note={@print}
+              undo="Undo"
+              on_submit="print"
+            >
               <:actions><.button size="sm" variant="link" color="neutral" href="#comment">View the menu</.button></:actions>
             </.agent_ask>
             <.agent_ask
@@ -247,6 +255,7 @@ defmodule LanternDemoWeb.Examples.Agent.AgentAsk do
       asked_at: DateTime.add(DateTime.utc_now(), -3, :hour),
       error: nil,
       menu: nil,
+      print: nil,
       secret: "waiting"
     )
     |> Phoenix.LiveView.allow_upload(:menu, accept: ~w(.pdf .png .jpg), max_file_size: 5_000_000)
@@ -275,6 +284,11 @@ defmodule LanternDemoWeb.Examples.Agent.AgentAsk do
     error = if String.length(name) < 4, do: "Use at least 4 letters."
     socket = if error, do: socket, else: LanternUI.send_toast(socket, :success, "Saved #{name}.")
     {:noreply, assign(socket, error: error)}
+  end
+
+  def handle_event("print", params, socket) do
+    note = %{"approve" => "Approved", "decline" => "Declined"}[params["answer"]]
+    {:noreply, assign(socket, print: note)}
   end
 
   # Pressing Undo sends no answer.
