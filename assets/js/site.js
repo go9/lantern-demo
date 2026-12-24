@@ -1,5 +1,9 @@
 import "phoenix_html"
+import { setDiagramRenderer } from "lantern_ui/priv/static/lantern_ui_hooks.js"
 import { connect } from "./socket.js"
+
+// The diagram page: this site's own small renderer, loaded with the first diagram.
+setDiagramRenderer(async (source, theme) => (await import("./diagram.js")).draw(source, theme))
 
 // For the file upload page: counts to 100 and sends nothing. With `fail`, the first try stops halfway.
 const tried = new Set()
