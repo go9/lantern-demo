@@ -81,6 +81,21 @@ defmodule LanternDemoWeb.Examples.Agent.PromptBar do
           </.stack>
           """
 
+  example :small,
+          "Small",
+          "For the foot of a chat. The tools come when people write, and go when they leave it empty.",
+          ~S"""
+          <.prompt_bar id="small" size="sm" placeholder="Message the agent" on_send="send">
+            <:command name="restock" description="Build a reorder list" />
+            <:tools>
+              <.model_picker id="small-model" value={@model} on_change="pick">
+                <:model value="sprinkles-5" description="Flagship">Sprinkles 5</:model>
+                <:model value="vanilla-1" description="Basic">Vanilla 1</:model>
+              </.model_picker>
+            </:tools>
+          </.prompt_bar>
+          """
+
   example :pill, "Pill", "The same bar with round ends.", ~S"""
   <.prompt_bar id="pill" variant="pill" placeholder="Ask about your flavors" on_send="send">
     <:command name="restock" description="Build a reorder list" />

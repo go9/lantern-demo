@@ -28,7 +28,7 @@ defmodule LanternDemoWeb.ChatLive do
         <.turn :for={{id, message} <- @streams.messages} id={id} message={message} />
       </div>
       <:composer>
-        <.prompt_bar id="prompt" on_send="ask" on_stop="stop" streaming={is_busy(@answer)} />
+        <.prompt_bar id="prompt" size="sm" on_send="ask" on_stop="stop" streaming={is_busy(@answer)} />
       </:composer>
     </.chat>
     """
