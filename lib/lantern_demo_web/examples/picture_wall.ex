@@ -4,7 +4,7 @@ defmodule LanternDemoWeb.Examples.PictureWall do
 
   example :wall,
           "Behind the opening of a page",
-          "Give it a height. The pictures repeat when there are few, and people can stop it.",
+          "Straight on the page, and fading out at its edges. Give it a height. People can stop it.",
           ~S"""
           <.picture_wall images={@images} style="height: 20rem" />
           """

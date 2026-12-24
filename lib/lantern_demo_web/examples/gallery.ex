@@ -15,7 +15,7 @@ defmodule LanternDemoWeb.Examples.Gallery do
 
   example :one,
           "One picture",
-          "It stands alone, without buttons, and still opens large.",
+          "It stands alone, on a stage as wide as the page, and still opens large.",
           ~S"""
           <.gallery label="Screenshot of Tidemark">
             <:image src="/pictures/app-report.svg" alt="Answers per day" />
@@ -30,6 +30,23 @@ defmodule LanternDemoWeb.Examples.Gallery do
             <:image src="/pictures/app-inbox.svg" alt="A list of six messages" />
             <:image src="/pictures/app-phone.svg" alt="Three messages on a phone" />
           </.gallery>
+          """
+
+  example :dialog,
+          "In a dialog",
+          "Escape closes the large picture first, and the dialog after that.",
+          ~S"""
+          <.button phx-click={LanternUI.open("tour")}>See the screenshots</.button>
+          <.modal id="tour" title="Tidemark" size="xl">
+            <.gallery label="Screenshots of Tidemark">
+              <:image src="/pictures/app-inbox.svg" alt="A list of six messages">
+                Every question in one inbox
+              </:image>
+              <:image src="/pictures/app-report.svg" alt="Answers per day as bars">
+                How fast people get an answer
+              </:image>
+            </.gallery>
+          </.modal>
           """
 
   @keyboard [

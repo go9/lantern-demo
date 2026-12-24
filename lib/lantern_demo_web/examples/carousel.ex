@@ -24,9 +24,26 @@ defmodule LanternDemoWeb.Examples.Carousel do
           </.carousel>
           """
 
+  example :play,
+          "It goes on by itself",
+          "For a few large slides. Point at it, touch it or go into it with Tab, and it waits. A mark goes to its slide.",
+          ~S"""
+          <.carousel label="From the workshop" min="60rem" autoplay={5}>
+            <:heading><h3>From the workshop</h3></:heading>
+            <:item :for={{id, name, price} <- @products}>
+              <.media_tile image_src={"/pictures/#{id}.svg"} image_alt={name} aspect_ratio="3/1">
+                <:caption>
+                  <strong>{name}</strong>
+                  <span>{price}</span>
+                </:caption>
+              </.media_tile>
+            </:item>
+          </.carousel>
+          """
+
   example :text,
           "Text only",
-          "Nothing in the cards takes the focus, so the row does, and the arrow keys scroll it.",
+          "Nothing in the cards takes the focus, so the row does, and the arrow keys move it.",
           ~S"""
           <.carousel label="What customers say" min="18rem">
             <:item :for={{quote, name} <- @quotes}>
@@ -53,11 +70,12 @@ defmodule LanternDemoWeb.Examples.Carousel do
   @keyboard [
     {"Tab", "Goes to each link in the row and brings all of its card in view."},
     {"Enter, Space", "On a button: goes on, or back."},
-    {"Left, Right", "Scroll a row that has no links."}
+    {"Left, Right", "One item back, or on."}
   ]
   @accessibility [
     "label says what is in the row. A screen reader reads it as a list.",
-    "Nothing moves by itself. With less motion the row jumps instead of gliding."
+    "Nothing moves by itself without autoplay. With it there is a button that stops it.",
+    "With less motion it stands still, and the row jumps instead of gliding."
   ]
 
   def init(socket) do

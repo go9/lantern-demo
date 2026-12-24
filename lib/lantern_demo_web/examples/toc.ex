@@ -4,11 +4,11 @@ defmodule LanternDemoWeb.Examples.Toc do
 
   example :article,
           "A long page",
-          "The mark follows the text. On a phone the list is one closed row under the title.",
+          "The list stands beside the title and stays there, and the mark follows the text. On a phone the list is one closed row under the title.",
           ~S"""
           <article style="max-width: 62rem; margin: 0 auto">
-            <h1 style="margin-bottom: 1rem">Returns</h1>
             <.toc>
+              <:title><h1>Returns</h1></:title>
               <:item :for={part <- @parts} for={part.id}>{part.title}</:item>
               <.prose>
                 <p>How to send something back, and when the money arrives.</p>
