@@ -45,6 +45,21 @@ defmodule LanternDemoWeb.Examples.Toc do
           </div>
           """
 
+  example :html,
+          "Text that comes as HTML",
+          "Such as Markdown that you made into HTML. The list is read from its headings.",
+          ~S"""
+          <.toc>
+            <:item
+              :for={[id, title] <- Regex.scan(~r{<h3 id="(.+?)">(.+?)</h3>}, @html, capture: :all_but_first)}
+              for={id}
+            >
+              {Phoenix.HTML.raw(title)}
+            </:item>
+            <.prose>{Phoenix.HTML.raw(@html)}</.prose>
+          </.toc>
+          """
+
   @keyboard [
     {"Tab", "Goes to the next link."},
     {"Enter", "Jumps to the heading. On a phone it also opens and closes the row."}
@@ -60,8 +75,15 @@ defmodule LanternDemoWeb.Examples.Toc do
   @label "Print the label from the page of the order. No printer? Show the code at the counter of any post office and they print it for you. The label is free in every country we send to."
   @money "The money goes back to the card you paid with. We send it on the day the parcel reaches us, and your bank then needs up to five days. Gift cards get their balance back at once."
 
+  @html """
+  <h3 id="shorter">Shorter forms</h3><p>An order now takes one page. Address and payment are side by side.</p>
+  <h3 id="search">Search &amp; filters</h3><p>Search finds an order by the name of the customer too.</p>
+  <h3 id="fixed">Fixed</h3><p>The total was one cent off in Norway.</p>
+  """
+
   def init(socket) do
     assign(socket,
+      html: @html,
       parts: [
         part("What you can return", [@days, @parcel, @days, @parcel]),
         part("Pack the parcel", [@parcel, @label, @parcel]),
