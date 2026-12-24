@@ -247,12 +247,19 @@ defmodule LanternDemoWeb.SiteTest do
 
     # Every component that goes away leads to a page that exists.
     for name <- ~w(menu date-range-popover resource-list inspector price-grid scroll-area
-                   state-glyph topology-svg matrix-table stage-strip) do
+                   state-glyph topology-svg matrix-table stage-strip area-chart bar-chart
+                   line-chart sparkline progress-meter chat-kit) do
       "/components/" <> slug = build_conn() |> get("/components/#{name}") |> redirected_to(301)
       assert Catalog.get(slug), name
     end
 
     assert build_conn() |> get("/whats-new") |> redirected_to(301) =~ "CHANGELOG"
+  end
+
+  test "an address that never existed says so and leads on" do
+    html = LanternDemoWeb.ErrorHTML.render("404.html", %{}) |> Phoenix.HTML.Safe.to_iodata() |> to_string()
+    assert html =~ "This page does not exist"
+    assert html =~ ~s(href="/components")
   end
 
   test "each kind of page gets its own styles" do

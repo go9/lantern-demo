@@ -59,7 +59,13 @@ defmodule LanternDemoWeb.Site.Moved do
     "state-glyph" => "status-glyph",
     "topology-svg" => "flow-canvas",
     "matrix-table" => "table",
-    "stage-strip" => "timeline"
+    "stage-strip" => "timeline",
+    "area-chart" => "charts",
+    "bar-chart" => "charts",
+    "line-chart" => "charts",
+    "sparkline" => "charts",
+    "progress-meter" => "progress",
+    "chat-kit" => "message"
   }
 
   def init(opts), do: opts
