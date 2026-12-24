@@ -75,8 +75,7 @@ defmodule LanternDemoWeb.BlocksLive.Recipes do
               <.button
                 variant="solid"
                 data-confirm={
-                  @version && @template_form[:text].value != hd(@versions).text &&
-                    "This replaces what you have not saved. Go on?"
+                  @version && "Version #{@version.number} replaces the text you have now. Go on?"
                 }
               >
                 {if @version, do: "Use version #{@version.number}", else: "Save"}
