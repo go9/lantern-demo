@@ -30,7 +30,7 @@ defmodule LanternDemoWeb.Examples.Settings do
 
   example :form,
           "One form",
-          "Save stays off until something changes, and each form saves on its own.",
+          "Save stays off until something changes, and says “Saved” itself.",
           ~S"""
           <.settings_form
             for={@profile}
@@ -153,12 +153,7 @@ defmodule LanternDemoWeb.Examples.Settings do
     do: {:noreply, socket |> profile(name) |> assign(dirty: name != socket.assigns.saved)}
 
   def handle_event("save", %{"profile" => %{"name" => name}}, socket),
-    do:
-      {:noreply,
-       socket
-       |> profile(name)
-       |> assign(dirty: false, saved: name)
-       |> LanternUI.send_toast(:success, "Saved.")}
+    do: {:noreply, socket |> profile(name) |> assign(dirty: false, saved: name)}
 
   def handle_event("save-setting", %{"setting" => name} = params, socket) do
     case check(name, params[name]) do
