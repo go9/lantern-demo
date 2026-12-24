@@ -66,7 +66,7 @@ defmodule LanternDemoWeb.Examples.Input do
           "A code",
           "One field with six boxes, so pasting works and a phone suggests the code. The last digit sends the form. The right one is 482 913.",
           ~S"""
-          <.form for={@login} id="code-form" phx-submit="verify">
+          <.form for={@login} id="verify-form" phx-submit="verify">
             <.stack>
               <.input
                 field={@login[:code]}
