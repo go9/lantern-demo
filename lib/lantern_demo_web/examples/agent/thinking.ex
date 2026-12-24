@@ -107,7 +107,7 @@ defmodule LanternDemoWeb.Examples.Agent.Thinking do
   script(:coding, frames(@tools, "Running tools", "Ran 3 tools"))
 
   example :failed, "A step that failed", "The open attribute says whether it starts open.", ~S"""
-  <.thinking id="failed" state="done" open label="Could not finish the order">
+  <.thinking id="failed" state="failed" open label="Could not finish the order">
     <:step>Reading the price list</:step>
     <:step state="failed" detail="no answer after 30 seconds">Asking Cedar Farms</:step>
   </.thinking>
