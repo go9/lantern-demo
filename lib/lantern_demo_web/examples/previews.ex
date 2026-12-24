@@ -362,6 +362,47 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
+  def preview(%{of: "gallery"} = assigns) do
+    ~H"""
+    <.gallery label="Screenshots" style="--lui-gallery-h: 9rem">
+      <:image :for={id <- ~w(inbox phone report)} src={"/pictures/app-#{id}.svg"} alt={id} />
+    </.gallery>
+    """
+  end
+
+  def preview(%{of: "picture-wall"} = assigns) do
+    ~H"""
+    <.picture_wall
+      images={for id <- ~w(inbox mug report vase invoice bowl), do: picture(id)}
+      style="width: 100%; height: 11rem"
+    />
+    """
+  end
+
+  def preview(%{of: "cover"} = assigns) do
+    ~H"""
+    <.cover name="Harbor Books" />
+    """
+  end
+
+  def preview(%{of: "tilt"} = assigns) do
+    ~H"""
+    <.tilt style="width: 12rem">
+      <.media_tile image_src="/pictures/vase.svg" image_alt="Green vase" aspect_ratio="4/3">
+        <:caption>Green vase</:caption>
+      </.media_tile>
+    </.tilt>
+    """
+  end
+
+  def preview(%{of: "rise"} = assigns) do
+    ~H"""
+    <.rise :for={{name, n} <- Enum.with_index(["Harbor", "Tidemark"])} order={n}>
+      <.card><p>{name}</p></.card>
+    </.rise>
+    """
+  end
+
   def preview(%{of: "post-card"} = assigns) do
     ~H"""
     <.post_card
@@ -1283,4 +1324,7 @@ defmodule LanternDemoWeb.Examples.Previews do
     </div>
     """
   end
+
+  defp picture(id) when id in ~w(inbox report invoice), do: "/pictures/app-#{id}.svg"
+  defp picture(id), do: "/pictures/#{id}.svg"
 end
