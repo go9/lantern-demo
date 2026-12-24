@@ -32,8 +32,17 @@ defmodule LanternDemoWeb.Layouts do
         <link :if={@frame != :site} rel="stylesheet" href={Endpoint.static_path("/assets/css/legacy.css")} />
         <script type="module" src={Endpoint.static_path("/assets/js/#{if @frame == :site, do: "site", else: "legacy"}.js")}>
         </script>
+        <script
+          :if={LanternDemoWeb.PublicAnalytics.key(assigns[:conn])}
+          type="module"
+          src="/posthog_page_views.js"
+        >
+        </script>
       </head>
-      <body>
+      <body
+        data-posthog-key={LanternDemoWeb.PublicAnalytics.key(assigns[:conn])}
+        data-posthog-host={LanternDemoWeb.PublicAnalytics.host(assigns[:conn])}
+      >
         {@inner_content}
       </body>
     </html>
