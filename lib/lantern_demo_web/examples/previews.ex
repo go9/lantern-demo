@@ -873,8 +873,8 @@ defmodule LanternDemoWeb.Examples.Previews do
   def preview(%{of: "streaming-text"} = assigns) do
     ~H"""
     <.streaming_text id="p-streaming-text" on_retry="retry">
-      Pistachio grows fastest. <.citation href="https://scoopdata.io" />
-      <:source title="Scoop Data" href="https://scoopdata.io" />
+      Pistachio grows fastest. <.citation href="https://scoops.example.com" />
+      <:source title="Scoop Data" href="https://scoops.example.com" />
     </.streaming_text>
     """
   end

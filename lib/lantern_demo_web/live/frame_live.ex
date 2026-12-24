@@ -9,10 +9,10 @@ defmodule LanternDemoWeb.FrameLive do
   alias LanternDemoWeb.Site.{Catalog, Example}
 
   def mount(%{"slug" => slug, "example" => name} = params, _session, socket) do
-    examples = Catalog.get(slug).examples
+    %{examples: examples} = Catalog.get(slug) || %{examples: nil}
 
     example =
-      Enum.find(examples.framed(), &(to_string(&1) == name)) ||
+      (examples && Enum.find(examples.framed(), &(to_string(&1) == name))) ||
         raise Phoenix.Router.NoRouteError, conn: %Plug.Conn{}, router: LanternDemoWeb.Router
 
     {:ok,

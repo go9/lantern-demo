@@ -32,10 +32,10 @@ defmodule LanternDemoWeb.Examples.Agent.StreamingText do
   >
     <p>
       {@answer.lead}
-      <.citation :if={@answer.rest} href="https://scoopdata.io" image="/sites/scoop.svg" />
+      <.citation :if={@answer.rest} href="https://scoops.example.com" image="/sites/scoop.svg" />
       {@answer.rest}
     </p>
-    <:source title="Scoop Data" href="https://scoopdata.io" image="/sites/scoop.svg" />
+    <:source title="Scoop Data" href="https://scoops.example.com" image="/sites/scoop.svg" />
     <:source title="Trends Index" href="https://trends.example.com" image="/sites/trends.svg" />
     <:source title="Market Basket" href="https://marketbasket.io" image="/sites/market.svg" />
     <:follow_up on_click="ask">Which flavors sell best in winter</:follow_up>

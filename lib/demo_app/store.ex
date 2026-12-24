@@ -13,6 +13,8 @@ defmodule DemoApp.Store do
   @roles ~w(admin member viewer)
   @ttl_ms :timer.hours(2)
   @max_sessions 400
+  # A visitor with more than this keeps what they had. 400 of them stay under 200 MB.
+  @max_bytes 500_000
 
   def start_link(_opts) do
     Agent.start_link(fn -> %{} end, name: __MODULE__)
@@ -35,6 +37,7 @@ defmodule DemoApp.Store do
     Agent.get_and_update(__MODULE__, fn sessions ->
       {state, sessions} = fetch(sessions, sid)
       {reply, new_state} = fun.(state)
+      new_state = if :erlang.external_size(new_state) > @max_bytes, do: state, else: new_state
       {reply, put_in(sessions[sid], %{state: new_state, ts: now()})}
     end)
   end
