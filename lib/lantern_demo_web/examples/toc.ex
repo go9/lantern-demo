@@ -26,7 +26,7 @@ defmodule LanternDemoWeb.Examples.Toc do
           "In a panel",
           "It follows whatever scrolls the text. The title can be yours.",
           ~S"""
-          <div style="height: 18rem; overflow: auto" tabindex="0" role="region" aria-label="Contract">
+          <div style="height: 13rem; overflow: auto" tabindex="0" role="region" aria-label="Contract">
             <.toc label="In this contract">
               <:item for="contract-price">Price</:item>
               <:item for="contract-delivery">Delivery</:item>
@@ -35,11 +35,13 @@ defmodule LanternDemoWeb.Examples.Toc do
                 <h3 id="contract-price">Price</h3>
                 <p>You pay 40 euros a month, on the first day. The price stays the same for a year.</p>
                 <p>We tell you two months before it changes. You can then end the contract at once.</p>
+                <p>Friends you bring in get their first month free, and so do you.</p>
                 <h3 id="contract-delivery">Delivery</h3>
                 <p>We bring the box every Thursday between 8 and 12. Nobody at home? It waits at the shop for a week.</p>
                 <p>Tell us by Tuesday when you are away. That week costs nothing.</p>
                 <h3 id="contract-end">How it ends</h3>
-                <p>Write to us one month before.</p>
+                <p>Write to us one month before. You keep the box you paid for.</p>
+                <p>We send the last bill on the day it ends. Money you paid too much comes back in a week.</p>
               </.prose>
             </.toc>
           </div>
