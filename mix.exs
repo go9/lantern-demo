@@ -25,10 +25,10 @@ defmodule LanternDemo.MixProject do
   defp deps do
     [
       {:lantern, github: "go9/lantern"},
-      # lantern_ui from git at a pinned main sha (Zag widgets, page blocks, shadcn
-      # preset, toast deck, row links). Repin when lantern-ui releases.
+      # lantern_ui from git, at a pinned sha. Repin when
+      # lantern-ui releases it.
       {:lantern_ui,
-       github: "go9/lantern-ui", ref: "74d9c9915ef446ba90d561029b62fc65357b9d27", override: true},
+       github: "go9/lantern-ui", ref: "eb661b8417c4e73e86eae81221f0f680ac373f82", override: true},
       {:lantern_s3, github: "go9/lantern-s3"},
       {:phoenix, "~> 1.8"},
       {:phoenix_live_view, "~> 1.1"},
@@ -36,13 +36,17 @@ defmodule LanternDemo.MixProject do
       {:jason, "~> 1.0"},
       {:bandit, "~> 1.7"},
       {:req, "~> 0.5"},
+      {:mdex, "~> 0.15"},
+      {:esbuild, "~> 0.10", runtime: Mix.env() == :dev},
       {:lazy_html, ">= 0.1.0", only: :test}
     ]
   end
 
   defp aliases do
     [
-      setup: ["deps.get", "lantern_demo.seed"]
+      setup: ["deps.get", "assets.build", "lantern_demo.seed"],
+      "assets.build": ["esbuild site"],
+      "assets.deploy": ["esbuild site --minify", "phx.digest"]
     ]
   end
 end

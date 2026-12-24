@@ -13,7 +13,7 @@ defmodule LanternDemoWeb.BlocksLive do
   use Phoenix.LiveView
   use LanternUI
 
-  alias LanternDemoWeb.DocsShell
+  alias LanternDemoWeb.Site.Shell
 
   @blocks ~w(app-shell dashboard list detail settings form login destructive)
 
@@ -21,7 +21,7 @@ defmodule LanternDemoWeb.BlocksLive do
     "app-shell" => "App shell",
     "dashboard" => "Dashboard",
     "list" => "List",
-    "detail" => "Detail + inspector",
+    "detail" => "Detail with a side panel",
     "settings" => "Settings",
     "form" => "Form",
     "login" => "Login",
@@ -95,7 +95,7 @@ defmodule LanternDemoWeb.BlocksLive do
     rows =
       tickets
       |> then(fn rs ->
-        if status, do: Enum.filter(rs, &(to_string(&1.status) == status)), else: rs
+        if status, do: Enum.filter(rs, &(&1.status == status)), else: rs
       end)
       |> then(fn rs ->
         if query do
@@ -161,10 +161,6 @@ defmodule LanternDemoWeb.BlocksLive do
     {:noreply, update(socket, :panel_open, &(!&1))}
   end
 
-  def handle_event("set_panel", %{"open" => open}, socket) do
-    {:noreply, assign(socket, :panel_open, open == true or open == "true")}
-  end
-
   # ── settings saves ──
 
   def handle_event("save_profile", _params, socket) do
@@ -202,6 +198,13 @@ defmodule LanternDemoWeb.BlocksLive do
      LanternUI.send_toast(socket, :info, "SSO is not wired in the demo.", title: "Demo only")}
   end
 
+  def handle_event("export", _params, socket),
+    do: {:noreply, LanternUI.send_toast(socket, :info, "A real app would send the file now.")}
+
+  def handle_event("retry", _params, socket),
+    do:
+      {:noreply, LanternUI.send_toast(socket, :error, "Still no answer. Try again in a minute.")}
+
   # ── new-ticket form: inline errors, toast on success ──
 
   def handle_event("save_ticket", %{"ticket" => ticket_params}, socket) do
@@ -234,7 +237,7 @@ defmodule LanternDemoWeb.BlocksLive do
   defp filtered_activity(assigns) do
     case assigns.activity_filter do
       "all" -> assigns.activity
-      status -> Enum.filter(assigns.activity, &(to_string(&1.status) == status))
+      status -> Enum.filter(assigns.activity, &(&1.status == status))
     end
   end
 
@@ -251,9 +254,9 @@ defmodule LanternDemoWeb.BlocksLive do
       ticket: %{
         title: "Visible progress ring",
         identifier: "#241",
-        body: "Extract the ring from flicker so 7/19 stays visible on the hub.",
-        status: :in_progress,
-        priority: :high,
+        body: "Show the ring in the list, so 7 of 19 is visible at a glance.",
+        status: "in_progress",
+        priority: "high",
         tag: "ui",
         completed: 7,
         scope: 19
@@ -265,7 +268,7 @@ defmodule LanternDemoWeb.BlocksLive do
           identifier: "#241",
           parent: "Dense primitives",
           href: "/blocks/detail",
-          status: :in_progress,
+          status: "in_progress",
           tag: "ui",
           date: "Sep 3",
           selected: false
@@ -276,7 +279,7 @@ defmodule LanternDemoWeb.BlocksLive do
           identifier: "#240",
           parent: nil,
           href: "/blocks/detail",
-          status: :todo,
+          status: "todo",
           tag: "ui",
           date: "Sep 2",
           selected: false
@@ -287,7 +290,7 @@ defmodule LanternDemoWeb.BlocksLive do
           identifier: "#239",
           parent: nil,
           href: "/blocks/detail",
-          status: :done,
+          status: "done",
           tag: "ui",
           date: "Aug 28",
           selected: false
@@ -297,47 +300,41 @@ defmodule LanternDemoWeb.BlocksLive do
       list_meta: %{params: %{}, current_page: 1, total_pages: 1, page_size: 10, total_count: 3},
       list_params: %{},
       stats: [
-        %{label: "Open tickets", value: "128", subtitle: "+12 this week"},
-        %{label: "In progress", value: "34", subtitle: "8 owners"},
-        %{label: "Merged today", value: "19", subtitle: "across 4 repos"},
-        %{label: "P95 review lag", value: "3.2h", subtitle: "-0.4h vs last week"}
+        %{label: "Open tickets", value: "128", description: "+12 this week"},
+        %{label: "In progress", value: "34", description: "8 owners"},
+        %{label: "Merged today", value: "19", description: "across 4 repos"},
+        %{label: "P95 review lag", value: "3.2h", description: "-0.4h vs last week"}
       ],
       series: [
-        %{date: "2026-09-20", value: 4},
-        %{date: "2026-09-21", value: 7},
-        %{date: "2026-09-22", value: 5},
-        %{date: "2026-09-23", value: 9},
-        %{date: "2026-09-24", value: 12},
-        %{date: "2026-09-25", value: 8},
-        %{date: "2026-09-26", value: 11},
-        %{date: "2026-09-27", value: 14},
-        %{date: "2026-09-28", value: 10},
-        %{date: "2026-09-29", value: 13},
-        %{date: "2026-09-30", value: 16},
-        %{date: "2026-10-01", value: 12},
-        %{date: "2026-10-02", value: 15},
-        %{date: "2026-10-03", value: 19}
+        %{
+          label: "Merged",
+          points:
+            for {count, day} <-
+                  Enum.with_index([4, 7, 5, 9, 12, 8, 11, 14, 10, 13, 16, 12, 15, 19]) do
+              %{x: Date.add(~D[2026-09-20], day), y: count}
+            end
+        }
       ],
       activity: [
         %{
           identifier: "#241",
           title: "Visible progress ring",
           href: "/blocks/detail",
-          status: :in_progress,
+          status: "in_progress",
           date: "2h ago"
         },
         %{
           identifier: "#240",
           title: "Extract eight primitives",
           href: "/blocks/detail",
-          status: :todo,
+          status: "todo",
           date: "5h ago"
         },
         %{
           identifier: "#239",
           title: "Hub dashboard grouping",
           href: "/blocks/detail",
-          status: :done,
+          status: "done",
           date: "1d ago"
         }
       ]
@@ -373,22 +370,12 @@ defmodule LanternDemoWeb.BlocksLive do
         </.nav_group>
       </:sidebar>
       <:sidebar_footer>
-        <.nav_link label="Documentation" icon="globe-alt" href="/docs/blocks" />
+        <.nav_link label="Documentation" icon="globe-alt" href="/components" />
       </:sidebar_footer>
-      <div id="blocks-bar" phx-hook="DemoChrome" data-shell="demo-app" class="blocks-topbar">
-        <.link navigate="/docs/blocks" class="blocks-topbar-back">← Blocks</.link>
+      <div class="blocks-topbar">
+        <.link navigate="/components" class="blocks-topbar-back">← Components</.link>
         <span class="blocks-topbar-title">App shell block — the chrome on this page is the recipe</span>
-        <span class="demo-chrome">
-          <.button variant="outline" size="sm" type="button" data-part="theme-toggle">
-            <span data-part="theme-label">Dark</span>
-          </.button>
-          <.button variant="outline" size="sm" type="button" data-part="density-toggle">
-            <span data-part="density-label">Compact</span>
-          </.button>
-          <.button variant="outline" size="sm" type="button" data-part="preset-toggle">
-            <span data-part="preset-label">Default</span>
-          </.button>
-        </span>
+        <.button variant="ghost" size="sm" data-theme-toggle>Theme</.button>
       </div>
       <.page_shell
         id="tickets-shell"
@@ -404,45 +391,43 @@ defmodule LanternDemoWeb.BlocksLive do
           <p style="margin: 0;">
             Pick a block from the recipe index, swap the fixture assigns for the host LiveView assigns, and ship.
           </p>
-          <:footer>Blocks render in the default theme and the shadcn preset — flip the switch up top.</:footer>
         </.card>
       </.page_shell>
     </.app_shell>
     <style>
       .blocks-topbar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center;
-        gap: 0.75rem; margin: 0 -1.5rem 1.25rem; padding: 0.5rem 1.5rem;
+        gap: 0.75rem; margin: 0 calc(-1 * var(--lui-page-gutter)) 1.25rem; padding: 0.5rem var(--lui-page-gutter);
         background: var(--lantern-surface); border-bottom: 1px solid var(--lantern-border); }
       .blocks-topbar-back { font-size: 0.82rem; font-weight: 600; text-decoration: none;
         color: var(--lantern-fg-muted); }
       .blocks-topbar-back:hover { color: var(--lantern-fg); }
       .blocks-topbar-title { font-size: 0.82rem; color: var(--lantern-fg-muted); flex: 1; }
-      .blocks-topbar .demo-chrome { display: inline-flex; gap: 0.4rem; }
     </style>
     """
   end
 
   def render(assigns) do
     ~H"""
-    <DocsShell.shell current={"blocks/#{@block}"}>
+    <Shell.shell current={"/blocks/#{@block}"}>
       <.toast_group id="blocks-toasts" flash={@flash} />
       <h1 :if={@block in ["list", "form"]} class="lui-sr-only">{Map.fetch!(@labels, @block)} block</h1>
-      <article :if={@block == "dashboard"} class="docs-body docs-body-wide">
-        <p class="docs-eyebrow">Block · copied from lantern-ui recipes</p>
+      <article :if={@block == "dashboard"}>
         <.page_shell
           id="dashboard-shell"
           title="Dashboard"
           actions={[
-            %{id: "export", label: "Export", icon: "arrow-down-tray", priority: 1},
+            %{id: "export", label: "Export", icon: "arrow-down-tray", priority: 1, "phx-click": "export"},
             %{id: "new", label: "New ticket", icon: "plus", priority: 10, navigate: "/blocks/form"}
           ]}
         >
           <.stack gap="lg" style="max-width: 1120px; margin: 0 auto;">
             <.stat_grid>
-              <:stat :for={stat <- @stats} label={stat.label} value={stat.value} subtitle={stat.subtitle} />
+              <:stat :for={stat <- @stats} label={stat.label} value={stat.value} description={stat.description} />
             </.stat_grid>
             <.card title="Merged per day" description="Last 14 days across 4 repos.">
-              <.area_chart
+              <.time_series_chart
                 id="dashboard-merged"
+                type="area"
                 series={@series}
                 height={220}
                 aria_label="Merged tickets per day"
@@ -450,7 +435,7 @@ defmodule LanternDemoWeb.BlocksLive do
             </.card>
             <.card flush title="Recent activity" description="Latest updates, most recent first.">
               <:actions>
-                <div class="docs-row">
+                <div class="row">
                   <.button
                     :for={s <- ~w(all in_progress todo done)}
                     size="sm"
@@ -476,8 +461,7 @@ defmodule LanternDemoWeb.BlocksLive do
         </.page_shell>
       </article>
 
-      <article :if={@block == "list"} class="docs-body docs-body-wide">
-        <p class="docs-eyebrow">Block · copied from lantern-ui recipes</p>
+      <article :if={@block == "list"}>
         <div style="max-width: 1120px; margin: 0 auto;">
           <.stack gap="lg">
             <.breadcrumb_bar id="tickets-crumb">
@@ -494,7 +478,6 @@ defmodule LanternDemoWeb.BlocksLive do
                 path="/blocks/list"
                 fill
                 views={["list"]}
-                show_checkboxes={false}
                 search_field={:title}
                 row_navigate={& &1.href}
                 data-lantern-list-nav
@@ -524,7 +507,7 @@ defmodule LanternDemoWeb.BlocksLive do
                     <:leading>
                       <.status_glyph status={ticket.status} />
                       <span class="lui-list-row-status">
-                        {ticket.status |> Atom.to_string() |> String.replace("_", " ")}
+                        {String.replace(ticket.status, "_", " ")}
                       </span>
                     </:leading>
                     <:meta>
@@ -536,9 +519,9 @@ defmodule LanternDemoWeb.BlocksLive do
                 <:empty>
                   <.empty_state icon="document" title="No tickets match">
                     Try a different search, or create the first ticket.
-                    <:action>
+                    <:actions>
                       <.button size="sm" variant="solid" navigate="/blocks/form">New ticket</.button>
-                    </:action>
+                    </:actions>
                   </.empty_state>
                 </:empty>
               </.data_table>
@@ -547,8 +530,7 @@ defmodule LanternDemoWeb.BlocksLive do
         </div>
       </article>
 
-      <article :if={@block == "detail"} class="docs-body docs-body-wide">
-        <p class="docs-eyebrow">Block · copied from lantern-ui recipes</p>
+      <article :if={@block == "detail"}>
         <.page_shell
           id="ticket-shell"
           title={@ticket.title}
@@ -562,21 +544,24 @@ defmodule LanternDemoWeb.BlocksLive do
             <div style="display: flex; gap: 1.25rem; align-items: flex-start;">
               <.card title="Description" description={@ticket.identifier} style="flex: 1; min-width: 0;">
                 <:actions>
-                  <.side_panel_toggle
+                  <.button
                     id="ticket-panel-toggle"
-                    panel_id="ticket-panel"
-                    panel_key="ticket"
-                    open={@panel_open}
+                    size="icon-sm"
+                    variant="outline"
+                    label="Properties"
+                    pressed={@panel_open}
+                    aria-controls="ticket-panel"
                     phx-click="toggle_panel"
-                    kbd="]"
-                  />
+                  >
+                    <.icon name="view-columns" />
+                  </.button>
                 </:actions>
                 {@ticket.body}
                 <:footer>
                   <.progress
                     shape="ring"
-                    completed={@ticket.completed}
-                    scope={@ticket.scope}
+                    value={@ticket.completed}
+                    max={@ticket.scope}
                     size="sm"
                     label="Completion"
                   >
@@ -585,8 +570,7 @@ defmodule LanternDemoWeb.BlocksLive do
                 </:footer>
               </.card>
               <.side_panel id="ticket-panel" open={@panel_open} aria-label="Ticket properties">
-                <.inspector aria-label="Ticket">
-                  <.inspector_section title="Properties">
+                  <.side_panel_section title="Properties">
                     <.description_list layout="dense">
                       <:item label="Status">
                         <.status_glyph status={@ticket.status} /> in progress
@@ -598,22 +582,20 @@ defmodule LanternDemoWeb.BlocksLive do
                         <.badge size="sm">{@ticket.tag}</.badge>
                       </:item>
                     </.description_list>
-                  </.inspector_section>
-                  <.inspector_section title="People">
+                  </.side_panel_section>
+                  <.side_panel_section title="People">
                     <.description_list layout="dense">
                       <:item label="Owner">Ada Lovelace</:item>
                       <:item label="Reviewer">Grace Hopper</:item>
                     </.description_list>
-                  </.inspector_section>
-                </.inspector>
+                  </.side_panel_section>
               </.side_panel>
             </div>
           </.stack>
         </.page_shell>
       </article>
 
-      <article :if={@block == "settings"} class="docs-body docs-body-wide">
-        <p class="docs-eyebrow">Block · copied from lantern-ui recipes</p>
+      <article :if={@block == "settings"}>
         <.page_shell id="settings-shell" title="Settings">
           <.stack gap="lg" style="max-width: 760px; margin: 0 auto;">
             <.card title="Profile" description="How your name appears on tickets and reviews.">
@@ -678,8 +660,7 @@ defmodule LanternDemoWeb.BlocksLive do
         </.page_shell>
       </article>
 
-      <article :if={@block == "form"} class="docs-body docs-body-wide">
-        <p class="docs-eyebrow">Block · copied from lantern-ui recipes</p>
+      <article :if={@block == "form"}>
         <div style="max-width: 760px; margin: 0 auto;">
           <.stack gap="lg">
             <.breadcrumb_bar id="ticket-new-crumb">
@@ -732,8 +713,7 @@ defmodule LanternDemoWeb.BlocksLive do
         </div>
       </article>
 
-      <article :if={@block == "login"} class="docs-body docs-body-wide">
-        <p class="docs-eyebrow">Block · copied from lantern-ui recipes</p>
+      <article :if={@block == "login"}>
         <div style="max-width: 400px; margin: 3rem auto 0;">
           <.card title="Welcome back" description="Sign in to your workspace.">
             <.stack gap="md">
@@ -767,8 +747,7 @@ defmodule LanternDemoWeb.BlocksLive do
         </div>
       </article>
 
-      <article :if={@block == "destructive"} class="docs-body docs-body-wide">
-        <p class="docs-eyebrow">Block · copied from lantern-ui recipes</p>
+      <article :if={@block == "destructive"}>
         <.page_shell id="danger-shell" title="Danger zone">
           <.stack gap="lg" style="max-width: 1120px; margin: 0 auto;">
             <.card
@@ -783,13 +762,13 @@ defmodule LanternDemoWeb.BlocksLive do
                 Every ticket, inbox item, and invite goes with it. Type the workspace name to confirm.
               </:description>
               <:cancel><.button variant="outline" phx-click="close_confirm">Cancel</.button></:cancel>
-              <:action><.button variant="solid" color="danger" phx-click="confirm_delete">Delete workspace</.button></:action>
+              <:actions><.button variant="solid" color="danger" phx-click="confirm_delete">Delete workspace</.button></:actions>
             </.alert_dialog>
             <.card_grid min="16rem">
               <.card title="Empty">
                 <.empty_state icon="document" title="No tickets yet">
                   Create the first one to get the list going.
-                  <:action><.button size="sm" variant="solid" navigate="/blocks/form">New ticket</.button></:action>
+                  <:actions><.button size="sm" variant="solid" navigate="/blocks/form">New ticket</.button></:actions>
                 </.empty_state>
               </.card>
               <.card title="Loading">
@@ -804,14 +783,14 @@ defmodule LanternDemoWeb.BlocksLive do
                   <.alert color="danger" title="Tickets didn't load">
                     The request timed out. Check your connection and try again.
                   </.alert>
-                  <div><.button size="sm" variant="outline">Retry</.button></div>
+                  <div><.button size="sm" variant="outline" phx-click="retry">Retry</.button></div>
                 </.stack>
               </.card>
             </.card_grid>
           </.stack>
         </.page_shell>
       </article>
-    </DocsShell.shell>
+    </Shell.shell>
     """
   end
 end

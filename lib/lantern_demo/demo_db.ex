@@ -51,6 +51,9 @@ defmodule LanternDemo.DemoDB do
   @spec url() :: String.t()
   def url, do: System.get_env("LANTERN_DEMO_DATABASE_URL", @default_url)
 
+  @doc "Whether visitors can get a sandbox. An empty `FLICKER_API_KEY` turns them off."
+  def sandboxes?, do: Application.get_env(:lantern_demo, :flicker_api_key) != ""
+
   @doc """
   Creates a writable sandbox. Returns `{:ok, connection_url, sandbox_id}`.
 

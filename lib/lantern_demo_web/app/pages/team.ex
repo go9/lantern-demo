@@ -35,8 +35,8 @@ defmodule LanternDemoWeb.App.Pages.Team do
      )}
   end
 
-  def handle_event("invite_dialog_change", %{"open" => o}, socket) do
-    {:noreply, Phoenix.Component.assign(socket, invite_open: o in [true, "true"])}
+  def handle_event("close_invite", _params, socket) do
+    {:noreply, Phoenix.Component.assign(socket, invite_open: false)}
   end
 
   def handle_event("invite_change", %{"invite" => f}, socket) do
@@ -163,7 +163,6 @@ defmodule LanternDemoWeb.App.Pages.Team do
       meta={@meta}
       path="/app/team"
       views={["table"]}
-      show_checkboxes={false}
       row_id={& &1.email}
       row_navigate={&"/app/tickets?filters[0][field]=assignee&filters[0][value]=#{URI.encode_www_form(&1.email)}"}
       flush
@@ -183,7 +182,6 @@ defmodule LanternDemoWeb.App.Pages.Team do
           name={"role_#{m.idx}"}
           size="sm"
           class="acme-role-select"
-          controlled
           on_change="set_role"
           value={m.role}
           options={Helpers.role_options()}
@@ -201,25 +199,22 @@ defmodule LanternDemoWeb.App.Pages.Team do
             View tickets
           </.dropdown_link>
           <.dropdown_separator />
-          <.dropdown_button phx-click="remove_member" phx-value-email={m.email} data-danger>
+          <.dropdown_button phx-click="remove_member" phx-value-email={m.email} color="danger">
             Remove from team
           </.dropdown_button>
         </.dropdown>
       </:row_action>
     </.data_table>
 
-    <.modal id="invite-dialog" open={@invite_open} on_change="invite_dialog_change" aria_labelledby="invite-title">
+    <.modal id="invite-dialog" title="Invite a teammate" open={@invite_open} on_close={Phoenix.LiveView.JS.push("close_invite")}>
       <form id="invite-form" phx-change="invite_change" phx-submit="send_invite" class="acme-form">
         <.stack gap="md">
-          <div>
-            <h2 id="invite-title" class="acme-dialog-title">Invite a teammate</h2>
-            <p class="acme-muted">They'll get an email with a link to join Acme.</p>
-          </div>
+          <p class="acme-muted">They'll get an email with a link to join Acme.</p>
           <.input id="invite-name" name="invite[name]" label="Name" placeholder="Margaret Hamilton" value={@invite_form["name"]} errors={Map.get(@invite_errors, "name", [])} />
           <.input id="invite-email" name="invite[email]" type="email" label="Email" placeholder="margaret@acme.test" value={@invite_form["email"]} errors={Map.get(@invite_errors, "email", [])} />
           <.select id="invite-role" name="invite[role]" label="Role" value={@invite_form["role"]} options={Helpers.role_options()} />
           <div class="acme-dialog-actions">
-            <.button type="button" variant="ghost" phx-click={LanternUI.close_dialog("invite-dialog")}>Cancel</.button>
+            <.button type="button" variant="ghost" phx-click={LanternUI.close("invite-dialog")}>Cancel</.button>
             <.button type="submit" variant="solid">Send invite</.button>
           </div>
         </.stack>

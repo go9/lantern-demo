@@ -15,6 +15,15 @@ defmodule DemoApp.StoreTest do
     assert length(Store.list_tickets(b)) == 10
   end
 
+  test "one visitor cannot fill the memory" do
+    s = "full-#{System.unique_integer()}"
+    Store.create_ticket(s, %{title: "Kept", body: String.duplicate("x", 300_000)})
+    Store.create_ticket(s, %{title: "Too much", body: String.duplicate("x", 300_000)})
+    titles = Enum.map(Store.list_tickets(s), & &1.title)
+    assert "Kept" in titles
+    refute "Too much" in titles
+  end
+
   test "delete then restore round-trips a ticket" do
     s = sid()
     t = Store.delete_ticket(s, 240)

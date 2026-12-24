@@ -47,8 +47,8 @@ defmodule LanternDemoWeb.App.Pages.Projects do
   # A non-controlled dialog is closed by the client (Esc, backdrop, Cancel) and
   # tells the server through on_change; keep the flag in step so the next
   # open_new_project is a real change.
-  def handle_event("project_dialog_change", %{"open" => o}, socket) do
-    {:noreply, Phoenix.Component.assign(socket, new_open: o in [true, "true"])}
+  def handle_event("close_new_project", _params, socket) do
+    {:noreply, Phoenix.Component.assign(socket, new_open: false)}
   end
 
   def handle_event("project_change", %{"project" => p}, socket) do
@@ -134,7 +134,6 @@ defmodule LanternDemoWeb.App.Pages.Projects do
       meta={@meta}
       path="/app/projects"
       views={["table"]}
-      show_checkboxes={false}
       row_navigate={&"/app/projects/#{&1.id}"}
       flush
     >
@@ -146,7 +145,7 @@ defmodule LanternDemoWeb.App.Pages.Projects do
       </:col>
       <:col label="Progress" :let={p}>
         <span class="acme-status-cell">
-          <.progress shape="ring" completed={p.completed} scope={p.scope} size="sm" label={"#{p.name} progress"} />
+          <.progress shape="ring" value={p.completed} max={p.scope} size="sm" label={"#{p.name} progress"} />
           {p.completed} of {p.scope} done
         </span>
       </:col>
@@ -157,18 +156,15 @@ defmodule LanternDemoWeb.App.Pages.Projects do
       <:empty>
         <.empty_state icon="folder" title="No projects yet">
           Projects group tickets and track progress.
-          <:action><.button size="sm" variant="solid" phx-click="open_new_project">New project</.button></:action>
+          <:actions><.button size="sm" variant="solid" phx-click="open_new_project">New project</.button></:actions>
         </.empty_state>
       </:empty>
     </.data_table>
 
-    <.modal id="new-project-dialog" open={@new_open} on_change="project_dialog_change" aria_label="New project">
+    <.modal id="new-project-dialog" title="New project" open={@new_open} on_close={Phoenix.LiveView.JS.push("close_new_project")}>
       <form id="project-form" phx-change="project_change" phx-submit="create_project" class="acme-form">
         <.stack gap="md">
-          <div>
-            <h2 id="new-project-title" class="acme-dialog-title">New project</h2>
-            <p class="acme-muted">Group tickets and track their progress together.</p>
-          </div>
+          <p class="acme-muted">Group tickets and track their progress together.</p>
           <.input
             id="project-name"
             name="project[name]"
@@ -186,7 +182,7 @@ defmodule LanternDemoWeb.App.Pages.Projects do
             placeholder="What is this project for?"
           />
           <div class="acme-dialog-actions">
-            <.button type="button" variant="ghost" phx-click={LanternUI.close_dialog("new-project-dialog")}>Cancel</.button>
+            <.button type="button" variant="ghost" phx-click={LanternUI.close("new-project-dialog")}>Cancel</.button>
             <.button type="submit" variant="solid">Create project</.button>
           </div>
         </.stack>

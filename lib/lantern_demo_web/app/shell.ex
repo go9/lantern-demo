@@ -49,7 +49,7 @@ defmodule LanternDemoWeb.App.Shell do
           type="button"
           class="acme-search-btn"
           aria-label="Search"
-          phx-click={LanternUI.open_dialog("acme-palette")}
+          phx-click={LanternUI.open("acme-palette")}
         >
           <.icon name="magnifying-glass" /> <span class="acme-search-label">Search</span>
           <kbd class="acme-kbd">⌘K</kbd>
@@ -118,7 +118,7 @@ defmodule LanternDemoWeb.App.Shell do
         </.nav_group>
       </:sidebar>
       <:sidebar_footer>
-        <.nav_link label="Sign out" icon="arrow-right" href="#" phx-click="sign_out" />
+        <.nav_link label="Sign out" icon="arrow-right" phx-click="sign_out" />
       </:sidebar_footer>
 
       <Theme.theme preset={@appearance.preset} id="acme-theme" />
@@ -155,13 +155,16 @@ defmodule LanternDemoWeb.App.Shell do
 
   defp action(%{action: %{kind: :panel_toggle}} = assigns) do
     ~H"""
-    <.side_panel_toggle
-      id="ticket-panel-toggle"
-      panel_id="ticket-panel"
-      panel_key="acme-ticket"
-      open={@action.open}
-      kbd="]"
-    />
+    <.button
+      size="icon-sm"
+      variant="outline"
+      label={@action.label}
+      pressed={@action.open}
+      aria-controls="ticket-panel"
+      phx-click={@action.event}
+    >
+      <.icon name="view-columns" />
+    </.button>
     """
   end
 

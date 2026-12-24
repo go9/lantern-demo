@@ -6,8 +6,8 @@ defmodule LanternDemoWeb.PublicAnalytics do
   """
 
   # The interactive sandboxes (/db, /storage), /app and /preview are deliberately absent.
-  @paths ~w(/ /docs /livecode /whats-new)
-  @prefixes ~w(/docs/ /blocks/)
+  @paths ~w(/ /components /agent /livecode)
+  @prefixes ~w(/components/ /docs/ /blocks/ /looks/)
 
   @doc "The PostHog project key for this request, or nil."
   def key(%Plug.Conn{} = conn) do

@@ -297,7 +297,7 @@ defmodule LanternDemoWeb.S3DemoLive do
   @impl true
   def render(assigns) do
     ~H"""
-    <LanternDemoWeb.DocsShell.shell current="tools/s3" theme={@theme}>
+    <LanternDemoWeb.Site.Shell.shell current="/storage">
       <div class="demo-shell" data-demo-theme={@theme}>
         <section class="demo-hero">
           <p class="demo-eyebrow">Lantern S3</p>
@@ -316,7 +316,7 @@ defmodule LanternDemoWeb.S3DemoLive do
 
         <%!-- Not configured --%>
         <section :if={!@configured?} class="demo-panel demo-warning">
-          The upload demo is being set up. In the meantime, the source is on
+          Uploads need storage keys, and this copy of the site has none. The source is on
           <a href="https://github.com/go9/lantern-s3" target="_blank" rel="noopener">GitHub</a>.
         </section>
 
@@ -394,7 +394,7 @@ defmodule LanternDemoWeb.S3DemoLive do
           </p>
         </section>
       </div>
-    </LanternDemoWeb.DocsShell.shell>
+    </LanternDemoWeb.Site.Shell.shell>
     """
   end
 end

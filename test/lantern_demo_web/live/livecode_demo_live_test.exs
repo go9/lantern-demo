@@ -2,6 +2,7 @@ defmodule LanternDemoWeb.LiveCodeDemoLiveTest do
   use ExUnit.Case, async: true
 
   import Phoenix.ConnTest
+  import Phoenix.LiveViewTest
 
   @endpoint LanternDemoWeb.Endpoint
 
@@ -64,18 +65,12 @@ defmodule LanternDemoWeb.LiveCodeDemoLiveTest do
 
     assert still_readonly.assigns.mode == "readonly"
 
-    html = render(still_readonly.assigns)
+    {:ok, view, _html} = live(build_conn(), "/livecode")
+    html = render_click(view, "select-language", %{"lang" => "heex"})
     assert html =~ ~s(id="editor-heex-readonly")
     assert html =~ ~s(id="mode-edit")
     assert html =~ "disabled"
     refute html =~ "<textarea"
     refute html =~ "data-livecode-view-btn"
-  end
-
-  defp render(assigns) do
-    assigns
-    |> LanternDemoWeb.LiveCodeDemoLive.render()
-    |> Phoenix.HTML.Safe.to_iodata()
-    |> IO.iodata_to_binary()
   end
 end

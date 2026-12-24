@@ -223,7 +223,7 @@ defmodule LanternDemoWeb.DemoLive do
   @impl true
   def render(assigns) do
     ~H"""
-    <LanternDemoWeb.DocsShell.shell current="tools/db" theme={@theme}>
+    <LanternDemoWeb.Site.Shell.shell current="/db">
       <div class="demo-shell" data-demo-theme={@theme}>
       <section class="demo-hero">
         <p class="demo-eyebrow">Lantern</p>
@@ -252,13 +252,23 @@ defmodule LanternDemoWeb.DemoLive do
           {if @sandbox == :expired do
             " Sandbox expired — your 5-minute session ended and the database was deleted."
           else
-            " You're browsing a shared database. Sorts, filters, and read-only SQL all work. Get a private sandbox to edit rows, insert data, or run DDL — no sign-up required."
+            " You're browsing a shared database. Sorts, filters, and read-only SQL all work."
+          end}
+          {cond do
+            !LanternDemo.DemoDB.sandboxes?() ->
+              "Editing needs a Flicker API key, and this copy of the site has none."
+
+            @sandbox != :expired ->
+              "Get a private sandbox to edit rows, insert data, or run DDL — no sign-up required."
+
+            true ->
+              nil
           end}
           <span :if={match?({:error, _}, @sandbox)} style="color: inherit">
             {elem(@sandbox, 1)}
           </span>
         </div>
-        <div class="demo-sandbox-actions">
+        <div :if={LanternDemo.DemoDB.sandboxes?()} class="demo-sandbox-actions">
           <button phx-click="request_sandbox" class="demo-btn demo-btn-primary">
             {if @sandbox == :expired, do: "New sandbox", else: "Try editing →"}
           </button>
@@ -332,7 +342,7 @@ defmodule LanternDemoWeb.DemoLive do
       <%!-- Demo DB unavailable --%>
       <section :if={!@ready?} class="demo-panel demo-error">
         <h2>Demo database is not ready.</h2>
-        <p>{@error}</p>
+        <p style="overflow-wrap: anywhere">{@error}</p>
         <p>
           Start the bundled Postgres service with <code>docker compose up -d</code>, then run
           <code>mix setup</code> from <code>examples/demo</code>.
@@ -394,7 +404,7 @@ defmodule LanternDemoWeb.DemoLive do
         style={lantern_style(@height, @accent, @theme)}
       />
       </div>
-    </LanternDemoWeb.DocsShell.shell>
+    </LanternDemoWeb.Site.Shell.shell>
     """
   end
 end

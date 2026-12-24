@@ -31,11 +31,13 @@ COPY mix.exs mix.lock ./
 COPY config ./config
 COPY lib ./lib
 COPY priv ./priv
+COPY assets ./assets
 COPY rel ./rel
 
 RUN mix deps.get --only prod
 RUN mix deps.compile
 RUN mix compile
+RUN mix assets.deploy
 
 RUN mix phx.gen.release 2>/dev/null || true
 RUN mix release

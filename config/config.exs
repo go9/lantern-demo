@@ -9,13 +9,35 @@ config :lantern_demo, LanternDemoWeb.Endpoint,
   adapter: Bandit.PhoenixAdapter,
   secret_key_base: String.duplicate("lantern_demo_secret", 4),
   live_view: [signing_salt: "lantern_demo_salt"],
+  # LiveView uploads need it.
+  pubsub_server: LanternDemo.PubSub,
   render_errors: [formats: [html: LanternDemoWeb.ErrorHTML], layout: false]
 
 # Dev only: lets a tunneled/proxied origin (bb connect, ngrok) open the LiveView
 # socket. Production keeps Phoenix's default origin check.
 if config_env() == :dev do
-  config :lantern_demo, LanternDemoWeb.Endpoint, check_origin: false
+  config :lantern_demo, LanternDemoWeb.Endpoint,
+    check_origin: false,
+    watchers: [esbuild: {Esbuild, :install_and_run, [:site, ~w(--watch)]}]
 end
+
+if config_env() == :prod do
+  config :lantern_demo, LanternDemoWeb.Endpoint,
+    cache_static_manifest: "priv/static/cache_manifest.json"
+end
+
+# The keys of the credential_setup page stay out of the log.
+config :phoenix, :filter_parameters, ["password", "token", "secret"]
+
+config :esbuild,
+  version: "0.25.4",
+  site: [
+    args:
+      ~w(js/site.js js/legacy.js css/site.css css/legacy.css --bundle --splitting --format=esm --target=es2022
+         --outdir=../priv/static/assets --external:/fonts/*),
+    cd: Path.expand("../assets", __DIR__),
+    env: %{"NODE_PATH" => Path.expand("../deps", __DIR__)}
+  ]
 
 config :phoenix, :json_library, Jason
 

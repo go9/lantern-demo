@@ -12,7 +12,7 @@ defmodule LanternDemoWeb.App.Pages.NotFound do
     ~H"""
     <.empty_state icon="exclamation-circle" title="That page doesn't exist">
       The link may be old, or the record was deleted.
-      <:action><.button size="sm" variant="solid" patch="/app">Back to the dashboard</.button></:action>
+      <:actions><.button size="sm" variant="solid" patch="/app">Back to the dashboard</.button></:actions>
     </.empty_state>
     """
   end

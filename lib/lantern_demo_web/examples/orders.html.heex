@@ -1,0 +1,74 @@
+<section id={@id} style="display: grid; gap: 16px" aria-label="Orders">
+  <.stat_grid>
+    <:stat :for={{label, value} <- @stats} label={label} value={value} />
+  </.stat_grid>
+
+  <.card flush title="Orders today">
+    <:actions>
+      <.tabs_list id="orders-scope" size="sm" active_tab={@scope} role="radiogroup" aria-label="Show">
+        <:tab name="all" phx-click="scope" phx-value-tab="all" phx-target={@myself}>All</:tab>
+        <:tab name="ship" phx-click="scope" phx-value-tab="ship" phx-target={@myself}>To ship</:tab>
+      </.tabs_list>
+    </:actions>
+    <.list_row
+      :for={order <- shown(@orders, @scope)}
+      identifier={"##{order.id}"}
+      title={order.customer}
+      description={order.items}
+      patch={"/?order=#{order.id}"}
+      selected={order.id == @order.id}
+      aria-current={order.id == @order.id && "true"}
+    >
+      <:leading><.status_glyph status={elem(state(order.status), 0)} /></:leading>
+      <:trailing>{money(order.total)}</:trailing>
+    </.list_row>
+    <.empty_state :if={shown(@orders, @scope) == []} icon="inbox" title="Everything is shipped" />
+  </.card>
+
+  <.card title="Revenue">
+    <.time_series_chart
+      id="orders-chart"
+      series={@series}
+      height={300}
+      value_format={&money(round(&1))}
+      aria_label="Revenue per day for the last 14 days, next to the 14 days before"
+    />
+  </.card>
+
+  <.card title={"Order ##{@order.id}"}>
+    <:actions>
+      <.badge color={elem(state(@order.status), 1)}>{elem(state(@order.status), 2)}</.badge>
+    </:actions>
+    <.description_list layout="stacked" columns={1}>
+      <:item label="Customer">{@order.customer}</:item>
+      <:item label="Email">{@order.email}</:item>
+      <:item label="Items">{@order.items}</:item>
+      <:item label="Paid">{money(@order.total)} at {@order.at}</:item>
+    </.description_list>
+    <:footer>
+      <.button :if={@order.status == :paid} variant="solid" phx-click="ship" phx-target={@myself}>
+        Mark as shipped
+      </.button>
+      <.button
+        id="orders-refund-open"
+        aria-disabled={@order.status == :refunded && "true"}
+        data-disabled={@order.status == :refunded}
+        phx-click={@order.status != :refunded && LanternUI.open("orders-refund")}
+      >
+        Refund
+      </.button>
+    </:footer>
+  </.card>
+
+  <.alert_dialog id="orders-refund">
+    <:title>Refund order #{@order.id}?</:title>
+    <:description>{@order.customer} gets {money(@order.total)} back. This cannot be undone.</:description>
+    <:cancel>
+      <.button phx-click={LanternUI.close("orders-refund")}>Keep the order</.button>
+    </:cancel>
+    <:actions>
+      <.button variant="solid" color="danger" phx-click="refund" phx-target={@myself}>Refund</.button>
+    </:actions>
+  </.alert_dialog>
+  <.toast_group id="orders-toasts" placement="bottom-right" />
+</section>

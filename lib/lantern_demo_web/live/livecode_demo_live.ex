@@ -129,7 +129,7 @@ defmodule LanternDemoWeb.LiveCodeDemoLive do
   @impl true
   def render(assigns) do
     ~H"""
-    <LanternDemoWeb.DocsShell.shell current="tools/livecode" theme="system">
+    <LanternDemoWeb.Site.Shell.shell current="/livecode">
       <div class="demo-shell">
         <section class="demo-hero">
           <p class="demo-eyebrow">LiveCode</p>
@@ -249,7 +249,7 @@ defmodule LanternDemoWeb.LiveCodeDemoLive do
           font-family: var(--lantern-font-mono);
         }
       </style>
-    </LanternDemoWeb.DocsShell.shell>
+    </LanternDemoWeb.Site.Shell.shell>
     """
   end
 

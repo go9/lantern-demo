@@ -1,0 +1,218 @@
+/* Layout only. Every color, font, radius and shadow comes from the theme Lantern ships. */
+@import "lantern_ui/priv/static/lantern_ui_theme.css";
+@import "lantern_ui/priv/static/lantern_ui.css";
+@import "lantern_ui/priv/static/lantern_ui_agent.css";
+@import "lantern_ui/priv/static/lantern_ui_preset_beautiful.css";
+
+body { margin: 0; background: var(--lantern-surface); color: var(--lantern-fg); font: 15px/1.55 var(--lantern-font); }
+/* Tags alone: in a layer, so that Lantern's components win. */
+@layer base {
+  code { font-family: var(--lantern-font-mono); font-size: 0.92em; }
+  a { color: inherit; text-underline-offset: 3px; text-decoration-color: var(--lantern-border-strong); }
+  a:hover { text-decoration-color: currentColor; }
+  :where(a, summary, pre, [tabindex="0"]):focus-visible { outline: 2px solid var(--lantern-ring); outline-offset: 2px; }
+}
+#main:focus { outline: none; }
+.skip { position: absolute; left: -99rem; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 40; padding: 0.5rem 1rem; background: var(--lantern-surface-raised); }
+.brand { display: flex; align-items: center; gap: 8px; text-decoration: none; }
+.dark .on-light, html:not(.dark) .on-dark { display: none; }
+
+@layer base {
+  h1 { margin: 0; font-size: 30px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
+  h2 { margin: 0; font-size: 19px; line-height: 1.3; font-weight: 650; letter-spacing: -0.01em; }
+  h3 { margin: 0; font-size: 14px; font-weight: 600; }
+}
+.next-version, .intro .next-version { margin: 0 0 20px; font-size: 13px; color: var(--lantern-fg-muted); }
+.intro .next-version { margin: 16px 0 0; }
+.lede { margin: 8px 0 0; font-size: 17px; color: var(--lantern-fg-muted); }
+
+/* Landing page */
+.top, footer, .intro, .show, .gallery { padding-inline: max(var(--gutter), calc(50vw - 660px)); }
+body { --gutter: 32px; }
+.top {
+  position: sticky; top: 0; z-index: var(--lantern-z-appbar); box-sizing: border-box;
+  display: flex; align-items: center; gap: 8px; height: 52px;
+  background: var(--lantern-surface); border-bottom: 1px solid var(--lantern-border);
+}
+.top .brand { font-weight: 600; }
+.top nav { margin: 0 auto 0 16px; }
+.top nav a { font-size: 14px; text-decoration: none; }
+@layer base {
+  footer { display: flex; gap: 24px; padding-block: 24px; border-top: 1px solid var(--lantern-border); font-size: 14px; }
+}
+.intro { padding-block: 72px 48px; }
+.intro h1 { font-size: 48px; line-height: 1.06; letter-spacing: -0.03em; max-width: 15em; }
+.intro p { margin: 16px 0 0; font-size: 17px; max-width: 42em; color: var(--lantern-fg-muted); }
+.install { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 24px; }
+.install code { min-width: 0; overflow-wrap: anywhere; padding: 5px 12px; border: 1px solid var(--lantern-border); border-radius: var(--lantern-radius-md); }
+.install a { font-size: 14px; }
+.show { padding-block: 32px; background: var(--lantern-surface-sunken); }
+.show > p { margin: 0 0 20px; max-width: 44em; }
+.show details { margin-top: 20px; }
+summary:not(.stage *) { width: fit-content; cursor: pointer; }
+.show .code { margin-top: 12px; border: 1px solid var(--lantern-border); border-radius: var(--lantern-radius-lg); overflow: hidden; }
+#orders { display: grid; grid-template-columns: 360px minmax(0, 1fr) 270px; gap: 16px; align-items: start; }
+#orders > :first-child { grid-column: 1 / -1; background: var(--lantern-surface-raised); }
+
+/* Lantern components at their own size. Widths follow what each one needs. */
+.gallery {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 56px 40px; align-items: start;
+  padding-block: 56px 72px;
+}
+.gallery > * { grid-column: span 12; }
+.gallery > h2 { margin-bottom: -24px; }
+.gallery > p { margin: 0; font-size: 17px; }
+.piece h3 { margin-bottom: 12px; }
+.stack { display: grid; gap: 40px; }
+.stack, [data-of="timeline"], [data-of="log-view"] { grid-column: span 5; }
+[data-of="sortable"], [data-of="charts"], [data-of="accordion"] { grid-column: span 7; }
+[data-of="table"] { grid-column: span 9; }
+[data-of="calendar"] { grid-column: span 3; justify-self: end; }
+
+/* Small layouts inside the examples */
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.row.end { justify-content: flex-end; }
+.row.top { align-items: flex-start; }
+.pad { margin: 0; padding: 8px 12px; }
+.caption { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; }
+.caption span { color: var(--lantern-fg-muted); }
+.icons { font-size: 22px; }
+.board { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 12px; }
+.board section { padding: 12px; border-radius: var(--lantern-radius-lg); background: var(--lantern-surface-sunken); }
+.board :is(h3, h4) { margin: 0 0 8px; font-size: 13px; }
+.board :is(ul, ol) { display: grid; gap: 6px; min-height: 120px; align-content: start; margin: 0; padding: 0; list-style: none; }
+.board li {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 28px; padding: 5px 6px 5px 10px;
+  border: 1px solid var(--lantern-border); border-radius: var(--lantern-radius-md);
+  background: var(--lantern-surface-raised); font-size: 13px; line-height: 1.3; cursor: grab;
+}
+
+/* Overview of all components */
+.index section { margin-top: 40px; }
+.tiles, .pages { margin: 16px 0 0; padding: 0; list-style: none; }
+.tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px 16px; }
+.tiles > li { position: relative; display: flex; flex-direction: column; font-size: 14px; }
+.tiles > .wide { grid-column: span 2; }
+.tiles > li > p { margin: 0; color: var(--lantern-fg-muted); font-size: 13px; }
+.tiles > li > a { font-weight: 600; text-decoration: none; }
+.tiles > li > a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.still {
+  display: grid; align-content: safe center; order: -1; height: 170px; margin-bottom: 8px; padding: 12px; box-sizing: border-box;
+  /* Keeps fixed and floating parts of an open overlay inside the tile. */
+  contain: strict; border: 1px solid var(--lantern-border); border-radius: var(--lantern-radius-lg);
+}
+.tiles > li:hover .still { border-color: var(--lantern-fg-subtle); }
+.still > * { zoom: 0.7; max-width: 100%; }
+.still > .row { justify-content: center; }
+.still * { scrollbar-width: none; }
+.still:is([data-of="popover"], [data-of="tooltip"], [data-of="breadcrumb"], [data-of="calendar"], [data-of="stat"]) { justify-items: center; }
+.still:is([data-of="calendar"], [data-of="dropdown"]) { align-content: start; }
+.still:is([data-of="calendar"], [data-of="message"]) > * { zoom: 0.58; }
+.still[data-of="command"] > * { padding-top: 24px; }
+.still[data-of="app-shell"] { padding: 0; }
+.still:is([data-of="dropdown"], [data-of="popover"], [data-of="tooltip"], [data-of="sheet"]) :is([popover], [data-part="content"]) { display: block; }
+.still[data-of="tooltip"] [popover] { position: static; margin: 0 0 0 6px; }
+.pages { columns: 2; column-gap: 48px; font-size: 14px; }
+.pages li { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 0 20px; padding: 9px 0; break-inside: avoid; border-top: 1px solid var(--lantern-border); }
+.pages span { color: var(--lantern-fg-muted); }
+
+/* One component */
+.component { max-width: 820px; }
+.component > section { margin-top: 48px; scroll-margin-top: 24px; }
+.component section > p { margin: 4px 0 0; max-width: 44em; color: var(--lantern-fg-muted); }
+.component .example + p { margin-top: 16px; }
+.component section > p + h2 { margin-top: 40px; }
+.component section > ul { margin: 12px 0 0; padding-left: 20px; max-width: 44em; }
+/* Prose lists only: in a preview the margin would move the component's own items. */
+.component section li:not(.stage *) + li { margin-top: 6px; }
+.component h3:not(.stage *) { margin: 28px 0 10px; }
+.example { margin-top: 14px; border: 1px solid var(--lantern-border); border-radius: var(--lantern-radius-lg); overflow: hidden; }
+.stage { padding: 32px 24px; }
+.stage.row { gap: 12px; }
+.stage.narrow > * { max-width: 420px; }
+.stage.narrow > div + div { margin-top: 16px; }
+.stage > p { margin: 12px 0 0; }
+.stage.row > p { margin: 0; }
+.stage.agent { background: var(--lantern-chrome); }
+/* Room for a script to grow and shrink without moving the page. */
+.stage.scripted { box-sizing: border-box; min-height: 230px; }
+.look { margin-top: 20px; }
+.example { position: relative; }
+.replay { position: absolute; top: 8px; right: 8px; }
+@layer base {
+  iframe { display: block; width: 100%; height: 260px; border: 0; }
+  iframe[src$="/app-shell/shell"] { height: 420px; }
+}
+.conversation { height: 600px; }
+.shop-chat { width: calc(100% - 2rem); max-width: 36rem; height: calc(100dvh - 2rem); margin: 1rem auto; }
+body:has(.shop-chat) { background: var(--lantern-chrome); }
+.framed > :not(#acme, #recipes, #orders) { padding: 24px; }
+.still[data-of="flow-canvas"] > * { height: 200px; }
+@layer base {
+  fieldset { margin: 0; padding: 0; border: 0; }
+  legend { margin-bottom: 8px; padding: 0; font-size: 13px; font-weight: 600; }
+}
+.swatches, .scale { margin: 16px 0 0; padding: 0; list-style: none; font-size: 13px; }
+.component .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; max-width: none; padding: 0; }
+.component .swatches li { margin: 0; }
+.component .pages { columns: 1; max-width: none; padding: 0; }
+.component .pages li { margin: 0; }
+.component details { margin-top: 12px; }
+.example .needs { margin: 0; border-top: 1px solid var(--lantern-border); background: var(--lantern-surface-raised); }
+.needs summary { padding: 10px 24px; font-size: 13px; color: var(--lantern-fg-muted); cursor: pointer; }
+/* inline-block: nothing stands between the names, so without it the line cannot break. */
+.needs summary code { display: inline-block; margin-left: 4px; }
+.swatches span { display: block; height: 52px; margin-bottom: 6px; border: 1px solid var(--lantern-border); border-radius: var(--lantern-radius-md); }
+.scale div { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; padding: 10px 0; border-top: 1px solid var(--lantern-border); }
+.scale dt { width: 200px; }
+.scale dd { margin: 0; font-size: 17px; }
+.bar { display: block; height: 14px; background: var(--lantern-accent); }
+.corner { display: block; width: 80px; height: 48px; border: 1px solid var(--lantern-border-strong); background: var(--lantern-surface-sunken); }
+.keys { margin: 12px 0 0; }
+.keys div { display: flex; gap: 20px; padding: 8px 0; border-top: 1px solid var(--lantern-border); }
+.keys dt { width: 72px; }
+.keys dd { margin: 0; }
+
+.code { position: relative; background: var(--lantern-surface-raised); border-top: 1px solid var(--lantern-border); }
+.code pre { margin: 0; padding: 18px 88px 18px 24px; overflow-x: auto; font-size: 13px; line-height: 1.65; }
+.code pre code { font-size: inherit; }
+.code .copy { position: absolute; top: 10px; right: 10px; }
+.t-tag, .t-directive { font-weight: 600; }
+.t-attribute, .t-bracket, .t-operator, .t-comment { color: var(--lantern-fg-muted); }
+.t-string { color: var(--lantern-chart-3); }
+
+@media (max-width: 1200px) {
+  #orders { grid-template-columns: 320px minmax(0, 1fr); }
+  #orders > :nth-child(4) { grid-column: 1 / -1; }
+  .pages { columns: 1; }
+  .gallery > .piece, .gallery > .stack { grid-column: span 12; justify-self: stretch; }
+  .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (max-width: 768px) {
+  body { --gutter: 16px; }
+  .top nav { margin-left: 8px; }
+  .intro { padding-block: 40px 32px; }
+  .intro h1 { font-size: 34px; }
+  .show { padding-block: 20px; }
+  #orders { grid-template-columns: minmax(0, 1fr); }
+  .roomy { display: none; }
+  .gallery { gap: 40px 0; padding-block: 40px; }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+  .tiles > .wide { grid-column: auto; }
+  .tiles > li > p { display: none; }
+  .still { height: 120px; padding: 8px; }
+  .still > * { zoom: 0.62; }
+  .pages li { grid-template-columns: minmax(0, 1fr); }
+  .stage { padding: 24px 16px; }
+  .example:has(.replay) .stage { padding-top: 60px; }
+  .code pre { padding: 52px 16px 16px; }
+}
+
+/* The app at /looks */
+.quiet { color: var(--lantern-fg-muted); }
+.app-narrow { max-width: 48rem; }
+
+/* The size of a page title, in the examples. */
+.demo-title { font-size: 1.5rem; font-weight: 600; }

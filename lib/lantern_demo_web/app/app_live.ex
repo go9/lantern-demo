@@ -132,7 +132,7 @@ defmodule LanternDemoWeb.AppLive do
   end
 
   def handle_event("palette_select", %{"value" => value}, socket) do
-    socket = LanternUI.close_dialog(socket, "acme-palette")
+    socket = LanternUI.close(socket, "acme-palette")
 
     case value do
       "go:" <> path -> {:noreply, push_patch(socket, to: path)}

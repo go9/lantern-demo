@@ -20,7 +20,7 @@ defmodule LanternDemoWeb.PublicAnalyticsTest do
   defp req(path, host \\ @host), do: %{conn(:get, path) | host: host}
 
   test "public pages count, with the key and host" do
-    for path <- ~w(/ /docs /docs/forms/input /blocks/x /whats-new /livecode) do
+    for path <- ~w(/ /components /components/input /docs/foundations/colors /blocks/x /looks/x /agent /livecode) do
       assert PublicAnalytics.key(req(path)) == "phc_fake", path
     end
 
@@ -28,7 +28,7 @@ defmodule LanternDemoWeb.PublicAnalyticsTest do
   end
 
   test "the per-visitor app and the sandboxes never count" do
-    for path <- ~w(/app /app/orders/12 /db /storage /preview/app-shell) do
+    for path <- ~w(/app /app/orders/12 /db /storage /preview/app-shell/x /agent/chat) do
       assert PublicAnalytics.key(req(path)) == nil, path
     end
   end
