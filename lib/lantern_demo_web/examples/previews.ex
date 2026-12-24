@@ -678,6 +678,19 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
+  def preview(%{of: "toc"} = assigns) do
+    ~H"""
+    <.toc>
+      <:item for="p-toc-pack">Pack the parcel</:item>
+      <:item for="p-toc-label">Print the label</:item>
+      <.prose size="sm">
+        <h3 id="p-toc-pack">Pack the parcel</h3>
+        <p>Use the box it came in.</p>
+      </.prose>
+    </.toc>
+    """
+  end
+
   def preview(%{of: "page-layout"} = assigns) do
     ~H"""
     <.page_section title="People" description="Who can see this order.">
