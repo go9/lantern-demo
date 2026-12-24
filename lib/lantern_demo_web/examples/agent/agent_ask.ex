@@ -162,19 +162,19 @@ defmodule LanternDemoWeb.Examples.Agent.AgentAsk do
 
   example :plain,
           "Without a card",
-          "For inside a row or a panel. Once it is done, one line is left.",
+          "For inside a chat, a row or a panel. An answer folds to one line, and can be taken back.",
           ~S"""
-          <.stack>
-            <.agent_ask
-              id="plain"
-              variant="plain"
-              type="text"
-              title="How do we call the summer menu?"
-              recommended="Cold & Bright"
-              on_submit="answer"
-            />
-            <.agent_ask id="plain-done" variant="plain" title="Which color?" state="done" note="Answered: Mint" />
-          </.stack>
+          <.agent_ask
+            id="plain"
+            variant="plain"
+            type="text"
+            title="How do we call the summer menu?"
+            recommended="Cold & Bright"
+            state={if @menu, do: "done"}
+            note={"You answered: #{@menu}"}
+            undo="Undo"
+            on_submit="menu"
+          />
           """
 
   example :choices, "Several choices", "The answer is a list.", ~S"""
@@ -246,6 +246,7 @@ defmodule LanternDemoWeb.Examples.Agent.AgentAsk do
     |> assign(
       asked_at: DateTime.add(DateTime.utc_now(), -3, :hour),
       error: nil,
+      menu: nil,
       secret: "waiting"
     )
     |> Phoenix.LiveView.allow_upload(:menu, accept: ~w(.pdf .png .jpg), max_file_size: 5_000_000)
@@ -275,6 +276,9 @@ defmodule LanternDemoWeb.Examples.Agent.AgentAsk do
     socket = if error, do: socket, else: LanternUI.send_toast(socket, :success, "Saved #{name}.")
     {:noreply, assign(socket, error: error)}
   end
+
+  # Pressing Undo sends no answer.
+  def handle_event("menu", params, socket), do: {:noreply, assign(socket, menu: params["answer"])}
 
   # A real app keeps the secret here. This one drops it.
   def handle_event("secret", _params, socket), do: {:noreply, assign(socket, secret: "done")}
