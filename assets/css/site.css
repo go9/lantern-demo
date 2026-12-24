@@ -121,7 +121,7 @@ summary:not(.stage *, .framed *) { width: fit-content; cursor: pointer; }
 .component section > p { margin: 4px 0 0; max-width: 44em; color: var(--lantern-fg-muted); }
 .component .example + p { margin-top: 16px; }
 .component section > p + h2 { margin-top: 40px; }
-.component section > ul { margin: 12px 0 0; padding-left: 20px; max-width: 44em; }
+.component section > ul:not([class]) { margin: 12px 0 0; padding-left: 20px; max-width: 44em; }
 /* Prose lists only: in a preview the margin would move the component's own items. */
 .component section li:not(.stage *) + li { margin-top: 6px; }
 .component h3:not(.stage *) { margin: 28px 0 10px; }
