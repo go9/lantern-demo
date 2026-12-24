@@ -73,8 +73,8 @@ defmodule LanternDemoWeb.Examples.Agent.StreamingText do
           ~S"""
           <.streaming_text id="files">
             <p>
-              A new shop pays its first invoice after 30 days <.link href="#files">[1]</.link>. The freezer check comes
-              every Monday <.link href="#files">[2]</.link>, and the doors open at ten <.link href="#files">[4]</.link>.
+              A new shop pays its first invoice after 30 days [1]. The freezer check comes
+              every Monday [2], and the doors open at ten [4].
             </p>
             <:source number={1} title="Contract for shops.pdf" />
             <:source number={2} title="Freezer handbook.pdf" />
