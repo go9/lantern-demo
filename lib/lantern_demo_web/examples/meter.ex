@@ -24,6 +24,26 @@ defmodule LanternDemoWeb.Examples.Meter do
           </div>
           """
 
+  example :ring,
+          "A small ring",
+          "For one more number in a quiet place. It is grey until it is nearly full, and its words show on hover, focus and a tap.",
+          ~S"""
+          <div style="display: flex; align-items: center; gap: 24px">
+            <.tooltip :for={tokens <- [48, 124, 170, 194]} value={"The agent remembers #{tokens}k of 200k tokens."}>
+              <.meter
+                shape="ring"
+                value={tokens}
+                max={200}
+                low={160}
+                high={190}
+                optimum={0}
+                label="Memory of the agent"
+                value_text={"#{tokens}k of 200k tokens"}
+              />
+            </.tooltip>
+          </div>
+          """
+
   example :plain,
           "Only an amount",
           "Without low and high the bar has one color. It can have other ends than 0 and 100.",

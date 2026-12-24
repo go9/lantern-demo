@@ -38,6 +38,7 @@ defmodule LanternDemoWeb.Examples.Agent.Chat do
     <:composer>
       <.prompt_bar
         id="chat-prompt"
+        size="sm"
         placeholder="Prompt or tag a flavor with @"
         on_send="send"
         streaming={@chat.streaming}
@@ -67,7 +68,7 @@ defmodule LanternDemoWeb.Examples.Agent.Chat do
     <.chat_message from="user">How much pistachio is left?</.chat_message>
     <.chat_message title="Stock" detail="Freezer 2" pending>Counting the tubs.</.chat_message>
     <:composer>
-      <.prompt_bar id="pending-prompt" on_send="send" on_stop="stop" streaming />
+      <.prompt_bar id="pending-prompt" size="sm" on_send="send" on_stop="stop" streaming />
     </:composer>
   </.chat>
   """

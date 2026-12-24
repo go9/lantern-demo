@@ -1002,7 +1002,7 @@ defmodule LanternDemoWeb.Examples.Previews do
     ~H"""
     <.task_rows>
       <.task_row id="p-task-1" state="done">Verify the vendor records</.task_row>
-      <.task_row id="p-task-2" state="running" rank={2}>
+      <.task_row id="p-task-2" state="running">
         Build the reorder list<:end>7 SKUs</:end>
       </.task_row>
     </.task_rows>

@@ -67,6 +67,21 @@ defmodule LanternDemoWeb.Examples.Agent.StreamingText do
 
   script(:markdown, markdown())
 
+  example :files,
+          "Files, cited by number",
+          "A source that is a file has no icon. Its number is the one in the text.",
+          ~S"""
+          <.streaming_text id="files">
+            <p>
+              A new shop pays its first invoice after 30 days [1]. The freezer check comes
+              every Monday [2], and the doors open at ten [4].
+            </p>
+            <:source number={1} title="Contract for shops.pdf" />
+            <:source number={2} title="Freezer handbook.pdf" />
+            <:source number={4} title="Opening hours" href="https://example.com/hours" />
+          </.streaming_text>
+          """
+
   example :edit,
           "Edit and send again",
           "Point at the message, change it and press Enter. The answer starts again.",
