@@ -350,6 +350,18 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
+  def preview(%{of: "carousel"} = assigns) do
+    ~H"""
+    <.carousel label="Products" min="8rem">
+      <:item :for={{id, name} <- [{"mug", "Blue mug"}, {"bowl", "Soup bowl"}, {"vase", "Green vase"}]}>
+        <.media_tile image_src={"/pictures/#{id}.svg"} image_alt={name} aspect_ratio="1/1">
+          <:caption>{name}</:caption>
+        </.media_tile>
+      </:item>
+    </.carousel>
+    """
+  end
+
   def preview(%{of: "post-card"} = assigns) do
     ~H"""
     <.post_card

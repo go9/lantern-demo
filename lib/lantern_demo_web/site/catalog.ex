@@ -87,6 +87,8 @@ defmodule LanternDemoWeb.Site.Catalog do
         "details properties key value show page"},
        {C.MediaTile, "Media tile", "A picture with its caption, alone or in a grid.",
         "gallery image photo grid catalog product card"},
+       {C.Carousel, "Carousel", "A few cards in one row that people scroll sideways.",
+        "slider slideshow swipe scroll row related featured"},
        {C.Thumbnail, "Thumbnail", "A small picture in a row, larger on hover.",
         "image photo preview zoom table cell"},
        {C.Tree, "Tree", "Items inside items, such as files in folders.",
