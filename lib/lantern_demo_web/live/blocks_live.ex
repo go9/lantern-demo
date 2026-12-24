@@ -13,9 +13,9 @@ defmodule LanternDemoWeb.BlocksLive do
   use Phoenix.LiveView
   use LanternUI
 
+  alias LanternDemoWeb.BlocksLive.Recipes
   alias LanternDemoWeb.BlocksLive.Samples
   alias LanternDemoWeb.Site.Shell
-  alias Phoenix.LiveView.JS
 
   @blocks ~w(app-shell dashboard list detail settings form editor requests login destructive)
 
@@ -141,15 +141,16 @@ defmodule LanternDemoWeb.BlocksLive do
   defp assign_requests(socket, params) do
     all = socket.assigns.all_requests
 
-    filters =
-      for {_, %{"field" => field, "value" => value}} <- params["filters"] || %{},
-          do: {field, value}
+    # Anyone can type anything into the address.
+    filters = if is_map(params["filters"]), do: params["filters"], else: %{}
+    filters = for {_, %{"field" => field, "value" => value}} <- filters, do: {field, value}
+    list = Map.delete(params, "request")
 
     rows =
       Enum.filter(all, fn request ->
         Enum.all?(filters, fn
           {"failed", "true"} -> request.status >= 400
-          {"path", text} -> String.contains?(request.path, text)
+          {"path", text} when is_binary(text) -> String.contains?(request.path, text)
           _ -> true
         end)
       end)
@@ -161,6 +162,8 @@ defmodule LanternDemoWeb.BlocksLive do
     assign(socket,
       params: params,
       request: Enum.find(all, &(&1.id == params["request"])),
+      list_path: "/blocks/requests?#{Plug.Conn.Query.encode(list)}",
+      open: &"/blocks/requests?#{Plug.Conn.Query.encode(Map.put(list, "request", &1.id))}",
       requests: Enum.slice(rows, (page - 1) * page_size, page_size),
       failed: Enum.count(all, &(&1.status >= 400)),
       requests_meta: %{
@@ -285,7 +288,7 @@ defmodule LanternDemoWeb.BlocksLive do
   # ── editor: the form keeps what people typed while they read an old version ──
 
   def handle_event("validate_template", %{"template" => params}, socket),
-    do: {:noreply, assign(socket, :template_form, to_form(params, as: :template))}
+    do: {:noreply, assign_template(socket, params)}
 
   def handle_event("save_template", %{"template" => params}, socket) do
     [last | _] = versions = socket.assigns.versions
@@ -294,8 +297,9 @@ defmodule LanternDemoWeb.BlocksLive do
 
     {:noreply,
      socket
-     |> assign(versions: Enum.take([version | versions], 5))
-     |> assign(template_form: to_form(params, as: :template))
+     |> assign(versions: Enum.take([version | versions], 5), saved: params)
+     |> assign_template(params)
+     |> LanternUI.clear_draft("template_text")
      |> LanternUI.send_toast(:success, "Saved as version #{version.number}.")}
   end
 
@@ -304,11 +308,19 @@ defmodule LanternDemoWeb.BlocksLive do
 
     {:noreply,
      socket
-     |> assign(
-       :template_form,
-       to_form(%{socket.assigns.template_form.params | "text" => version.text}, as: :template)
-     )
+     |> assign_template(Map.put(socket.assigns.template_form.params, "text", version.text))
+     |> LanternUI.clear_draft("template_text")
      |> push_patch(to: "/blocks/editor")}
+  end
+
+  # `changed?` compares with what is saved, so Save rests again when people undo what they typed.
+  defp assign_template(socket, params) do
+    saved = socket.assigns.saved
+
+    assign(socket,
+      template_form: to_form(params, as: :template),
+      changed?: Map.take(params, Map.keys(saved)) != saved
+    )
   end
 
   # ── fixtures (copied from LanternUI.Blocks.fixture_assigns at the pin) ──
@@ -324,6 +336,8 @@ defmodule LanternDemoWeb.BlocksLive do
     assign(socket,
       template: %{name: "Welcome email"},
       template_form: to_form(Samples.template(), as: :template),
+      saved: Samples.template(),
+      changed?: false,
       versions: Samples.versions(),
       version: nil,
       all_requests: Samples.requests(),
@@ -798,152 +812,27 @@ defmodule LanternDemoWeb.BlocksLive do
       </article>
 
       <article :if={@block == "editor"}>
-        <.page_shell
-          id="template-page"
-          title={@template.name}
-          breadcrumbs={[%{label: "Templates", navigate: "/blocks/list"}]}
-        >
-          <.form for={@template_form} id="template-form" phx-change="validate_template" phx-submit="save_template">
-            <.detail_layout>
-              <.alert :if={@version} color="info" title={"You are reading version #{@version.number}"}>
-                <:actions>
-                  <.button
-                    size="sm"
-                    phx-click={JS.focus(to: "#versions [aria-current]") |> JS.push("restore")}
-                    phx-value-number={@version.number}
-                    data-confirm={
-                      @template_form[:text].value != hd(@versions).text &&
-                        "This replaces what you have not saved. Go on?"
-                    }
-                  >
-                    Use this text
-                  </.button>
-                  <.button
-                    size="sm"
-                    variant="ghost"
-                    phx-click={JS.focus(to: "#versions [aria-current]") |> JS.patch("/blocks/editor")}
-                  >
-                    Back to your text
-                  </.button>
-                </:actions>
-              </.alert>
-              <.textarea
-                :if={@version}
-                id="version-text"
-                label="Text"
-                value={@version.text}
-                readonly
-                rows={16}
-                max_rows={200}
-              />
-              <.textarea
-                :if={!@version}
-                field={@template_form[:text]}
-                label="Text"
-                rows={16}
-                max_rows={200}
-              />
-              <:rail>
-                <.page_section id="settings" title="Settings">
-                  <.form_group>
-                    <.input
-                      field={@template_form[:subject]}
-                      label="Subject"
-                      disabled={@version != nil}
-                    />
-                    <.select
-                      field={@template_form[:audience]}
-                      label="Send to"
-                      options={["New customers", "Everyone"]}
-                      disabled={@version != nil}
-                    />
-                  </.form_group>
-                  <.button variant="solid" disabled={@version != nil}>Save</.button>
-                </.page_section>
-                <.page_section id="versions" title="Versions">
-                  <.list_rows label="Versions">
-                    <.list_row
-                      :for={version <- @versions}
-                      title={"Version #{version.number}"}
-                      patch={"/blocks/editor?version=#{version.number}"}
-                      selected={version == @version}
-                    >
-                      <:trailing><.relative_time datetime={version.saved_at} format="short" /></:trailing>
-                    </.list_row>
-                  </.list_rows>
-                </.page_section>
-              </:rail>
-            </.detail_layout>
-          </.form>
-        </.page_shell>
+        <Recipes.editor
+          template={@template}
+          template_form={@template_form}
+          version={@version}
+          versions={@versions}
+          changed?={@changed?}
+        />
+        <Recipes.code title="Editor page" />
       </article>
 
       <article :if={@block == "requests"}>
-        <.page_shell id="requests-page" title="Requests">
-          <div style="display: flex; gap: 1rem; height: 40rem;">
-            <.data_table
-              id="requests"
-              rows={@requests}
-              meta={@requests_meta}
-              path="/blocks/requests"
-              fill
-              flush
-              density="compact"
-              search_field={:path}
-              row_patch={&"/blocks/requests?#{Plug.Conn.Query.encode(Map.put(@params, "request", &1.id))}"}
-              current_id={@request && @request.id}
-              data-lantern-list-nav
-            >
-              <:tab label="All" />
-              <:tab label="Failed" count={@failed} filters={[%{field: "failed", value: "true"}]} />
-              <:col :let={request} label="Request" truncate>{request.method} {request.path}</:col>
-              <:col :let={request} label="Status">
-                <.badge color={if request.status < 400, do: "success", else: "danger"}>
-                  {request.status}
-                </.badge>
-              </:col>
-              <:col :let={request} label="Duration" numeric hide_below="sm">{request.duration} ms</:col>
-              <:col :let={request} label="Time" numeric>
-                <.relative_time datetime={request.at} format="time" />
-              </:col>
-              <:empty>
-                <.empty_state kind="no_match" title="No requests match">
-                  <:actions><.button patch="/blocks/requests">Clear filters</.button></:actions>
-                </.empty_state>
-              </:empty>
-            </.data_table>
-            <.side_panel id="request" open={@request != nil} aria-label="Request" style="width: 26rem;">
-              <.side_panel_section :if={@request}>
-                <.page_section title={"#{@request.method} #{@request.path}"}>
-                  <:actions>
-                    <.button
-                      size="icon-sm"
-                      variant="ghost"
-                      label="Close"
-                      phx-click={
-                        JS.focus(to: "#requests tr[aria-current]")
-                        |> JS.patch("/blocks/requests?#{Plug.Conn.Query.encode(Map.delete(@params, "request"))}")
-                      }
-                    >
-                      <.icon name="x-mark" />
-                    </.button>
-                  </:actions>
-                  <.description_list layout="dense">
-                    <:item label="Status">{@request.status}</:item>
-                    <:item label="Time"><.relative_time datetime={@request.at} format="full" /></:item>
-                    <:item label="Duration">{@request.duration} ms</:item>
-                    <:item label="Request ID">{@request.id}</:item>
-                    <:item label="Key">{@request.key}</:item>
-                  </.description_list>
-                </.page_section>
-              </.side_panel_section>
-              <.log_view :if={@request} id={"response-#{@request.id}"} label="Response" wrap copy>
-                <.log_line :for={line <- @request.response} text={line} />
-                <:empty>No content</:empty>
-              </.log_view>
-            </.side_panel>
-          </div>
-        </.page_shell>
+        <Recipes.request_log
+          params={@params}
+          requests={@requests}
+          request={@request}
+          meta={@requests_meta}
+          failed={@failed}
+          open={@open}
+          list_path={@list_path}
+        />
+        <Recipes.code title="Request log" />
       </article>
 
       <article :if={@block == "login"}>

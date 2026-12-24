@@ -168,4 +168,51 @@ defmodule LanternDemoWeb.BlocksLiveTest do
       %Phoenix.LiveView.Socket{assigns: %{__changed__: %{}}}
     )
   end
+
+  test "the editor keeps what people typed while they read, take back and save a version" do
+    {:ok, view, _} = live(build_conn(), "/blocks/editor")
+    save = "#template-form button[data-variant=solid]"
+    assert has_element?(view, save <> "[disabled]")
+
+    typed = %{"template" => %{"text" => "Mine", "subject" => "S", "audience" => "Everyone"}}
+    render_change(element(view, "#template-form"), typed)
+    refute has_element?(view, save <> "[disabled]")
+
+    view |> element("#versions a", "Version 1") |> render_click()
+    assert_patch(view, "/blocks/editor?version=1")
+    assert view |> element("#version-text") |> render() =~ "is ready"
+    assert view |> element("#template_text") |> render() =~ "Mine"
+    assert has_element?(view, save <> "[disabled]")
+
+    view |> element("[phx-value-number='1']") |> render_click()
+    assert_patch(view, "/blocks/editor")
+    assert view |> element("#template_text") |> render() =~ "is ready"
+    assert_push_event(view, "lantern:clear-draft", %{id: "template_text"})
+
+    view |> element("#template-form") |> render_submit(typed)
+    assert has_element?(view, "#versions a[aria-current]", "Version 5")
+    assert has_element?(view, save <> "[disabled]")
+  end
+
+  test "the request log opens a call in the address and survives a strange one" do
+    {:ok, view, _} = live(build_conn(), "/blocks/requests?filters[0][field]=failed&filters[0][value]=true")
+    assert has_element?(view, "#request[hidden]")
+    view |> element("#requests tbody tr:first-child a.lui-row-link") |> render_click()
+    assert assert_patch(view) =~ "filters"
+    assert has_element?(view, "#request:not([hidden])", "address_incomplete")
+
+    for query <- ["filters=x", "filters[0]=x", "filters[0][field]=path&filters[0][value][a]=b"],
+        do: assert({:ok, _, _} = live(build_conn(), "/blocks/requests?" <> query))
+
+    {:ok, _, html} = live(build_conn(), "/blocks/requests?request=gone")
+    assert html =~ "This request is not in the log any more"
+  end
+
+  test "the blocks from the recipes show their code" do
+    for {slug, line} <- [{"editor", "assign_form"}, {"requests", "Requests.list"}] do
+      html = build_conn() |> get("/blocks/#{slug}") |> html_response(200)
+      assert html =~ ~s(id="recipe-heex")
+      assert html =~ line
+    end
+  end
 end
