@@ -29,7 +29,7 @@ defmodule LanternDemoWeb.BlocksLive.Recipes do
     ~H"""
     <section style="margin-top: 3rem;">
       <h2 class="lui-page-section-title" style="margin-bottom: 0.75rem;">The code</h2>
-      <div :for={{language, source} <- @code} class="example">
+      <div :for={{language, source} <- @code} class="example" style="border-top: 0;">
         <Code.code id={"recipe-#{language}"} source={source} language={language} />
       </div>
     </section>
@@ -40,7 +40,6 @@ defmodule LanternDemoWeb.BlocksLive.Recipes do
   attr :template_form, :any, required: true
   attr :version, :map, required: true
   attr :versions, :list, required: true
-  attr :changed?, :boolean, required: true
 
   def editor(assigns) do
     ~H"""
@@ -51,47 +50,16 @@ defmodule LanternDemoWeb.BlocksLive.Recipes do
     >
       <.form for={@template_form} id="template-form" phx-change="validate_template" phx-submit="save_template">
         <.detail_layout>
-          <.alert
-            :if={@version}
-            id={"version-#{@version.number}"}
-            color="info"
-            phx-mounted={JS.focus(to: "#back-to-your-text")}
-          >
-            You are reading version {@version.number}.
-            <:actions>
-              <.button
-                id="back-to-your-text"
-                size="sm"
-                phx-click={JS.focus(to: "#versions [aria-current]") |> JS.patch("/blocks/editor")}
-              >
-                Back to your text
-              </.button>
-              <.button
-                size="sm"
-                phx-click={JS.focus(to: "#versions [aria-current]") |> JS.push("restore")}
-                phx-value-number={@version.number}
-                data-confirm={@changed? && "This replaces what you have not saved. Go on?"}
-              >
-                Use this text
-              </.button>
-            </:actions>
-          </.alert>
-          <.textarea
-            :if={@version}
-            id="version-text"
-            label="Text"
-            value={@version.text}
-            readonly
-            rows={16}
-            max_rows={1000}
-          />
-          <div hidden={@version != nil}>
+          <div id="editor" style="scroll-margin-top: 8rem;">
             <.textarea
               field={@template_form[:text]}
-              label="Text"
+              name={@version && "version"}
+              value={@version && @version.text}
+              label={if @version, do: "Version #{@version.number}, only to read", else: "Text"}
+              readonly={@version != nil}
+              draft={if !@version, do: "template-welcome-#{hd(@versions).number}"}
               rows={16}
               max_rows={1000}
-              draft="template-welcome"
             />
           </div>
           <:rail>
@@ -104,20 +72,27 @@ defmodule LanternDemoWeb.BlocksLive.Recipes do
                   options={["New customers", "Everyone"]}
                 />
               </.form_group>
-              <.button variant="solid" disabled={!@changed? or @version != nil}>Save</.button>
+              <.button
+                variant="solid"
+                data-confirm={
+                  @version && @template_form[:text].value != hd(@versions).text &&
+                    "This replaces what you have not saved. Go on?"
+                }
+              >
+                {if @version, do: "Use version #{@version.number}", else: "Save"}
+              </.button>
             </.page_section>
-            <.page_section id="versions" title="Versions">
-              <.list_rows label="Versions">
-                <.list_row
-                  :for={version <- @versions}
-                  title={"Version #{version.number}"}
-                  patch={"/blocks/editor?version=#{version.number}"}
-                  selected={version == (@version || hd(@versions))}
-                >
-                  <:trailing><.relative_time datetime={version.saved_at} format="short" /></:trailing>
-                </.list_row>
-              </.list_rows>
-            </.page_section>
+            <.navlist heading="Versions">
+              <.navlink patch="/blocks/editor#editor" active={!@version}>Your text</.navlink>
+              <.navlink
+                :for={version <- @versions}
+                patch={"/blocks/editor?version=#{version.number}#editor"}
+                active={version == @version}
+              >
+                Version {version.number}
+                <.relative_time datetime={version.saved_at} format="date" />
+              </.navlink>
+            </.navlist>
           </:rail>
         </.detail_layout>
       </.form>
@@ -175,7 +150,7 @@ defmodule LanternDemoWeb.BlocksLive.Recipes do
           aria-label="Request"
           style="width: 26rem;"
         >
-          <.side_panel_section :if={@params["request"]}>
+          <.side_panel_section>
             <.page_section title={
               if @request,
                 do: "#{@request.method} #{@request.path}",

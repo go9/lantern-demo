@@ -176,10 +176,8 @@ defmodule LanternDemoWeb.BlocksLive do
     )
   end
 
-  defp parse_int(nil, default), do: default
-
   defp parse_int(value, default) do
-    case Integer.parse(to_string(value)) do
+    case is_binary(value) && Integer.parse(value) do
       {n, _} when n > 0 -> n
       _ -> default
     end
@@ -285,42 +283,36 @@ defmodule LanternDemoWeb.BlocksLive do
     end
   end
 
-  # ── editor: the form keeps what people typed while they read an old version ──
+  # ── editor: an old version is read in the same field, and the button uses it ──
 
   def handle_event("validate_template", %{"template" => params}, socket),
     do: {:noreply, assign_template(socket, params)}
 
   def handle_event("save_template", %{"template" => params}, socket) do
-    [last | _] = versions = socket.assigns.versions
+    %{version: version, versions: [last | _] = versions} = socket.assigns
+    params = if version, do: Map.put(params, "text", version.text), else: params
+    socket = assign_template(socket, params)
+    text = socket.assigns.template_form.params["text"]
 
-    version = %{number: last.number + 1, saved_at: DateTime.utc_now(), text: params["text"]}
-
-    {:noreply,
-     socket
-     |> assign(versions: Enum.take([version | versions], 5), saved: params)
-     |> assign_template(params)
-     |> LanternUI.clear_draft("template_text")
-     |> LanternUI.send_toast(:success, "Saved as version #{version.number}.")}
-  end
-
-  def handle_event("restore", %{"number" => number}, socket) do
-    version = Enum.find(socket.assigns.versions, &(to_string(&1.number) == number))
+    {versions, message} =
+      if text == last.text do
+        {versions, "Saved."}
+      else
+        new = %{number: last.number + 1, saved_at: DateTime.utc_now(), text: text}
+        {Enum.take([new | versions], 5), "Saved as version #{new.number}."}
+      end
 
     {:noreply,
      socket
-     |> assign_template(Map.put(socket.assigns.template_form.params, "text", version.text))
-     |> LanternUI.clear_draft("template_text")
-     |> push_patch(to: "/blocks/editor")}
+     |> assign(:versions, versions)
+     |> LanternUI.send_toast(:success, message)
+     |> push_patch(to: "/blocks/editor", replace: true)}
   end
 
-  # `changed?` compares with what is saved, so Save rests again when people undo what they typed.
+  # While an old version is open the form has no text in it, and what people typed stays.
   defp assign_template(socket, params) do
-    saved = socket.assigns.saved
-
-    assign(socket,
-      template_form: to_form(params, as: :template),
-      changed?: Map.take(params, Map.keys(saved)) != saved
-    )
+    params = Map.merge(socket.assigns.template_form.params, params)
+    assign(socket, :template_form, to_form(params, as: :template))
   end
 
   # ── fixtures (copied from LanternUI.Blocks.fixture_assigns at the pin) ──
@@ -336,8 +328,6 @@ defmodule LanternDemoWeb.BlocksLive do
     assign(socket,
       template: %{name: "Welcome email"},
       template_form: to_form(Samples.template(), as: :template),
-      saved: Samples.template(),
-      changed?: false,
       versions: Samples.versions(),
       version: nil,
       all_requests: Samples.requests(),
@@ -817,7 +807,6 @@ defmodule LanternDemoWeb.BlocksLive do
           template_form={@template_form}
           version={@version}
           versions={@versions}
-          changed?={@changed?}
         />
         <Recipes.code title="Editor page" />
       </article>

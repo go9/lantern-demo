@@ -169,29 +169,26 @@ defmodule LanternDemoWeb.BlocksLiveTest do
     )
   end
 
-  test "the editor keeps what people typed while they read, take back and save a version" do
+  test "the editor keeps what people typed while they read a version, and saves or uses it" do
     {:ok, view, _} = live(build_conn(), "/blocks/editor")
-    save = "#template-form button[data-variant=solid]"
-    assert has_element?(view, save <> "[disabled]")
-
     typed = %{"template" => %{"text" => "Mine", "subject" => "S", "audience" => "Everyone"}}
     render_change(element(view, "#template-form"), typed)
-    refute has_element?(view, save <> "[disabled]")
 
-    view |> element("#versions a", "Version 1") |> render_click()
+    view |> element("a.lui-navlink", "Version 1") |> render_click()
     assert_patch(view, "/blocks/editor?version=1")
-    assert view |> element("#version-text") |> render() =~ "is ready"
-    assert view |> element("#template_text") |> render() =~ "Mine"
-    assert has_element?(view, save <> "[disabled]")
+    assert has_element?(view, "#template_text[readonly][name=version]", "is ready")
 
-    view |> element("[phx-value-number='1']") |> render_click()
-    assert_patch(view, "/blocks/editor")
-    assert view |> element("#template_text") |> render() =~ "is ready"
-    assert_push_event(view, "lantern:clear-draft", %{id: "template_text"})
+    view |> element("a.lui-navlink", "Your text") |> render_click()
+    assert has_element?(view, "#template_text:not([readonly])", "Mine")
 
     view |> element("#template-form") |> render_submit(typed)
-    assert has_element?(view, "#versions a[aria-current]", "Version 5")
-    assert has_element?(view, save <> "[disabled]")
+    assert has_element?(view, "a.lui-navlink", "Version 5")
+
+    view |> element("a.lui-navlink", "Version 1") |> render_click()
+    without_text = %{"template" => %{"subject" => "S", "audience" => "Everyone"}}
+    view |> element("#template-form") |> render_submit(without_text)
+    assert has_element?(view, "#template_text:not([readonly])", "is ready")
+    assert has_element?(view, "a.lui-navlink", "Version 6")
   end
 
   test "the request log opens a call in the address and survives a strange one" do
@@ -201,7 +198,7 @@ defmodule LanternDemoWeb.BlocksLiveTest do
     assert assert_patch(view) =~ "filters"
     assert has_element?(view, "#request:not([hidden])", "address_incomplete")
 
-    for query <- ["filters=x", "filters[0]=x", "filters[0][field]=path&filters[0][value][a]=b"],
+    for query <- ["filters=x", "filters[0]=x", "filters[0][field]=path&filters[0][value][a]=b", "page[a]=1", "page_size[a]=1"],
         do: assert({:ok, _, _} = live(build_conn(), "/blocks/requests?" <> query))
 
     {:ok, _, html} = live(build_conn(), "/blocks/requests?request=gone")
