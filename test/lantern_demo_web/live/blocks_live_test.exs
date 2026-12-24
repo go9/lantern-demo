@@ -34,6 +34,8 @@ defmodule LanternDemoWeb.BlocksLiveTest do
     {"settings",
      ["Settings", "Save profile", "Save notifications", "Save appearance", "Review signature"]},
     {"form", ["New ticket", "Create ticket", "ticket[title]", "Pick a status"]},
+    {"editor", ["Welcome email", "Settings", "Versions", "Version 4"]},
+    {"requests", ["Requests", "/v1/orders", "Failed", "Duration"]},
     {"login", ["Welcome back", "Continue with SSO", "Sign in"]},
     {"destructive",
      ["Danger zone", "Delete workspace", "No tickets yet", "Loading tickets", "timed out"]}

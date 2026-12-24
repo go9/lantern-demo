@@ -277,6 +277,8 @@ defmodule LanternDemoWeb.Site.Catalog do
        {"/blocks/detail", "Detail", "A record with its properties at the side."},
        {"/blocks/settings", "Settings", "Grouped settings forms."},
        {"/blocks/form", "Create form", "A form that checks what people type."},
+       {"/blocks/editor", "Editor", "A long text with its settings and versions."},
+       {"/blocks/requests", "Request log", "A table with the open row beside it."},
        {"/blocks/login", "Login", "A sign-in card."},
        {"/blocks/destructive", "Destructive flow", "Confirm before you delete."}
      ]},

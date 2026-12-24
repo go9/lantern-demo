@@ -1,3 +1,4 @@
+import "phoenix_html"
 import { connect } from "./socket.js"
 
 // For the file upload page: counts to 100 and sends nothing. With `fail`, the first try stops halfway.
