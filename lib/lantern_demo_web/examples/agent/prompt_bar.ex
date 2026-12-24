@@ -92,6 +92,20 @@ defmodule LanternDemoWeb.Examples.Agent.PromptBar do
                 <:model value="sprinkles-5" description="Flagship">Sprinkles 5</:model>
                 <:model value="vanilla-1" description="Basic">Vanilla 1</:model>
               </.model_picker>
+              <span style="font-size: 12px; color: var(--lantern-fg-muted)">$1.20 of $25</span>
+              <.tooltip value="The agent remembers 124k of 200k tokens.">
+                <.meter
+                  shape="ring"
+                  size="sm"
+                  value={124}
+                  max={200}
+                  low={160}
+                  high={190}
+                  optimum={0}
+                  label="Memory of the agent"
+                  value_text="124k of 200k tokens"
+                />
+              </.tooltip>
             </:tools>
           </.prompt_bar>
           """
