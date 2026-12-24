@@ -50,7 +50,7 @@ body { --gutter: 32px; }
 .show { padding-block: 32px; background: var(--lantern-surface-sunken); }
 .show > p { margin: 0 0 20px; max-width: 44em; }
 .show details { margin-top: 20px; }
-summary:not(.stage *) { width: fit-content; cursor: pointer; }
+summary:not(.stage *, .framed *) { width: fit-content; cursor: pointer; }
 .show .code { margin-top: 12px; border: 1px solid var(--lantern-border); border-radius: var(--lantern-radius-lg); overflow: hidden; }
 #orders { display: grid; grid-template-columns: 360px minmax(0, 1fr) 270px; gap: 16px; align-items: start; }
 #orders > :first-child { grid-column: 1 / -1; background: var(--lantern-surface-raised); }
@@ -142,7 +142,7 @@ summary:not(.stage *) { width: fit-content; cursor: pointer; }
 .replay { position: absolute; top: 8px; right: 8px; }
 @layer base {
   iframe { display: block; width: 100%; height: 260px; border: 0; }
-  iframe[src$="/app-shell/shell"] { height: 420px; }
+  iframe:is([src$="/app-shell/shell"], [src$="/toc/article"]) { height: 420px; }
 }
 .conversation { height: 600px; }
 .shop-chat { width: calc(100% - 2rem); max-width: 36rem; height: calc(100dvh - 2rem); margin: 1rem auto; }
@@ -158,7 +158,7 @@ body:has(.shop-chat) { background: var(--lantern-chrome); }
 .component .swatches li { margin: 0; }
 .component .pages { columns: 1; max-width: none; padding: 0; }
 .component .pages li { margin: 0; }
-.component details { margin-top: 12px; }
+.component details:not(.stage *) { margin-top: 12px; }
 .example .needs { margin: 0; border-top: 1px solid var(--lantern-border); background: var(--lantern-surface-raised); }
 .needs summary { padding: 10px 24px; font-size: 13px; color: var(--lantern-fg-muted); cursor: pointer; }
 /* inline-block: nothing stands between the names, so without it the line cannot break. */

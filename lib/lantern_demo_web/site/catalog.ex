@@ -32,7 +32,7 @@ defmodule LanternDemoWeb.Site.Catalog do
     {"Forms",
      [
        {C.Form, "Input", "A labelled field with help text and errors.",
-        "text field textbox form email number password"},
+        "text field textbox form email number password otp one-time code verification 2fa pin"},
        {C.Textarea, "Textarea", "Text over several lines.", "multiline comment notes long text"},
        {C.Editable, "Editable", "A text that people change where it stands.",
         "inline edit title rename in place"},
@@ -168,6 +168,8 @@ defmodule LanternDemoWeb.Site.Catalog do
         "header navbar navigation bar topbar layout search trigger"},
        {C.Navlist, "Navlist", "Links in a column, with groups that open.",
         "sidebar navigation menu links vertical"},
+       {C.Toc, "Toc", "The headings of a long page, with a mark where people read.",
+        "table of contents on this page outline headings scrollspy docs article"},
        {C.SidePanel, "Side panel", "Properties beside the content.",
         "inspector properties details sidebar aside drawer"},
        {C.Settings, "Settings", "A page of forms that save on their own, and a danger zone.",
