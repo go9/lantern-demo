@@ -187,6 +187,8 @@ defmodule LanternDemoWeb.Site.Catalog do
         "typography article markdown rich text html"},
        {C.PostCard, "Post card", "One entry in a list of articles, posts or release notes.",
         "blog post article news changelog release notes entry feed"},
+       {C.Diagram, "Diagram", "A flow or sequence chart written as text, such as Mermaid.",
+        "mermaid flowchart sequence chart graph drawing svg markdown blog"},
        {C.Separator, "Separator", "A line between two groups.", "divider rule hr line"}
      ]},
     {"Chat and theme",
