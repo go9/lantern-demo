@@ -62,6 +62,23 @@ defmodule LanternDemoWeb.Examples.Input do
           <p>The server has {inspect(@budget)}.</p>
           """
 
+  example :code,
+          "A code",
+          "One field with six boxes, so pasting works and a phone suggests the code. The last digit sends the form. The right one is 482 913.",
+          ~S"""
+          <.form for={@login} id="code-form" phx-submit="verify">
+            <.stack>
+              <.input
+                field={@login[:code]}
+                type="code"
+                label="Code"
+                help_text="Open your authenticator app."
+              />
+              <.button variant="solid" saved={@verified}>Verify</.button>
+            </.stack>
+          </.form>
+          """
+
   example :group,
           "Groups and actions",
           "A legend for fields that belong together, and one row for the buttons.",
@@ -92,11 +109,26 @@ defmodule LanternDemoWeb.Examples.Input do
 
   @accessibility [
     "The label, the help text and the error are tied to the field, so a screen reader reads them together.",
+    "A code is one field for a screen reader too. After a wrong one the focus is in it, and the next digit starts again.",
     "A placeholder is not a label. Always set label, or aria-label where there is no room."
   ]
 
   def init(socket),
-    do: assign(socket, form: invite_form(%{"name" => "", "email" => ""}), budget: "40000")
+    do:
+      assign(socket,
+        form: invite_form(%{"name" => "", "email" => ""}),
+        budget: "40000",
+        login: to_form(%{"code" => ""}, as: :login),
+        verified: false
+      )
+
+  def handle_event("verify", %{"login" => params}, socket) do
+    right? = params["code"] == "482913"
+    errors = if right?, do: [], else: [code: {"is not right. Try the next one.", []}]
+
+    {:noreply,
+     assign(socket, login: to_form(params, as: :login, errors: errors), verified: right?)}
+  end
 
   def handle_event("budget", %{"budget" => budget}, socket),
     do: {:noreply, assign(socket, budget: budget)}

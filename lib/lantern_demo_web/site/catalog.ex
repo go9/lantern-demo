@@ -32,7 +32,7 @@ defmodule LanternDemoWeb.Site.Catalog do
     {"Forms",
      [
        {C.Form, "Input", "A labelled field with help text and errors.",
-        "text field textbox form email number password"},
+        "text field textbox form email number password otp one-time code verification 2fa pin"},
        {C.Textarea, "Textarea", "Text over several lines.", "multiline comment notes long text"},
        {C.Editable, "Editable", "A text that people change where it stands.",
         "inline edit title rename in place"},
