@@ -45,7 +45,7 @@ body { --gutter: 32px; }
 .intro h1 { font-size: 48px; line-height: 1.06; letter-spacing: -0.03em; max-width: 15em; }
 .intro p { margin: 16px 0 0; font-size: 17px; max-width: 42em; color: var(--lantern-fg-muted); }
 .install { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 24px; }
-.install code { padding: 5px 12px; border: 1px solid var(--lantern-border); border-radius: var(--lantern-radius-md); }
+.install code { min-width: 0; overflow-wrap: anywhere; padding: 5px 12px; border: 1px solid var(--lantern-border); border-radius: var(--lantern-radius-md); }
 .install a { font-size: 14px; }
 .show { padding-block: 32px; background: var(--lantern-surface-sunken); }
 .show > p { margin: 0 0 20px; max-width: 44em; }

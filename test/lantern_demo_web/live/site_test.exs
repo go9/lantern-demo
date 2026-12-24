@@ -219,6 +219,8 @@ defmodule LanternDemoWeb.SiteTest do
     for path <- paths ++ Enum.map(Catalog.all(), & &1.path) do
       assert page(path) =~ "This site shows the next version", path
     end
+
+    refute page("/livecode") =~ "This site shows the next version"
   end
 
   test "search opens the page it found" do

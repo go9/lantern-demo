@@ -58,7 +58,7 @@ defmodule LanternDemoWeb.Site.Readme do
 
     ~H"""
     <p :if={@next?} class="next-version">
-      This site shows the next version. On Hex is {@released}, with <.link href={"https://hexdocs.pm/lantern_ui/#{@released}"}>its own docs</.link>. {render_slot(@inner_block)}
+      This site shows the next version. Hex has {@released}, with <.link href={"https://hexdocs.pm/lantern_ui/#{@released}"}>its own docs</.link>. {render_slot(@inner_block)}
     </p>
     """
   end

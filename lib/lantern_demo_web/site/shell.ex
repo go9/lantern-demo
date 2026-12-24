@@ -10,6 +10,8 @@ defmodule LanternDemoWeb.Site.Shell do
 
   @github "https://github.com/go9/lantern-ui"
   @install "/docs/getting-started/installation"
+  # Packages of their own, with their own versions.
+  @tools ~w(/db /storage /livecode)
   @icons %{
     "Actions" => "cursor-arrow-rays",
     "Forms" => "pencil-square",
@@ -31,7 +33,13 @@ defmodule LanternDemoWeb.Site.Shell do
   slot :inner_block, required: true
 
   def shell(assigns) do
-    assigns = assign(assigns, github: @github, groups: Catalog.sidebar(), install: @install)
+    assigns =
+      assign(assigns,
+        github: @github,
+        groups: Catalog.sidebar(),
+        install: @install,
+        tools: @tools
+      )
 
     ~H"""
     <a class="skip" href="#main">Skip to content</a>
@@ -70,7 +78,7 @@ defmodule LanternDemoWeb.Site.Shell do
         <.nav_link label="Hex" href="https://hex.pm/packages/lantern_ui" />
       </:sidebar_footer>
       <div id="main" tabindex="-1">
-        <Readme.next_version :if={@current != @install}>
+        <Readme.next_version :if={@current not in [@install | @tools]}>
           <.link navigate={@install}>Install the next one</.link>
         </Readme.next_version>
         {render_slot(@inner_block)}
@@ -103,7 +111,7 @@ defmodule LanternDemoWeb.Site.Shell do
   end
 
   @doc "All pages but the tools share one live session. A tool is a normal page load."
-  def link_to(path) when path in ["/db", "/storage", "/livecode"], do: %{href: path}
+  def link_to(path) when path in @tools, do: %{href: path}
   def link_to(path), do: %{navigate: path}
 
   defp look("Agent", look) when is_binary(look), do: "?look=#{look}"
