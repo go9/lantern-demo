@@ -185,6 +185,8 @@ defmodule LanternDemoWeb.Site.Catalog do
        {C.Card, "Card", "A titled surface for related content.", "panel box container tile"},
        {C.Prose, "Prose", "The look of running text, such as Markdown.",
         "typography article markdown rich text html"},
+       {C.PostCard, "Post card", "One entry in a list of articles, posts or release notes.",
+        "blog post article news changelog release notes entry feed"},
        {C.Separator, "Separator", "A line between two groups.", "divider rule hr line"}
      ]},
     {"Chat and theme",

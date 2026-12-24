@@ -350,6 +350,19 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
+  def preview(%{of: "post-card"} = assigns) do
+    ~H"""
+    <.post_card
+      title="Moving the invoices to a queue"
+      href="#"
+      label="Billing"
+      date={~D[2026-03-04]}
+      author="Ada Lovelace"
+      tags={["queues"]}
+    />
+    """
+  end
+
   def preview(%{of: "thumbnail"} = assigns) do
     ~H"""
     <div class="row">
