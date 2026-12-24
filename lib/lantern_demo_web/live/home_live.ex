@@ -62,6 +62,7 @@ defmodule LanternDemoWeb.HomeLive do
         <p>
           Works without Tailwind, draws charts on the server, and adds {Readme.kilobytes()} of compressed JavaScript to the first page of a new app.
         </p>
+        <Readme.next_version />
       </section>
 
       <section class="show">

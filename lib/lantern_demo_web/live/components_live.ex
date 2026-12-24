@@ -7,7 +7,7 @@ defmodule LanternDemoWeb.ComponentsLive do
   import LanternDemoWeb.Site.Shell
 
   alias LanternDemoWeb.Examples.Previews
-  alias LanternDemoWeb.Site.{Catalog, Example, Needs}
+  alias LanternDemoWeb.Site.{Catalog, Example, Needs, Readme}
   alias Phoenix.LiveView.JS
 
   # Examples that need two columns of the index. Together they fill every row of six.
@@ -256,6 +256,6 @@ defmodule LanternDemoWeb.ComponentsLive do
       |> String.split("/lantern_ui/lib/")
       |> List.last()
 
-    "https://github.com/go9/lantern-ui/blob/main/lib/#{file}"
+    Readme.source_url("lib/#{file}")
   end
 end

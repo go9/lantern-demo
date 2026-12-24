@@ -6,9 +6,10 @@ defmodule LanternDemoWeb.Site.Shell do
   use Phoenix.Component
   use LanternUI
 
-  alias LanternDemoWeb.Site.{Catalog, Search}
+  alias LanternDemoWeb.Site.{Catalog, Readme, Search}
 
   @github "https://github.com/go9/lantern-ui"
+  @install "/docs/getting-started/installation"
   @icons %{
     "Actions" => "cursor-arrow-rays",
     "Forms" => "pencil-square",
@@ -30,7 +31,7 @@ defmodule LanternDemoWeb.Site.Shell do
   slot :inner_block, required: true
 
   def shell(assigns) do
-    assigns = assign(assigns, github: @github, groups: Catalog.sidebar())
+    assigns = assign(assigns, github: @github, groups: Catalog.sidebar(), install: @install)
 
     ~H"""
     <a class="skip" href="#main">Skip to content</a>
@@ -64,11 +65,16 @@ defmodule LanternDemoWeb.Site.Shell do
         </nav>
       </:sidebar>
       <:sidebar_footer>
-        <.nav_link label="Changelog" href={"#{@github}/blob/main/CHANGELOG.md"} />
+        <.nav_link label="Changelog" href={Readme.source_url("CHANGELOG.md")} />
         <.nav_link label="GitHub" href={@github} />
         <.nav_link label="Hex" href="https://hex.pm/packages/lantern_ui" />
       </:sidebar_footer>
-      <div id="main" tabindex="-1">{render_slot(@inner_block)}</div>
+      <div id="main" tabindex="-1">
+        <Readme.next_version :if={@current != @install}>
+          <.link navigate={@install}>Install the next one</.link>
+        </Readme.next_version>
+        {render_slot(@inner_block)}
+      </div>
     </.app_shell>
     <.live_component module={Search} id="site-search" />
     """
@@ -88,7 +94,7 @@ defmodule LanternDemoWeb.Site.Shell do
     </header>
     <main id="main" tabindex="-1">{render_slot(@inner_block)}</main>
     <footer>
-      <.link href={"#{@github}/blob/main/CHANGELOG.md"}>Changelog</.link>
+      <.link href={Readme.source_url("CHANGELOG.md")}>Changelog</.link>
       <.link href={@github}>GitHub</.link>
       <.link href="https://hex.pm/packages/lantern_ui">Hex</.link>
     </footer>

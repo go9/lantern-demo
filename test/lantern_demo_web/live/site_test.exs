@@ -212,8 +212,13 @@ defmodule LanternDemoWeb.SiteTest do
     refute File.read!("assets/css/site.css") =~ ~r/--lantern-[a-z-]+\s*:|@font-face|\.lui-/
   end
 
-  test "the frame does not show the version of the library this site is built with" do
-    refute page("/") =~ to_string(Application.spec(:lantern_ui, :vsn))
+  # Only while mix.exs pins a commit. With a version from Hex the note goes away by itself.
+  test "every page says that the site is ahead of Hex, and how to install what it shows" do
+    paths = ["/", "/components", "/docs/foundations/colors", "/docs/getting-started/installation"]
+
+    for path <- paths ++ Enum.map(Catalog.all(), & &1.path) do
+      assert page(path) =~ "This site shows the next version", path
+    end
   end
 
   test "search opens the page it found" do
@@ -267,9 +272,9 @@ defmodule LanternDemoWeb.SiteTest do
     end
   end
 
-  test "the install steps, the version and the size are those of the README" do
-    readme = File.read!("deps/lantern_ui/README.md")
-    [requirement] = Regex.run(~r/{:lantern_ui, "[^"]+"}/, readme)
+  test "the install steps name the commit this site runs on" do
+    {%{lantern_ui: {:git, _url, commit, _opts}}, _} = Code.eval_file("mix.lock")
+    requirement = ~s({:lantern_ui, github: "go9/lantern-ui", ref: "#{commit}"})
 
     {:ok, _view, html} = live(build_conn(), "/docs/getting-started/installation")
     page = html |> LazyHTML.from_fragment() |> LazyHTML.query("article") |> LazyHTML.text()
@@ -277,6 +282,7 @@ defmodule LanternDemoWeb.SiteTest do
 
     {:ok, _view, home} = live(build_conn(), "/")
     assert LazyHTML.text(LazyHTML.from_fragment(home)) =~ requirement
+
 
     written = for file <- Path.wildcard("lib/**/*.*ex"), File.read!(file) =~ ~r/{:lantern_ui, "~>/, do: file
     assert written == []

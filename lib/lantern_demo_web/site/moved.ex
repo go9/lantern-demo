@@ -3,14 +3,16 @@ defmodule LanternDemoWeb.Site.Moved do
   import Plug.Conn
 
   alias LanternDemoWeb.Site.Catalog
+  alias LanternDemoWeb.Site.Readme
 
   @moved %{
     ["docs"] => "/components",
-    ["whats-new"] => "https://github.com/go9/lantern-ui/blob/main/CHANGELOG.md",
+    ["whats-new"] => Readme.source_url("CHANGELOG.md"),
     ["docs", "getting-started"] => "/docs/getting-started/installation",
     ["docs", "getting-started", "theming"] => "/docs/foundations/colors",
     ["docs", "blocks"] => "/blocks/dashboard",
-    ["docs", "tools"] => "/db"
+    ["docs", "tools"] => "/db",
+    ["preview", "app-shell"] => "/components/app-shell"
   }
 
   # The old docs had one page for several components. This is the first one of each.

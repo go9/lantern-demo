@@ -23,6 +23,8 @@ body { margin: 0; background: var(--lantern-surface); color: var(--lantern-fg); 
   h2 { margin: 0; font-size: 19px; line-height: 1.3; font-weight: 650; letter-spacing: -0.01em; }
   h3 { margin: 0; font-size: 14px; font-weight: 600; }
 }
+.next-version, .intro .next-version { margin: 0 0 20px; font-size: 13px; color: var(--lantern-fg-muted); }
+.intro .next-version { margin: 16px 0 0; }
 .lede { margin: 8px 0 0; font-size: 17px; color: var(--lantern-fg-muted); }
 
 /* Landing page */

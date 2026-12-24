@@ -92,9 +92,9 @@ defmodule LanternDemoWeb.GuidesLive do
     <section>
       <h2>For a model without your code</h2>
       <p>
-        <.link href="https://github.com/go9/lantern-ui/blob/main/llms.txt">llms.txt</.link>
+        <.link href={Readme.source_url("llms.txt")}>llms.txt</.link>
         says which page to build from which parts.
-        <.link href="https://github.com/go9/lantern-ui/blob/main/llms-full.txt">llms-full.txt</.link>
+        <.link href={Readme.source_url("llms-full.txt")}>llms-full.txt</.link>
         has every component with its attributes.
       </p>
     </section>
