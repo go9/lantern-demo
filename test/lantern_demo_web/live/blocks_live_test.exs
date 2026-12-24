@@ -34,6 +34,8 @@ defmodule LanternDemoWeb.BlocksLiveTest do
     {"settings",
      ["Settings", "Save profile", "Save notifications", "Save appearance", "Review signature"]},
     {"form", ["New ticket", "Create ticket", "ticket[title]", "Pick a status"]},
+    {"editor", ["Welcome email", "Settings", "Versions", "Version 4"]},
+    {"requests", ["Requests", "/v1/orders", "Failed", "Duration"]},
     {"login", ["Welcome back", "Continue with SSO", "Sign in"]},
     {"destructive",
      ["Danger zone", "Delete workspace", "No tickets yet", "Loading tickets", "timed out"]}
@@ -165,5 +167,49 @@ defmodule LanternDemoWeb.BlocksLiveTest do
       %{},
       %Phoenix.LiveView.Socket{assigns: %{__changed__: %{}}}
     )
+  end
+
+  test "the editor keeps what people typed while they read a version, and saves or uses it" do
+    {:ok, view, _} = live(build_conn(), "/blocks/editor")
+    typed = %{"template" => %{"text" => "Mine", "subject" => "S", "audience" => "Everyone"}}
+    render_change(element(view, "#template-form"), typed)
+
+    view |> element("a.lui-navlink", "Version 1") |> render_click()
+    assert_patch(view, "/blocks/editor?version=1")
+    assert has_element?(view, "#template_text[readonly][name=version]", "is ready")
+
+    view |> element("a.lui-navlink", "Your text") |> render_click()
+    assert has_element?(view, "#template_text:not([readonly])", "Mine")
+
+    view |> element("#template-form") |> render_submit(typed)
+    assert has_element?(view, "a.lui-navlink", "Version 5")
+
+    view |> element("a.lui-navlink", "Version 1") |> render_click()
+    without_text = %{"template" => %{"subject" => "S", "audience" => "Everyone"}}
+    view |> element("#template-form") |> render_submit(without_text)
+    assert has_element?(view, "#template_text:not([readonly])", "is ready")
+    assert has_element?(view, "a.lui-navlink", "Version 6")
+  end
+
+  test "the request log opens a call in the address and survives a strange one" do
+    {:ok, view, _} = live(build_conn(), "/blocks/requests?filters[0][field]=failed&filters[0][value]=true")
+    assert has_element?(view, "#request[hidden]")
+    view |> element("#requests tbody tr:first-child a.lui-row-link") |> render_click()
+    assert assert_patch(view) =~ "filters"
+    assert has_element?(view, "#request:not([hidden])", "address_incomplete")
+
+    for query <- ["filters=x", "filters[0]=x", "filters[0][field]=path&filters[0][value][a]=b", "page[a]=1", "page_size[a]=1"],
+        do: assert({:ok, _, _} = live(build_conn(), "/blocks/requests?" <> query))
+
+    {:ok, _, html} = live(build_conn(), "/blocks/requests?request=gone")
+    assert html =~ "This request is not in the log any more"
+  end
+
+  test "the blocks from the recipes show their code" do
+    for {slug, line} <- [{"editor", "assign_form"}, {"requests", "Requests.list"}] do
+      html = build_conn() |> get("/blocks/#{slug}") |> html_response(200)
+      assert html =~ ~s(id="recipe-heex")
+      assert html =~ line
+    end
   end
 end

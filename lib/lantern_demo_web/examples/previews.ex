@@ -363,6 +363,16 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
+  def preview(%{of: "diagram"} = assigns) do
+    ~H"""
+    <.diagram
+      id="p-diagram"
+      label="How an order is paid"
+      source={"flowchart LR\n  Cart --> Pay[Payment] --> Paid"}
+    />
+    """
+  end
+
   def preview(%{of: "thumbnail"} = assigns) do
     ~H"""
     <div class="row">

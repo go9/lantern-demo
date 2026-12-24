@@ -4,7 +4,7 @@ defmodule LanternDemoWeb.Examples.Skeleton do
 
   example :swap,
           "Until the data is here",
-          "Use the same shape and height as the content, so nothing jumps.",
+          "Use the same shape and height as the content, so nothing jumps. It is seen after 150 ms, so what loads quickly has no flash before it.",
           ~S"""
           <.list_row :if={!@loading} title="Priya Shah" description="Admin">
             <:leading><.avatar initials="PS" /></:leading>

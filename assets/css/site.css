@@ -174,10 +174,11 @@ body:has(.shop-chat) { background: var(--lantern-chrome); }
 .keys dt { width: 72px; }
 .keys dd { margin: 0; }
 
-.code { position: relative; background: var(--lantern-surface-raised); border-top: 1px solid var(--lantern-border); }
-.code pre { margin: 0; padding: 18px 88px 18px 24px; overflow-x: auto; font-size: 13px; line-height: 1.65; }
+.code { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; background: var(--lantern-surface-raised); border-top: 1px solid var(--lantern-border); }
+.code pre { margin: 0; padding: 18px 0 18px 24px; overflow-x: auto; font-size: 13px; line-height: 1.65; }
 .code pre code { font-size: inherit; }
-.code .copy { position: absolute; top: 10px; right: 10px; }
+/* Beside the code, not over it: a long line scrolls. */
+.code .copy { order: 1; margin: 10px; }
 .t-tag, .t-directive { font-weight: 600; }
 .t-attribute, .t-bracket, .t-operator, .t-comment { color: var(--lantern-fg-muted); }
 .t-string { color: var(--lantern-chart-3); }
@@ -207,7 +208,9 @@ body:has(.shop-chat) { background: var(--lantern-chrome); }
   .pages li { grid-template-columns: minmax(0, 1fr); }
   .stage { padding: 24px 16px; }
   .example:has(.replay) .stage { padding-top: 60px; }
-  .code pre { padding: 52px 16px 16px; }
+  .code { grid-template-columns: minmax(0, 1fr); }
+  .code .copy { order: 0; justify-self: end; margin-bottom: 0; }
+  .code pre { padding: 8px 16px 16px; }
 }
 
 /* The app at /looks */

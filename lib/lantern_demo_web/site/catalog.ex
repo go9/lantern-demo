@@ -189,6 +189,8 @@ defmodule LanternDemoWeb.Site.Catalog do
         "typography article markdown rich text html"},
        {C.PostCard, "Post card", "One entry in a list of articles, posts or release notes.",
         "blog post article news changelog release notes entry feed"},
+       {C.Diagram, "Diagram", "A flow or sequence chart written as text, such as Mermaid.",
+        "mermaid flowchart sequence chart graph drawing svg markdown blog"},
        {C.Separator, "Separator", "A line between two groups.", "divider rule hr line"}
      ]},
     {"Chat and theme",
@@ -279,6 +281,8 @@ defmodule LanternDemoWeb.Site.Catalog do
        {"/blocks/detail", "Detail", "A record with its properties at the side."},
        {"/blocks/settings", "Settings", "Grouped settings forms."},
        {"/blocks/form", "Create form", "A form that checks what people type."},
+       {"/blocks/editor", "Editor", "A long text with its settings and versions."},
+       {"/blocks/requests", "Request log", "A table with the open row beside it."},
        {"/blocks/login", "Login", "A sign-in card."},
        {"/blocks/destructive", "Destructive flow", "Confirm before you delete."}
      ]},
