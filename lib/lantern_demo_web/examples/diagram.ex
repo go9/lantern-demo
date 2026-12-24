@@ -6,7 +6,7 @@ defmodule LanternDemoWeb.Examples.Diagram do
           "A flow chart",
           "Written as text in a post. Press the button: a new text is drawn again.",
           ~S"""
-          <.diagram label="How an order is paid" source={@flow} />
+          <.diagram aspect_ratio="21/9" label="How an order is paid" source={@flow} />
           <p>
             <.button phx-click="refunds" variant="outline" size="sm">
               {if @refunds, do: "Leave out refunds", else: "Add refunds"}
