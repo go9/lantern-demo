@@ -42,23 +42,27 @@ defmodule LanternDemoWeb.Examples.DataTable do
 
   example :select,
           "Select and act",
-          "A bulk action adds the checkboxes, and shows up when something is selected. Shift-click selects every row in between. The server keeps the selection.",
+          "A bulk action adds the checkboxes, and shows up when something is selected. Shift-click selects every row in between. The server keeps the selection. With fill the table is as high as what is around it, and only the rows scroll.",
           ~S"""
-          <.data_table
-            id="invites"
-            rows={@invites}
-            meta={@one_page}
-            path="/components/data-table"
-            pagination={false}
-            selected_ids={@selected}
-          >
-            <:col :let={invite} label="Invite">{invite.email}</:col>
-            <:col :let={invite} label="Role">{invite.role}</:col>
-            <:bulk_action label="Withdraw" icon="trash" event="withdraw" />
-            <:empty>
-              No open invites. <.button size="sm" phx-click="restore">Bring them back</.button>
-            </:empty>
-          </.data_table>
+          <div style="display: flex; flex-direction: column; height: 24rem">
+            <.data_table
+              id="invites"
+              rows={@invites}
+              meta={%{@one_page | total_count: length(@invites)}}
+              path="/components/data-table"
+              pagination={false}
+              selected_ids={@selected}
+              fill
+              flush
+            >
+              <:col :let={invite} label="Invite">{invite.email}</:col>
+              <:col :let={invite} label="Role">{invite.role}</:col>
+              <:bulk_action label="Withdraw" icon="trash" event="withdraw" />
+              <:empty>
+                No open invites. <.button size="sm" phx-click="restore">Bring them back</.button>
+              </:empty>
+            </.data_table>
+          </div>
           """
 
   example :row_menu,
@@ -177,11 +181,17 @@ defmodule LanternDemoWeb.Examples.DataTable do
 
   @pages [{"/pricing", "Search"}, {"/docs", "Newsletter"}, {"/", "Direct"}]
 
-  @invites [
-    %{id: 1, email: "nina@example.com", role: "Member"},
-    %{id: 2, email: "ben@example.com", role: "Viewer"},
-    %{id: 3, email: "carla@example.com", role: "Admin"}
-  ]
+  @invites (for {name, id} <-
+                  Enum.with_index(
+                    ~w(nina ben carla omar julia peter yuki sam ines david mia paul),
+                    1
+                  ) do
+              %{
+                id: id,
+                email: "#{name}@example.com",
+                role: Enum.at(~w(Admin Member Viewer), rem(id, 3))
+              }
+            end)
 
   def init(socket) do
     socket

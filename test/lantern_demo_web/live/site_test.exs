@@ -212,15 +212,19 @@ defmodule LanternDemoWeb.SiteTest do
     refute File.read!("assets/css/site.css") =~ ~r/--lantern-[a-z-]+\s*:|@font-face|\.lui-/
   end
 
-  # Only while mix.exs pins a commit. With a version from Hex the note goes away by itself.
-  test "every page says that the site is ahead of Hex, and how to install what it shows" do
-    paths = ["/", "/components", "/docs/foundations/colors", "/docs/getting-started/installation"]
+  test "the install steps name the release on Hex, also while this site runs on a commit" do
+    requirement = LanternDemoWeb.Site.Readme.requirement()
+    assert requirement =~ ~r/^{:lantern_ui, "~> [\d.]+"}$/
 
-    for path <- paths ++ Enum.map(Catalog.all(), & &1.path) do
-      assert page(path) =~ "This site shows the next version", path
-    end
+    {:ok, _view, html} = live(build_conn(), "/docs/getting-started/installation")
+    page = html |> LazyHTML.from_fragment() |> LazyHTML.query("article") |> LazyHTML.text()
+    for code <- [requirement, "--format=esm --splitting", ~s(type="module")], do: assert(page =~ code)
 
-    refute page("/livecode") =~ "This site shows the next version"
+    {:ok, _view, home} = live(build_conn(), "/")
+    assert LazyHTML.text(LazyHTML.from_fragment(home)) =~ requirement
+
+    written = for file <- Path.wildcard("lib/**/*.*ex"), File.read!(file) =~ ~r/{:lantern_ui, "~>/, do: file
+    assert written == []
   end
 
   test "search opens the page it found" do
@@ -279,21 +283,5 @@ defmodule LanternDemoWeb.SiteTest do
       assert loaded != []
       for [url] <- loaded, do: assert(String.starts_with?(url, "/"), url)
     end
-  end
-
-  test "the install steps name the commit this site runs on" do
-    {%{lantern_ui: {:git, _url, commit, _opts}}, _} = Code.eval_file("mix.lock")
-    requirement = ~s({:lantern_ui, github: "go9/lantern-ui", ref: "#{commit}"})
-
-    {:ok, _view, html} = live(build_conn(), "/docs/getting-started/installation")
-    page = html |> LazyHTML.from_fragment() |> LazyHTML.query("article") |> LazyHTML.text()
-    for code <- [requirement, "--format=esm --splitting", ~s(type="module")], do: assert(page =~ code)
-
-    {:ok, _view, home} = live(build_conn(), "/")
-    assert LazyHTML.text(LazyHTML.from_fragment(home)) =~ requirement
-
-
-    written = for file <- Path.wildcard("lib/**/*.*ex"), File.read!(file) =~ ~r/{:lantern_ui, "~>/, do: file
-    assert written == []
   end
 end

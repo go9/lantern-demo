@@ -78,9 +78,6 @@ defmodule LanternDemoWeb.Site.Shell do
         <.nav_link label="Hex" href="https://hex.pm/packages/lantern_ui" />
       </:sidebar_footer>
       <div id="main" tabindex="-1">
-        <Readme.next_version :if={@current not in [@install | @tools]}>
-          <.link navigate={@install}>Install the next one</.link>
-        </Readme.next_version>
         {render_slot(@inner_block)}
       </div>
     </.app_shell>
