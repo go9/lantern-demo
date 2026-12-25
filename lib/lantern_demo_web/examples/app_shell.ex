@@ -7,7 +7,8 @@ defmodule LanternDemoWeb.Examples.AppShell do
           "The frame of an app. It folds to icons, also with ⌘B, and on a phone it becomes a drawer. The example runs in its own frame.",
           ~S"""
           <.app_shell id="acme" toggle_key="b">
-            <:brand>Acme</:brand>
+            <:brand>Acme Restaurant Group</:brand>
+            <:header><.badge :if={@page == "Reports"} color="warning">Test data</.badge></:header>
             <:actions><.button size="sm" phx-click="new-ticket">New ticket</.button></:actions>
             <:sidebar_header>
               <.popover id="team">

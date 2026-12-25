@@ -69,6 +69,20 @@ defmodule LanternDemoWeb.Examples.DatePicker do
           />
           """
 
+  example :hidden,
+          "Out of the way",
+          "A hidden input with the same id keeps the day in the form while the field is gone, so it is still there when people come back to it.",
+          ~S"""
+          <form id="publish-form" phx-change="publish">
+            <.stack gap="sm">
+              <.switch id="publish-now" name="now" label="Publish right away" checked={@now} />
+              <.date_picker :if={!@now} id="publish-on" name="day" label="Publish on" value={@day} />
+              <input :if={@now} type="hidden" id="publish-on" name="day" value={@day} />
+            </.stack>
+          </form>
+          <p>Day in the form: {if @day == "", do: "none", else: @day}</p>
+          """
+
   example :disabled, "Disabled", "It is dimmed, and the form leaves it out.", ~S"""
   <.date_picker id="signed" name="signed" label="Signed on" value={~D[2026-12-01]} disabled />
   """
@@ -93,12 +107,15 @@ defmodule LanternDemoWeb.Examples.DatePicker do
 
   def init(socket) do
     socket
-    |> assign(due: "2026-12-24")
+    |> assign(due: "2026-12-24", day: "2026-12-28", now: false)
     |> visit(%{"day" => "2026-12-26"})
     |> period(%{"from" => "2026-12-01", "to" => "2026-12-22"})
   end
 
   def handle_event("due", %{"due" => due}, socket), do: {:noreply, assign(socket, due: due)}
+
+  def handle_event("publish", %{"day" => day} = params, socket),
+    do: {:noreply, assign(socket, day: day, now: params["now"] == "true")}
 
   def handle_event("visit", %{"visit" => params}, socket), do: {:noreply, visit(socket, params)}
 
