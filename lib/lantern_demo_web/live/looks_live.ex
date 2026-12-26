@@ -6,7 +6,12 @@ defmodule LanternDemoWeb.LooksLive do
   use Phoenix.LiveView
   use LanternUI
 
-  @looks [{"beautiful", "Beautiful"}, {"lantern", "Lantern"}, {"shadcn", "shadcn"}]
+  @looks [
+    {"beautiful", "Beautiful"},
+    {"ember", "Ember"},
+    {"lantern", "Lantern"},
+    {"shadcn", "shadcn"}
+  ]
   @pages [
     {"overview", "Overview", "squares-2x2"},
     {"projects", "Projects", "folder"},
@@ -105,9 +110,10 @@ defmodule LanternDemoWeb.LooksLive do
 
   def render(assigns) do
     ~H"""
-    <%!-- The beautiful preset asks for Inter first. --%>
+    <%!-- The beautiful preset asks for Inter first, and ember for Archivo. --%>
     <style>
       @font-face { font-family: Inter; font-weight: 100 900; font-display: swap; src: url("/fonts/inter.woff2") format("woff2"); }
+      @font-face { font-family: Archivo; font-weight: 100 900; font-display: swap; src: url("/fonts/archivo.woff2") format("woff2"); }
     </style>
     <div data-lantern-theme={if @look != "lantern", do: @look}>
       <.app_shell id="looks" compact>
