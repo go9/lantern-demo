@@ -69,6 +69,19 @@ defmodule LanternDemoWeb.Examples.Board do
           </.board>
           """
 
+  example :flush,
+          "Without frames",
+          "For a board that is the page, or another view of a table.",
+          ~S"""
+          <.board :let={b} id="visits" label="Visits" on_drop="jobs" flush>
+            <.board_column board={b} key="planned" title="Planned" count={2}>
+              <.board_card id="visit-1" value={1}>Shop in Turin<:footer>Monday</:footer></.board_card>
+              <.board_card id="visit-2" value={2}>Shop in Lyon<:footer>Tuesday</:footer></.board_card>
+            </.board_column>
+            <.board_column board={b} key="done" title="Done" empty="No visit yet" />
+          </.board>
+          """
+
   example :busy,
           "Waiting",
           "A busy card waits for something and stays. A glyph and a button fit in the heading.",

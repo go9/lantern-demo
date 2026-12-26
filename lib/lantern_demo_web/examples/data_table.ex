@@ -15,6 +15,20 @@ defmodule LanternDemoWeb.Examples.DataTable do
              }
            end)
 
+  @tasks [
+    {1, 0, "Autumn catalog", "doing", "Priya", "Photos are done, prices are next"},
+    {2, 1, "Take the photos", "done", "Tom", "34 of 34 products"},
+    {3, 1, "Check the prices with the shop in Turin and with the one in Lyon", "doing", "Lena",
+     "Waits for the new price list, which comes on Monday"},
+    {4, 1, "Print a proof", "todo", "Tom", "Two copies on the thick paper"},
+    {5, 0, "Labels in three languages", "todo", "Lena", "German is written, Italian is not"},
+    {6, 0, "Move the returns desk", "done", "Priya", "It is next to the door now"},
+    {7, 0, "Count the shelves", "todo", "Tom", "Row A to F, before the winter stock comes"}
+  ]
+  @tasks (for {id, depth, title, state, owner, note} <- @tasks do
+            %{id: id, depth: depth, title: title, state: state, owner: owner, note: note}
+          end)
+
   example :table,
           "Sort, search, filter and page",
           "The table keeps its state in the address, so people can share a view. Here the rows come from memory. In an app they come from Flop.",
@@ -37,6 +51,118 @@ defmodule LanternDemoWeb.Examples.DataTable do
             <:col :let={order} label="Placed"><time>{order.placed}</time></:col>
             <:col :let={order} label="Total" field={:total} sortable numeric>${order.total}</:col>
             <:empty>No order matches.</:empty>
+          </.data_table>
+          """
+
+  example :page,
+          "The whole page",
+          "One press in Filter applies it, and what is on has its own line. The switch at the foot of Filter turns the second line off. The board is another view of the same tasks. A task with others below it has no checkbox.",
+          ~S"""
+          <.data_table
+            id="work"
+            rows={@tasks}
+            meta={@work_meta}
+            path="/components/data-table"
+            active_view={@view}
+            search_field={:title}
+            filter_picker
+            column_settings
+            row_depth={& &1.depth}
+            row_open={fn _task -> true end}
+            row_selectable={&(&1.id != 1)}
+            selectable_count={Enum.count(@tasks, &(&1.id != 1))}
+            selected_ids={@picked}
+            count_label={{"1 task", "%{count} tasks"}}
+            simple_phone
+            flush
+          >
+            <:filter
+              field={:state}
+              label="Status"
+              options={[{"To do", "todo"}, {"Doing", "doing"}, {"Done", "done"}]}
+              multiple
+            />
+            <:filter
+              field={:owner}
+              label="Owner"
+              options={~w(Priya Tom Lena)}
+            />
+            <:filter_footer>
+              <.switch
+                id="two-lines"
+                name="two"
+                label="Two lines in each row"
+                size="sm"
+                checked={@two?}
+                phx-click="two-lines"
+              />
+            </:filter_footer>
+            <:col :let={task} label="Task" field={:title} sortable truncate>{task.title}</:col>
+            <:second_line :let={task} :if={@two?}>{task.note}</:second_line>
+            <:col :let={task} :if={!@two?} label="Note" truncate hide_below="sm">{task.note}</:col>
+            <:col :let={task} label="Status" hide_below="sm">
+              <span style="display: flex; align-items: center; gap: 0.375rem">
+                <.status_glyph status={@glyphs[task.state]} muted /> {@states[task.state]}
+              </span>
+            </:col>
+            <:col :let={task} label="Owner" hide_below="sm">{task.owner}</:col>
+            <:stacked :let={task}>{@states[task.state]}, {task.owner}</:stacked>
+            <:row_action :let={task}>
+              <.row_menu id={"task-#{task.id}"} label={"Actions for #{task.title}"}>
+                <.dropdown_button phx-click="copy-task">Copy the link</.dropdown_button>
+              </.row_menu>
+            </:row_action>
+            <:bulk_action label="Set to done" event="finish" />
+            <:board>
+              <.board :let={b} id="work-board" label="Tasks" on_drop="move-task" flush>
+                <.board_column
+                  :for={{key, title} <- [{"todo", "To do"}, {"doing", "Doing"}, {"done", "Done"}]}
+                  board={b}
+                  key={key}
+                  title={title}
+                  count={Enum.count(@tasks, &(&1.state == key))}
+                  empty="Nothing here"
+                >
+                  <.board_card
+                    :for={task <- Enum.filter(@tasks, &(&1.state == key))}
+                    id={"task-card-#{task.id}"}
+                    value={task.id}
+                  >
+                    {task.title}
+                    <:footer>{task.owner}</:footer>
+                  </.board_card>
+                </.board_column>
+              </.board>
+            </:board>
+            <:empty>No task matches.</:empty>
+          </.data_table>
+          """
+
+  example :waiting,
+          "Before there are rows",
+          "While the rows load, the titles stay and bars hold their place. Before the first row, faded ones show what will come.",
+          ~S"""
+          <.data_table
+            id="guests"
+            rows={@guests}
+            meta={%{@one_page | total_count: length(@guests)}}
+            path="/components/data-table"
+            loading={@loading? && 3}
+            empty_rows
+            count_label={{"1 guest", "%{count} guests"}}
+          >
+            <:toolbar>
+              <.button size="sm" phx-click="load-guests">Load again</.button>
+              <.button :if={@guests != []} size="sm" phx-click="no-guests">Remove all</.button>
+            </:toolbar>
+            <:col :let={guest} label="Guest">{guest.email}</:col>
+            <:col :let={guest} label="Role">{guest.role}</:col>
+            <:empty>
+              <.empty_state title="Invite your first guest">
+                Guests see one project and nothing else.
+                <:actions><.button variant="solid" phx-click="load-guests">Invite three</.button></:actions>
+              </.empty_state>
+            </:empty>
           </.data_table>
           """
 
@@ -183,10 +309,20 @@ defmodule LanternDemoWeb.Examples.DataTable do
     %{id: 3, email: "carla@example.com", role: "Admin"}
   ]
 
+  @states %{"todo" => "To do", "doing" => "Doing", "done" => "Done"}
+  @glyphs %{"todo" => "todo", "doing" => "in_progress", "done" => "done"}
+
   def init(socket) do
     socket
     |> stream(:visits, [visit(1), visit(2)])
     |> assign(
+      all_tasks: @tasks,
+      states: @states,
+      glyphs: @glyphs,
+      picked: MapSet.new(),
+      two?: true,
+      guests: [],
+      loading?: false,
       visits: 2,
       invites: @invites,
       selected: MapSet.new([1, 2]),
@@ -201,10 +337,11 @@ defmodule LanternDemoWeb.Examples.DataTable do
     )
   end
 
+  # Two tables of this page keep their filters in the address, each its own fields.
   def params(params, socket) do
-    filters =
-      for {_, %{"field" => field, "value" => value} = filter} <- params["filters"] || %{},
-          do: {field, filter["op"], value}
+    work = filters_on(params, ~w(title state owner))
+    orders = filters_on(params, ~w(customer status placed))
+    filters = for filter <- orders, do: {filter["field"], filter["op"], filter["value"]}
 
     order_by = Enum.find(~w(id customer total), "id", &(&1 in List.wrap(params["order_by"])))
     direction = if params["order_directions"] == ["asc"], do: "asc", else: "desc"
@@ -226,13 +363,62 @@ defmodule LanternDemoWeb.Examples.DataTable do
       rows: Enum.slice(found, (page - 1) * size, size),
       meta: %{
         flop: %{page_size: size, order_by: [order_by], order_directions: [direction]},
-        params: Map.take(params, ~w(filters order_by order_directions page_size)),
+        params:
+          Map.put(Map.take(params, ~w(order_by order_directions page_size)), "filters", orders),
         current_page: page,
         total_pages: pages,
         page_size: size,
         total_count: length(found)
-      }
+      },
+      work_filters: work,
+      work_order: {params["order_by"], params["order_directions"]}
     )
+    |> tasks()
+  end
+
+  defp filters_on(params, fields) do
+    for {_, %{"field" => field, "value" => _} = filter} <- params["filters"] || %{},
+        field in fields,
+        do: filter
+  end
+
+  defp tasks(socket) do
+    filters = socket.assigns.work_filters
+    {by, directions} = socket.assigns.work_order
+
+    found =
+      Enum.filter(socket.assigns.all_tasks, fn task -> Enum.all?(filters, &task?(task, &1)) end)
+
+    by_title? = by == ["title"]
+    sorted = if by_title?, do: Enum.sort_by(found, & &1.title), else: found
+    sorted = if by_title? and directions == ["desc"], do: Enum.reverse(sorted), else: sorted
+    # Part of the tasks, or in another order, is a flat list.
+    whole? = filters == [] and not by_title?
+    params = %{"filters" => filters}
+
+    params =
+      if by_title?,
+        do: Map.merge(params, %{"order_by" => by, "order_directions" => directions}),
+        else: params
+
+    assign(socket,
+      tasks: if(whole?, do: sorted, else: Enum.map(sorted, &%{&1 | depth: 0})),
+      work_meta: %{socket.assigns.one_page | params: params, total_count: length(found)}
+    )
+  end
+
+  defp task?(task, %{"field" => "title", "value" => text}),
+    do: String.contains?(String.downcase(task.title), String.downcase("#{text}"))
+
+  defp task?(task, %{"field" => "state", "value" => states}), do: task.state in List.wrap(states)
+  defp task?(task, %{"field" => "owner", "value" => owner}), do: task.owner == owner
+
+  defp set_state(socket, ids, state) do
+    socket
+    |> update(:all_tasks, fn tasks ->
+      Enum.map(tasks, &if(to_string(&1.id) in ids, do: %{&1 | state: state}, else: &1))
+    end)
+    |> tasks()
   end
 
   defp visit(id) do
@@ -261,6 +447,45 @@ defmodule LanternDemoWeb.Examples.DataTable do
       _ -> default
     end
   end
+
+  def handle_event("toggle_select", %{"table" => "work", "id" => id}, socket) do
+    id = MapSet.new([String.to_integer(id)])
+    {:noreply, update(socket, :picked, &MapSet.symmetric_difference(&1, id))}
+  end
+
+  def handle_event("select_all_page", %{"table" => "work"}, socket) do
+    all = MapSet.new(for %{id: id} when id != 1 <- socket.assigns.tasks, do: id)
+    all = if socket.assigns.picked == all, do: MapSet.new(), else: all
+    {:noreply, assign(socket, picked: all)}
+  end
+
+  def handle_event("select_all_matching", %{"table" => "work"}, socket),
+    do:
+      {:noreply,
+       assign(socket, picked: MapSet.new(for t <- socket.assigns.tasks, t.id != 1, do: t.id))}
+
+  def handle_event("clear_selection", %{"table" => "work"}, socket),
+    do: {:noreply, assign(socket, picked: MapSet.new())}
+
+  def handle_event("finish", _params, socket) do
+    ids = Enum.map(socket.assigns.picked, &to_string/1)
+    {:noreply, socket |> set_state(ids, "done") |> assign(picked: MapSet.new())}
+  end
+
+  def handle_event("move-task", %{"ids" => ids, "to" => to}, socket) when is_map_key(@states, to),
+    do: {:noreply, set_state(socket, ids, to)}
+
+  def handle_event("two-lines", _params, socket), do: {:noreply, update(socket, :two?, &(!&1))}
+
+  def handle_event("load-guests", _params, socket) do
+    Process.send_after(self(), "guests", 1500)
+    {:noreply, assign(socket, loading?: true)}
+  end
+
+  def handle_event("guests", _params, socket),
+    do: {:noreply, assign(socket, loading?: false, guests: @invites)}
+
+  def handle_event("no-guests", _params, socket), do: {:noreply, assign(socket, guests: [])}
 
   def handle_event("toggle_select", %{"id" => id}, socket) do
     id = String.to_integer(id)
