@@ -15,6 +15,12 @@ defmodule LanternDemoWeb.Examples.Avatar do
           <.avatar><img src="/logo.svg" alt="Lantern" /></.avatar>
           """
 
+  example :flush, "Logo", "Without a frame, for a mark that has a shape of its own.", ~S"""
+  <.avatar :for={size <- ~w(sm md lg)} flush size={size}>
+    <img src="/logo.svg" alt="Lantern" />
+  </.avatar>
+  """
+
   example :shapes, "Shapes and sizes", "Round for people, square for teams and projects.", ~S"""
   <.avatar :for={size <- ~w(xs sm md lg)} initials="PS" size={size} />
   <.avatar :for={size <- ~w(xs sm md lg)} initials="A" size={size} shape="square" />
