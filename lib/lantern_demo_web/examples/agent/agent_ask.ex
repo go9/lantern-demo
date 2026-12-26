@@ -185,6 +185,28 @@ defmodule LanternDemoWeb.Examples.Agent.AgentAsk do
           />
           """
 
+  example :block,
+          "At the top of a page",
+          "The first three beside each other, each with its reason and one button. With nothing to ask it is gone.",
+          ~S"""
+          <.agent_asks id="needs-you" variant="block" title={if length(@needs) == 1, do: "1 thing needs you", else: "#{length(@needs)} things need you"}>
+            <:actions><.button size="sm" variant="ghost" href="#stack">Show all</.button></:actions>
+            <:ask :for={{id, title, reason, button} <- @needs} id={id} title={title}>
+              <.agent_ask
+                id={"need-#{id}"}
+                variant="plain"
+                title={title}
+                submit_label={button}
+                decline={false}
+                on_submit={Phoenix.LiveView.JS.push("need", value: %{need: id})}
+              >
+                {reason}
+              </.agent_ask>
+            </:ask>
+          </.agent_asks>
+          <.button :if={@needs == []} size="sm" phx-click="needs">Ask again</.button>
+          """
+
   example :choices, "Several choices", "The answer is a list.", ~S"""
   <.agent_ask
     id="choices"
@@ -249,11 +271,20 @@ defmodule LanternDemoWeb.Examples.Agent.AgentAsk do
     "When a question is gone and the focus was on it, the focus moves to the next one, or to the element that focus_next names."
   ]
 
+  @needs [
+    {"milk", "Order 40 liters of milk?", "Harbor runs out on Friday.", "Order"},
+    {"price", "Raise the price of a cone to $5?", "Pistachio costs 12 % more since May.",
+     "Raise it"},
+    {"shift", "Give Omar the Sunday shift?", "Nobody else is free.", "Give it"},
+    {"sign", "Print a new sign?", "The old one says 2025.", "Print"}
+  ]
+
   def init(socket) do
     socket
     |> assign(
       asked_at: DateTime.add(DateTime.utc_now(), -3, :hour),
       error: nil,
+      needs: @needs,
       menu: nil,
       print: nil,
       secret: "waiting"
@@ -276,6 +307,11 @@ defmodule LanternDemoWeb.Examples.Agent.AgentAsk do
     asks = Enum.reject(socket.assigns.stack.asks, &(&1.id == id))
     {:noreply, play(socket, :stack, [{0, asks: asks}])}
   end
+
+  def handle_event("need", %{"need" => id}, socket),
+    do: {:noreply, update(socket, :needs, &List.keydelete(&1, id, 0))}
+
+  def handle_event("needs", _params, socket), do: {:noreply, assign(socket, needs: @needs)}
 
   def handle_event("again", _params, socket),
     do: {:noreply, play(socket, :stack, [{0, asks: @asks, states: %{}}])}

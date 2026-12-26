@@ -157,6 +157,8 @@ defmodule LanternDemoWeb.Site.Catalog do
      [
        {C.Modal, "Modal", "A window over the page that holds focus.",
         "dialog popup overlay lightbox window"},
+       {C.InlineForm, "Inline form", "A short form or a question that opens in the page.",
+        "confirm type the name delete invite in place edit are you sure small form"},
        {C.AlertDialog, "Alert dialog", "Ask before something that cannot be undone.",
         "confirm confirmation delete are you sure"},
        {C.Sheet, "Sheet", "A panel that slides in from an edge.",

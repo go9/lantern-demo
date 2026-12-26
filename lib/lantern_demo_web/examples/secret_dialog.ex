@@ -33,6 +33,18 @@ defmodule LanternDemoWeb.Examples.SecretDialog do
   </.secret_dialog>
   """
 
+  example :inline,
+          "In the page",
+          "For a page that shows the key where it was made, without a window.",
+          ~S"""
+          <.stack>
+            <div><.button phx-click="create-inline-key">Create a key</.button></div>
+            <.inline_secret id="page-key" title="Copy your new key.">
+              You will not see it again.
+            </.inline_secret>
+          </.stack>
+          """
+
   @accessibility [
     "Only its own button closes it, so nobody loses the secret with Escape or a click outside.",
     "The secret can have the focus, to scroll it and to select it with the keyboard."
@@ -45,6 +57,9 @@ defmodule LanternDemoWeb.Examples.SecretDialog do
 
   def handle_event("create-key", _params, socket),
     do: {:noreply, LanternUI.show_secret(socket, "new-key", "acme_test_" <> code(24))}
+
+  def handle_event("create-inline-key", _params, socket),
+    do: {:noreply, LanternUI.show_secret(socket, "page-key", "acme_test_" <> code(24))}
 
   def handle_event("create-password", _params, socket),
     do: {:noreply, LanternUI.show_secret(socket, "password", code(10))}

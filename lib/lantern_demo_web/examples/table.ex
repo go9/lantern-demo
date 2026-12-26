@@ -90,6 +90,28 @@ defmodule LanternDemoWeb.Examples.Table do
           </.table>
           """
 
+  example :groups,
+          "Groups, and what is under a row",
+          "Each body has a title. What opens under a row belongs to it.",
+          ~S"""
+          <.table>
+            <.table_head><:col>Project</:col><:col>Uses</:col><:col></:col></.table_head>
+            <.table_body title="Delete these first">
+              <.table_row>
+                <:cell>Website</:cell>
+                <:cell>2 databases</:cell>
+                <:cell actions>
+                  <.button size="sm" phx-click="under" aria-expanded={to_string(@under?)}>Why</.button>
+                </:cell>
+                <:detail :if={@under?}>Two databases still take copies from it every night.</:detail>
+              </.table_row>
+            </.table_body>
+            <.table_body title="Goes with it">
+              <.table_row><:cell>Images</:cell><:cell>1.2 GB</:cell><:cell></:cell></.table_row>
+            </.table_body>
+          </.table>
+          """
+
   example :placeholder,
           "Add a row",
           "The last row is a button that adds one, or a link to the page that does.",
@@ -282,6 +304,7 @@ defmodule LanternDemoWeb.Examples.Table do
         {"Garden", 0, [{"Morning", "Free"}, {"Afternoon", "Free"}, {"Evening", "Taken"}]}
       ],
       guests: ["Aiko Mori", "Dan Weiss"],
+      under?: false,
       services: [
         {"web", "4f1c2ab", "info", "Deploying"},
         {"api", "9be0d13", "success", "Live"},
@@ -298,6 +321,8 @@ defmodule LanternDemoWeb.Examples.Table do
 
   def handle_event("cell", %{"room" => room, "slot" => slot}, socket),
     do: {:noreply, assign(socket, cell: {room, slot})}
+
+  def handle_event("under", _params, socket), do: {:noreply, update(socket, :under?, &(!&1))}
 
   def handle_event("add-guest", _params, socket),
     do: {:noreply, update(socket, :guests, &(&1 ++ ["Guest #{length(&1) + 1}"]))}

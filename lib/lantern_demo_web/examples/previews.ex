@@ -1187,6 +1187,18 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
+  def preview(%{of: "inline-form"} = assigns) do
+    ~H"""
+    <.inline_form
+      id="p-inline-form"
+      title="Archive Website?"
+      submit_label="Archive"
+      on_submit="noop"
+      on_cancel="noop"
+    />
+    """
+  end
+
   def preview(%{of: "secret-dialog"} = assigns) do
     ~H"""
     <.copy_field id="p-secret" label="Your new key" value="acme_test_h7Qw2nLx" />

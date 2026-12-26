@@ -56,6 +56,36 @@ defmodule LanternDemoWeb.Examples.Steps do
           </.card>
           """
 
+  example :large,
+          "On a page",
+          "Names beside each other, each with a line and room for a button.",
+          ~S"""
+          <.steps size="lg" label="Setup of acme.example">
+            <:step title="Domain" description="Yours since October" state="done" />
+            <:step title="Website" description="Answers on acme.example" state="done" />
+            <:step title="Mail" description="2 records are missing" state="waiting">
+              <.button size="sm" phx-click="next">Check now</.button>
+            </:step>
+            <:step title="Backup" description="Starts after the mail" />
+          </.steps>
+          """
+
+  example :small, "In a table", "A bar for each step, and one word.", ~S"""
+  <.table>
+    <.table_head><:col>Order</:col><:col>Progress</:col></.table_head>
+    <.table_body>
+      <.table_row :for={{order, at} <- [{"1032", 1}, {"1033", 3}, {"1034", 4}]}>
+        <:cell>{order}</:cell>
+        <:cell>
+          <.steps size="sm" label={"Progress of order #{order}"}>
+            <:step :for={{name, i} <- Enum.with_index(@names)} title={name} state={state(i, at)} />
+          </.steps>
+        </:cell>
+      </.table_row>
+    </.table_body>
+  </.table>
+  """
+
   @accessibility ["The step where it stands is the current step for a screen reader."]
 
   def init(socket), do: assign(socket, names: @names, at: 2)

@@ -95,6 +95,26 @@ defmodule LanternDemoWeb.Examples.Select do
           </.select>
           """
 
+  example :wide_list,
+          "A wider list",
+          "A narrow button in a toolbar or a table, with options that need more room.",
+          ~S"""
+          <div style="width: 7rem">
+            <.select
+              id="size"
+              name="size"
+              aria-label="Size"
+              value="s"
+              size="sm"
+              wide_list
+              options={[
+                %{label: "Small", value: "s", description: "1 CPU and 2 GB, for a test"},
+                %{label: "Large", value: "l", description: "8 CPUs and 32 GB, for many visitors"}
+              ]}
+            />
+          </div>
+          """
+
   @keyboard [
     {["Enter"], "Open the list, or choose the marked option."},
     {["↓"], "Open the list, or go to the next option."},

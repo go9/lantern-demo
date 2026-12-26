@@ -52,6 +52,16 @@ defmodule LanternDemoWeb.Examples.Meter do
           <.meter value={6.4} min={0} max={14} label="Acidity" value_text="pH 6.4" size="sm" />
           """
 
+  example :quiet,
+          "Quiet, with a target",
+          "Grey while all is well, so that color means something. The mark is where it should stay below.",
+          ~S"""
+          <.stack>
+            <.meter value={42} high={90} optimum={0} target={80} quiet label="Memory of web-1" />
+            <.meter value={94} high={90} optimum={0} target={80} quiet label="Memory of web-2" />
+          </.stack>
+          """
+
   @accessibility [
     "The bar has no text, so write the number next to it.",
     "value_text is what a screen reader says when the bare number is not enough."

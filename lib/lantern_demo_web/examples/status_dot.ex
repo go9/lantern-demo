@@ -20,6 +20,14 @@ defmodule LanternDemoWeb.Examples.StatusDot do
   <span><.status_dot color="danger" label="Offline" /> web-1</span>
   """
 
+  example :icon,
+          "An icon and a line",
+          "When the kind of thing matters as much as its state.",
+          ~S"""
+          <.status_dot icon="square-2-stack" color="success" description="Made from production">Copy</.status_dot>
+          <.status_dot icon="user" color="warning" description="With production">Shared</.status_dot>
+          """
+
   @accessibility [
     "Color is never the only sign: there is a word, or a label that a screen reader says."
   ]
