@@ -86,6 +86,43 @@ defmodule LanternDemoWeb.Examples.Settings do
           </.setting>
           """
 
+  example :table,
+          "As a table",
+          "For settings that people mostly read. A form opens under its row.",
+          ~S"""
+          <.settings_table id="account">
+            <.setting_row
+              for="language"
+              label="Language"
+              on_change="save-setting"
+              saved={@saved_setting == "language"}
+            >
+              <.select id="language" name="language" value={@settings["language"]} options={["English", "Deutsch", "Italiano"]} />
+            </.setting_row>
+            <.setting_row
+              for="two_steps"
+              label="Sign in with two steps"
+              description="Others set it up at their next visit."
+              on_change="save-setting"
+              saved={@saved_setting == "two_steps"}
+            >
+              <.switch id="two_steps" name="two_steps" checked={@settings["two_steps"] == "true"} />
+            </.setting_row>
+            <.setting_row label="Storage">
+              <.meter value={62} target={80} quiet label="Storage" value_text="62 of 100 GB, warns at 80" />
+            </.setting_row>
+            <.setting_row label="Password" saved={@saved_setting == "password"}>
+              {@password_changed}
+              <:actions><.button size="sm" phx-click="password">Change</.button></:actions>
+              <:detail :if={@changing_password}>
+                <.inline_form id="new-password" submit_label="Change password" on_submit="change-password" on_cancel="keep-password">
+                  <.input name="password" type="password" value="" label="New password" autocomplete="new-password" />
+                </.inline_form>
+              </:detail>
+            </.setting_row>
+          </.settings_table>
+          """
+
   example :undo, "What just happened", "One quiet line, with the way back.", ~S"""
   <.button :if={!@archived} phx-click="archive">Archive the project</.button>
   <.form_status saved={@archived && "Project archived."}>
@@ -140,7 +177,15 @@ defmodule LanternDemoWeb.Examples.Settings do
         archived: false,
         tab: "General",
         saved: "Priya Shah",
-        settings: %{"digest" => "true", "reply_to" => "help@acme.test", "public" => "false"},
+        settings: %{
+          "digest" => "true",
+          "reply_to" => "help@acme.test",
+          "public" => "false",
+          "language" => "English",
+          "two_steps" => "false"
+        },
+        changing_password: false,
+        password_changed: "Changed 3 months ago",
         saved_setting: nil,
         setting_errors: %{}
       )
@@ -167,6 +212,21 @@ defmodule LanternDemoWeb.Examples.Settings do
         {:noreply, if(name == "public", do: LanternUI.reset_field(socket, name), else: socket)}
     end
   end
+
+  def handle_event("password", _params, socket),
+    do: {:noreply, assign(socket, changing_password: true, saved_setting: nil)}
+
+  def handle_event("keep-password", _params, socket),
+    do: {:noreply, assign(socket, changing_password: false)}
+
+  def handle_event("change-password", _params, socket),
+    do:
+      {:noreply,
+       assign(socket,
+         changing_password: false,
+         password_changed: "Changed just now",
+         saved_setting: "password"
+       )}
 
   def handle_event("archive", _params, socket), do: {:noreply, update(socket, :archived, &(!&1))}
   def handle_event("tab", %{"tab" => tab}, socket), do: {:noreply, assign(socket, tab: tab)}

@@ -291,6 +291,28 @@ defmodule LanternDemoWeb.Examples.DataTable do
           </.data_table>
           """
 
+  example :indent,
+          "Rows that belong to one",
+          "Set in below the row they come from, with nothing to fold.",
+          ~S"""
+          <.data_table
+            id="copies"
+            rows={[
+              %{id: 1, name: "orders", from: nil, size: "12 GB"},
+              %{id: 2, name: "orders-test", from: 1, size: "0.2 GB"},
+              %{id: 3, name: "orders-review", from: 1, size: "0.1 GB"},
+              %{id: 4, name: "customers", from: nil, size: "3 GB"}
+            ]}
+            meta={@one_page}
+            path="/components/data-table"
+            pagination={false}
+            row_indent={&if(&1.from, do: 1, else: 0)}
+          >
+            <:col :let={base} label="Database" main>{base.name}</:col>
+            <:col :let={base} label="Size">{base.size}</:col>
+          </.data_table>
+          """
+
   @keyboard [
     {["Tab"], "Move to the next control: header, checkbox, row menu, page."},
     {["Enter"], "Sort by the column, open the menu or go to the page."},
