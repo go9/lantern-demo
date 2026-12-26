@@ -1270,6 +1270,12 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
+  def preview(%{of: "file-preview"} = assigns) do
+    ~H"""
+    <.file_preview name="prices.csv" text={"Item,Price\nTent,240\nStove,45\nLamp,18"} />
+    """
+  end
+
   def preview(%{of: "filter-bar"} = assigns) do
     ~H"""
     <.filter_bar id="p-filter-bar" on_change="none">

@@ -38,6 +38,30 @@ defmodule LanternDemoWeb.Examples.FlowCanvas do
           </.modal>
           """
 
+  example :columns,
+          "Names above the columns",
+          "Give each box the name of its column. It then stands there, wherever its lines go.",
+          ~S"""
+          <.flow_canvas
+            id="columns"
+            label="What each repository runs"
+            nodes={[
+              %{id: "shop", label: "shop", column: "Repositories"},
+              %{id: "docs", label: "docs", column: "Repositories"},
+              %{id: "web", label: "Web", column: "Apps"},
+              %{id: "worker", label: "Worker", column: "Apps"},
+              %{id: "orders", label: "orders", column: "Databases"},
+              %{id: "search", label: "search", column: "Databases", muted: true}
+            ]}
+            edges={[
+              %{source: "shop", target: "web"},
+              %{source: "shop", target: "worker"},
+              %{source: "web", target: "orders"},
+              %{source: "worker", target: "orders"}
+            ]}
+          />
+          """
+
   example :lines,
           "Lines",
           "Solid, dashed, or live for work that is going on. A line may go back, or to its own box.",

@@ -49,6 +49,8 @@ defmodule LanternDemoWeb.Site.Catalog do
         "dotenv environment variables secrets paste import key value"},
        {C.FileUpload, "File upload", "A drop area, and a row for each file.",
         "dropzone drag drop attachment upload progress paste"},
+       {C.FilePreview, "File preview", "What is in a file, on the page of that file.",
+        "viewer picture image pdf csv markdown text document attachment"},
        {C.Checkbox, "Checkbox", "Turn one option on, or several in a list.",
         "tick check multiple boolean"},
        {C.ToggleGroup, "Toggle group", "Buttons to turn on and off, as many as you like.",

@@ -43,6 +43,14 @@ defmodule LanternDemoWeb.Examples.Radio do
   </.radio>
   """
 
+  example :pictures, "Pictures", "For a choice that people know when they see it.", ~S"""
+  <.radio id="start" name="start" label="Start page" value="inbox" variant="pictures">
+    <:radio value="inbox" label="Inbox"><img src="/pictures/app-inbox.svg" alt="" /></:radio>
+    <:radio value="invoices" label="Invoices"><img src="/pictures/app-invoice.svg" alt="" /></:radio>
+    <:radio value="report" label="Report"><img src="/pictures/app-report.svg" alt="" /></:radio>
+  </.radio>
+  """
+
   @keyboard [
     {["Tab"], "Move to the chosen option."},
     {["↓"], "Choose the next option."},
