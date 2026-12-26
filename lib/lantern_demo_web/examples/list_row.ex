@@ -75,6 +75,29 @@ defmodule LanternDemoWeb.Examples.ListRow do
           <.modal id="restart" title="Restart web-2?" size="sm">It takes about a minute.</.modal>
           """
 
+  example :flush,
+          "Without a frame",
+          "The rows stand on the page. A row gets its fill under the pointer. Two columns where there is room.",
+          ~S"""
+          <.list_rows flush columns={2} label="Integrations">
+            <.list_row
+              :for={
+                {name, text, icon} <- [
+                  {"Database", "Read tables and views", "circle-stack"},
+                  {"E-mail", "Send what your app writes", "inbox"},
+                  {"Files", "Keep uploads and exports", "folder"},
+                  {"Calendar", "Book and move meetings", "calendar"}
+                ]
+              }
+              title={name}
+              description={text}
+              patch={"/components/list-row?open=#{name}"}
+            >
+              <:leading><.icon name={icon} /></:leading>
+            </.list_row>
+          </.list_rows>
+          """
+
   example :choose,
           "Choose one",
           "Framed links with an initial and an arrow.",

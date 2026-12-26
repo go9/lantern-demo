@@ -45,6 +45,25 @@ defmodule LanternDemoWeb.Examples.Table do
   </.table>
   """
 
+  example :flush, "Without a frame", "The table stands on the page. The lines stay.", ~S"""
+  <.table flush>
+    <.table_head>
+      <:col>Invoice</:col>
+      <:col>Status</:col>
+      <:col numeric>Total</:col>
+    </.table_head>
+    <.table_body>
+      <.table_row :for={
+        {id, status, total} <- [{"INV-104", "Open", "$420"}, {"INV-103", "Paid", "$180"}]
+      }>
+        <:cell>{id}</:cell>
+        <:cell>{status}</:cell>
+        <:cell numeric>{total}</:cell>
+      </.table_row>
+    </.table_body>
+  </.table>
+  """
+
   example :numbers,
           "Numbers",
           "Numeric lines them up on the right, so people can compare them.",
