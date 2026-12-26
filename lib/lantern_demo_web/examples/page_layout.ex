@@ -22,6 +22,16 @@ defmodule LanternDemoWeb.Examples.PageLayout do
           </.detail_layout>
           """
 
+  example :logo,
+          "With a logo",
+          "At the top of a page about one app, team or person.",
+          ~S"""
+          <.page_section size="lg" title="Lantern" description="Parts for the pages of an app.">
+            <:leading><.avatar flush><img src="/logo.svg" alt="" /></.avatar></:leading>
+            <:actions><.button size="sm" href="https://github.com/go9/lantern-ui">Open the code</.button></:actions>
+          </.page_section>
+          """
+
   example :toolbar,
           "Controls over a list",
           "For a list that is not a data table, which has its own. Type to filter.",

@@ -13,6 +13,22 @@ defmodule LanternDemoWeb.Examples.Steps do
   </.stack>
   """
 
+  example :content,
+          "What to do",
+          "With a title the steps are numbered, and what each one needs stands under it.",
+          ~S"""
+          <.steps label="Connect the calendar">
+            <:step title="Create a key" description="It only has to read." state="done">
+              <.button size="sm" phx-click={LanternUI.open("calendar-settings")}>Open the settings</.button>
+            </:step>
+            <:step title="Paste the key" description="Checked as soon as you paste it." state="current">
+              <.input id="calendar-key" name="key" value="" aria-label="Key" />
+            </:step>
+            <:step title="Choose a calendar" description="Shown after the check." />
+          </.steps>
+          <.modal id="calendar-settings" title="Your key" size="sm">cal_8f2k</.modal>
+          """
+
   example :states,
           "Every state",
           "Color is not the only sign: a screen reader hears the state too.",
