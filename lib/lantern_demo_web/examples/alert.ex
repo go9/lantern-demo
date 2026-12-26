@@ -41,6 +41,19 @@ defmodule LanternDemoWeb.Examples.Alert do
           </.stack>
           """
 
+  example :quiet,
+          "What waits for people",
+          "A light fill without a border, above a list: what waits, and the button for it.",
+          ~S"""
+          <.alert variant="quiet" color="info">
+            <strong>Two orders wait for you.</strong> The oldest is from Monday.
+            <:actions>
+              <.button size="sm" variant="ghost">Show both</.button>
+              <.button size="sm" variant="solid">Open the oldest</.button>
+            </:actions>
+          </.alert>
+          """
+
   example :dismiss,
           "Closable",
           "Only for messages people may miss. The server can remember the choice.",
