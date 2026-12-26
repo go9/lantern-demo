@@ -35,6 +35,24 @@ defmodule LanternDemoWeb.Examples.Agent.Thinking do
 
   script(:steps, frames(@steps, "Thinking", "Thought for 4 seconds"))
 
+  example :line,
+          "One line in a chat",
+          "It names the work of the moment, and folds the rest away.",
+          ~S"""
+          <.thinking
+            id="line"
+            open={false}
+            state={@line.state}
+            label={@line.label}
+            started_at={@line.started_at}
+            finished_at={@line.finished_at}
+          >
+            <:step :for={step <- @line.steps} detail={step.took}>{step.text}</:step>
+          </.thinking>
+          """
+
+  script(:line, line_frames())
+
   example :reasoning, "Reasoning", "Whole sentences.", ~S"""
   <.thinking
     id="reasoning"
@@ -89,7 +107,7 @@ defmodule LanternDemoWeb.Examples.Agent.Thinking do
   script(:coding, frames(@tools, "Running tools", "Ran 3 tools"))
 
   example :failed, "A step that failed", "The open attribute says whether it starts open.", ~S"""
-  <.thinking id="failed" state="done" open label="Could not finish the order">
+  <.thinking id="failed" state="failed" open label="Could not finish the order">
     <:step>Reading the price list</:step>
     <:step state="failed" detail="no answer after 30 seconds">Asking Cedar Farms</:step>
   </.thinking>
@@ -108,6 +126,24 @@ defmodule LanternDemoWeb.Examples.Agent.Thinking do
 
   def handle_event("show", %{"id" => id}, socket),
     do: {:noreply, assign(socket, shown: if(id != socket.assigns.shown, do: id))}
+
+  defp line_frames do
+    now = DateTime.utc_now()
+
+    steps = [
+      %{text: "Read the price list", took: "1s"},
+      %{text: "Asked three suppliers", took: "2s"},
+      %{text: "Compared the prices", took: "1s"}
+    ]
+
+    [
+      {0, state: "working", label: "Reading the price list", steps: []},
+      {0, started_at: now, finished_at: nil},
+      {1200, label: "Asking three suppliers", steps: Enum.take(steps, 1)},
+      {1600, label: "Comparing the prices", steps: Enum.take(steps, 2)},
+      {1200, state: "done", label: "Worked for", steps: steps, finished_at: DateTime.add(now, 4)}
+    ]
+  end
 
   # A line first, then two steps, then the rest, and shut again after a moment.
   defp frames(steps, working, done) do

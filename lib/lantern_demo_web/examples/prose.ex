@@ -22,6 +22,29 @@ defmodule LanternDemoWeb.Examples.Prose do
           </.prose>
           """
 
+  example :steps,
+          "Steps on a line",
+          "For instructions that people follow one by one. Only a list with data-steps looks like this.",
+          ~S"""
+          <.prose>
+            <ol data-steps>
+              <li>
+                <h3>Connect the printer</h3>
+                <p>Plug it in, turn it on, and wait until the light is <strong>green</strong>.</p>
+              </li>
+              <li>
+                <h3>Add it to the shop</h3>
+                <p>Run this on the computer beside it:</p>
+                <pre><code>mix printer.add front-desk</code></pre>
+              </li>
+              <li>
+                <h3>Print a test page</h3>
+                <p>Hold the button for three seconds. Nothing comes out? See <a href="/components/prose">what the light says</a>.</p>
+              </li>
+            </ol>
+          </.prose>
+          """
+
   example :small, "Small", "For comments and side panels.", ~S"""
   <.prose size="sm">
     <p>Two things are left:</p>

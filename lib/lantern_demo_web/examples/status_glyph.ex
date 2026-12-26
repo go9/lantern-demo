@@ -10,8 +10,16 @@ defmodule LanternDemoWeb.Examples.StatusGlyph do
           <.button size="sm" phx-click="next">Next status</.button>
           """
 
+  example :job,
+          "Work that runs by itself",
+          "Moving means it works. Standing still with a dot means it waits for a person.",
+          ~S"""
+          <.status_glyph status={@job} size="lg" /> {@words[@job]}
+          <.button size="sm" phx-click="next_job">Next</.button>
+          """
+
   example :status, "Status", "Each status has its own shape, not only its own color.", ~S"""
-  <span :for={status <- ~w(backlog todo in_progress done cancelled)} style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+  <span :for={status <- ~w(backlog todo in_progress working waiting done failed cancelled)} style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
     <.status_glyph status={status} /> {status}
   </span>
   """
@@ -33,11 +41,27 @@ defmodule LanternDemoWeb.Examples.StatusGlyph do
 
   @accessibility ["A screen reader skips the mark, so write the word next to it, or set label."]
   @statuses ~w(todo in_progress done)
+  @jobs ~w(todo working waiting done failed)
+  @words %{
+    "todo" => "Not started",
+    "working" => "Runs the tests",
+    "waiting" => "Asks which branch to use",
+    "done" => "Tests passed",
+    "failed" => "Tests failed"
+  }
 
-  def init(socket), do: assign(socket, status: "todo")
+  def init(socket), do: assign(socket, status: "todo", job: "working", words: @words)
 
   def handle_event("next", _params, socket) do
-    [_, next | _] = Enum.drop_while(@statuses ++ ["todo"], &(&1 != socket.assigns.status))
-    {:noreply, assign(socket, status: next)}
+    {:noreply, assign(socket, status: after_this(@statuses, socket.assigns.status))}
+  end
+
+  def handle_event("next_job", _params, socket) do
+    {:noreply, assign(socket, job: after_this(@jobs, socket.assigns.job))}
+  end
+
+  defp after_this(all, now) do
+    [_, next | _] = Enum.drop_while(all ++ all, &(&1 != now))
+    next
   end
 end

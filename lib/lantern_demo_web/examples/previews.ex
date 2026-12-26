@@ -350,6 +350,59 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
+  def preview(%{of: "carousel"} = assigns) do
+    ~H"""
+    <.carousel label="Products" min="8rem">
+      <:item :for={{id, name} <- [{"mug", "Blue mug"}, {"bowl", "Soup bowl"}, {"vase", "Green vase"}]}>
+        <.media_tile image_src={"/pictures/#{id}.svg"} image_alt={name} aspect_ratio="1/1">
+          <:caption>{name}</:caption>
+        </.media_tile>
+      </:item>
+    </.carousel>
+    """
+  end
+
+  def preview(%{of: "gallery"} = assigns) do
+    ~H"""
+    <.gallery label="Screenshots" style="--lui-gallery-h: 9rem">
+      <:image :for={id <- ~w(inbox phone report)} src={"/pictures/app-#{id}.svg"} alt={id} />
+    </.gallery>
+    """
+  end
+
+  def preview(%{of: "picture-wall"} = assigns) do
+    ~H"""
+    <.picture_wall
+      images={for id <- ~w(inbox mug report vase invoice bowl), do: picture(id)}
+      style="width: 100%; height: 11rem"
+    />
+    """
+  end
+
+  def preview(%{of: "cover"} = assigns) do
+    ~H"""
+    <.cover name="Harbor Books" />
+    """
+  end
+
+  def preview(%{of: "tilt"} = assigns) do
+    ~H"""
+    <.tilt style="width: 12rem">
+      <.media_tile image_src="/pictures/vase.svg" image_alt="Green vase" aspect_ratio="4/3">
+        <:caption>Green vase</:caption>
+      </.media_tile>
+    </.tilt>
+    """
+  end
+
+  def preview(%{of: "rise"} = assigns) do
+    ~H"""
+    <.rise :for={{name, n} <- Enum.with_index(["Harbor", "Tidemark"])} order={n}>
+      <.card><p>{name}</p></.card>
+    </.rise>
+    """
+  end
+
   def preview(%{of: "post-card"} = assigns) do
     ~H"""
     <.post_card
@@ -359,6 +412,16 @@ defmodule LanternDemoWeb.Examples.Previews do
       date={~D[2026-03-04]}
       author="Ada Lovelace"
       tags={["queues"]}
+    />
+    """
+  end
+
+  def preview(%{of: "diagram"} = assigns) do
+    ~H"""
+    <.diagram
+      id="p-diagram"
+      label="How an order is paid"
+      source={"flowchart LR\n  Cart --> Pay[Payment] --> Paid"}
     />
     """
   end
@@ -678,6 +741,19 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
+  def preview(%{of: "toc"} = assigns) do
+    ~H"""
+    <.toc>
+      <:item for="p-toc-pack">Pack the parcel</:item>
+      <:item for="p-toc-label">Print the label</:item>
+      <.prose size="sm">
+        <h3 id="p-toc-pack">Pack the parcel</h3>
+        <p>Use the box it came in.</p>
+      </.prose>
+    </.toc>
+    """
+  end
+
   def preview(%{of: "page-layout"} = assigns) do
     ~H"""
     <.page_section title="People" description="Who can see this order.">
@@ -979,7 +1055,7 @@ defmodule LanternDemoWeb.Examples.Previews do
     ~H"""
     <.task_rows>
       <.task_row id="p-task-1" state="done">Verify the vendor records</.task_row>
-      <.task_row id="p-task-2" state="running" rank={2}>
+      <.task_row id="p-task-2" state="running">
         Build the reorder list<:end>7 SKUs</:end>
       </.task_row>
     </.task_rows>
@@ -1271,4 +1347,7 @@ defmodule LanternDemoWeb.Examples.Previews do
     </div>
     """
   end
+
+  defp picture(id) when id in ~w(inbox report invoice), do: "/pictures/app-#{id}.svg"
+  defp picture(id), do: "/pictures/#{id}.svg"
 end

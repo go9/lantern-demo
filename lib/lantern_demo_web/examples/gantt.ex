@@ -64,6 +64,31 @@ defmodule LanternDemoWeb.Examples.Gantt do
           </.gantt>
           """
 
+  example :loading,
+          "While it loads",
+          "With loading, the chart keeps the place of its rows, so nothing jumps when they come.",
+          ~S"""
+          <.gantt
+            id="slow"
+            label="Visits"
+            now={@now}
+            from={ago(@now, 12)}
+            marks={Enum.take(@marks, 6)}
+            loading={@loading && length(@visits)}
+          >
+            <.gantt_row
+              :for={{name, bars} <- @visits}
+              from={ago(@now, 12)}
+              id={"slow-#{name}"}
+              title={name}
+              bars={bars}
+            >
+              <:status>Visits: {length(bars)}</:status>
+            </.gantt_row>
+          </.gantt>
+          <p><.button size="sm" phx-click="load" disabled={@loading}>Load again</.button></p>
+          """
+
   example :empty, "Nothing yet", "Say what will be here.", ~S"""
   <.gantt id="none" label="Jobs" now={@now} from={ago(@now, 24)}>
     <:empty>Start a job and it shows up here.</:empty>
@@ -88,6 +113,7 @@ defmodule LanternDemoWeb.Examples.Gantt do
       now: now,
       oldest: ago(now, 40 * 24),
       open: true,
+      loading: false,
       only: false,
       marks:
         for(i <- 1..60, do: %{at: ago(now, i * i / 4), color: if(rem(i, 9) == 0, do: "danger")}),
@@ -138,6 +164,13 @@ defmodule LanternDemoWeb.Examples.Gantt do
         )
     )
   end
+
+  def handle_event("load", _params, socket) do
+    Process.send_after(self(), "loaded", 1500)
+    {:noreply, assign(socket, loading: true)}
+  end
+
+  def handle_event("loaded", _params, socket), do: {:noreply, assign(socket, loading: false)}
 
   def handle_event("toggle", _params, socket), do: {:noreply, update(socket, :open, &(!&1))}
   def handle_event("only", _params, socket), do: {:noreply, update(socket, :only, &(!&1))}

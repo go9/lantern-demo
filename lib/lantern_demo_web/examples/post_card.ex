@@ -43,6 +43,24 @@ defmodule LanternDemoWeb.Examples.PostCard do
           </div>
           """
 
+  example :wide,
+          "One row per entry",
+          "For a list with the whole page to itself: the day at the left, the label and tags at the right.",
+          ~S"""
+          <div>
+            <.post_card
+              :for={post <- @posts}
+              wide
+              title={post.title}
+              href="#"
+              label={post.team}
+              summary={post.summary}
+              date={post.date}
+              tags={post.tags}
+            />
+          </div>
+          """
+
   example :changelog,
           "Release notes under a section",
           "An h3 under the section heading, and only the day.",

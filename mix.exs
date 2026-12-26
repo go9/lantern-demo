@@ -29,7 +29,8 @@ defmodule LanternDemo.MixProject do
       # lantern-ui releases it.
       {:lantern_ui,
        github: "go9/lantern-ui", ref: "cd6563ced3571cbb8162019fc52e3fd9cdfc4bcf", override: true},
-      {:lantern_s3, github: "go9/lantern-s3"},
+      # The slot names of lantern_ui 0.13. Back to a release when lantern_s3 has them.
+      {:lantern_s3, github: "go9/lantern-s3", ref: "c4b37991b0e59067b1e738acc1b6ed58379f1c07"},
       {:phoenix, "~> 1.8"},
       {:phoenix_live_view, "~> 1.1"},
       {:postgrex, "~> 0.17"},

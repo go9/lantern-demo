@@ -15,6 +15,7 @@ defmodule LanternDemoWeb.Examples.Agent.ApprovalCard do
     on_submit="answer"
     on_dismiss="dismiss"
     done={@launch.done}
+    undo="Undo"
     style="max-width: 20rem"
   >
     <:page id="flavors" title="How many flavors should we launch?">
@@ -97,6 +98,9 @@ defmodule LanternDemoWeb.Examples.Agent.ApprovalCard do
   ]
 
   def init(socket), do: assign(socket, runs: tl(@runs))
+
+  def handle_event("answer", %{"action" => "undo"}, socket),
+    do: {:noreply, play(socket, :launch, [{0, done: nil}])}
 
   def handle_event("answer", %{"flavors_other" => _}, socket),
     do: {:noreply, play(socket, :launch, [{0, done: "Answers sent"}])}

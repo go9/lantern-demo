@@ -45,6 +45,25 @@ defmodule LanternDemoWeb.Examples.Table do
   </.table>
   """
 
+  example :flush, "Without a frame", "The table stands on the page. The lines stay.", ~S"""
+  <.table flush>
+    <.table_head>
+      <:col>Invoice</:col>
+      <:col>Status</:col>
+      <:col numeric>Total</:col>
+    </.table_head>
+    <.table_body>
+      <.table_row :for={
+        {id, status, total} <- [{"INV-104", "Open", "$420"}, {"INV-103", "Paid", "$180"}]
+      }>
+        <:cell>{id}</:cell>
+        <:cell>{status}</:cell>
+        <:cell numeric>{total}</:cell>
+      </.table_row>
+    </.table_body>
+  </.table>
+  """
+
   example :numbers,
           "Numbers",
           "Numeric lines them up on the right, so people can compare them.",
@@ -64,8 +83,8 @@ defmodule LanternDemoWeb.Examples.Table do
                 ]
               }>
                 <:cell>{plan}</:cell>
-                <:cell numeric>{seats}</:cell>
-                <:cell numeric>{price}</:cell>
+                <:cell numeric label="Seats">{seats}</:cell>
+                <:cell numeric label="Per month">{price}</:cell>
               </.table_row>
             </.table_body>
           </.table>
@@ -92,9 +111,9 @@ defmodule LanternDemoWeb.Examples.Table do
 
   example :wide,
           "Many columns",
-          "The table scrolls in its own box, and the edge that hides columns fades out. As a region with a tab stop, the arrow keys scroll it.",
+          "With narrow=\"scroll\" the columns stay on a phone too. The table scrolls in its own box, and the edge that hides columns fades out. As a region with a tab stop, the arrow keys scroll it.",
           ~S"""
-          <.table tabindex="0" role="region" aria-label="Temperatures">
+          <.table narrow="scroll" tabindex="0" role="region" aria-label="Temperatures">
             <.table_head>
               <:col :for={day <- ~w(City Mon Tue Wed Thu Fri Sat Sun Average)} numeric={day != "City"}>
                 {day}
@@ -109,6 +128,37 @@ defmodule LanternDemoWeb.Examples.Table do
               </.table_row>
             </.table_body>
           </.table>
+          """
+
+  example :phone,
+          "On a phone",
+          "A row becomes a short block: numbers say what they are, buttons stay beside the first line, and what can wait is left out.",
+          ~S"""
+          <div style="max-width: 24rem">
+            <.table>
+              <.table_head>
+                <:col>Invoice</:col>
+                <:col>Status</:col>
+                <:col numeric>Amount</:col>
+                <:col hide_below="sm">Sent to</:col>
+                <:col><span class="lui-sr-only">Action</span></:col>
+              </.table_head>
+              <.table_body>
+                <.table_row :for={
+                  {number, status, color, amount, to} <- [
+                    {"INV-1042", "Paid", "success", "$1,250", "billing@example.com"},
+                    {"INV-1043", "Open", "warning", "$380", "office@example.com"}
+                  ]
+                }>
+                  <:cell>{number}</:cell>
+                  <:cell><.badge color={color}>{status}</.badge></:cell>
+                  <:cell numeric label="Amount">{amount}</:cell>
+                  <:cell hide_below="sm">{to}</:cell>
+                  <:cell actions><.button size="xs" phx-click="saved">Send again</.button></:cell>
+                </.table_row>
+              </.table_body>
+            </.table>
+          </div>
           """
 
   example :sort,
