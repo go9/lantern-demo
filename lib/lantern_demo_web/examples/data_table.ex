@@ -138,6 +138,50 @@ defmodule LanternDemoWeb.Examples.DataTable do
           </.data_table>
           """
 
+  example :toolbar,
+          "Quick filters and named groups",
+          "Beside many quick filters the tools stay together. Filter can have a line around it, and each choice its own mark. A group that is alone on the page keeps its name: press Done.",
+          ~S"""
+          <.data_table
+            id="queue"
+            group={
+              for {state, name} <- [{"todo", "To do"}, {"doing", "Doing"}, {"done", "Done"}],
+                  do: {name, Enum.filter(@tasks, &(&1.state == state))}
+            }
+            label_lone_group
+            meta={@work_meta}
+            path="/components/data-table"
+            search_field={:title}
+            filter_picker
+            filters_variant="outline"
+            column_settings
+            pagination={false}
+          >
+            <:tab label="All" count={length(@all_tasks)} />
+            <:tab
+              :for={{state, name} <- [{"todo", "To do"}, {"doing", "Doing"}, {"done", "Done"}]}
+              label={name}
+              count={Enum.count(@all_tasks, &(&1.state == state))}
+              filters={[%{field: "state", value: state}]}
+            />
+            <:filter
+              field={:state}
+              label="Status"
+              options={[{"To do", "todo"}, {"Doing", "doing"}, {"Done", "done"}]}
+            />
+            <:filter field={:owner} label="Owner" options={~w(Priya Tom Lena)} />
+            <:filter_icon :let={state} field={:state}>
+              <.status_glyph status={@glyphs[state.value]} muted />
+            </:filter_icon>
+            <:filter_icon :let={owner} field={:owner}>
+              <.avatar initials={String.first(owner.value)} size="xs" />
+            </:filter_icon>
+            <:col :let={task} label="Task" field={:title} sortable truncate>{task.title}</:col>
+            <:col :let={task} label="Owner">{task.owner}</:col>
+            <:empty>No task matches.</:empty>
+          </.data_table>
+          """
+
   example :waiting,
           "Before there are rows",
           "While the rows load, the titles stay and bars hold their place. Before the first row, faded ones show what will come.",
