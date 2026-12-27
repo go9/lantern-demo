@@ -24,6 +24,7 @@ defmodule LanternDemoWeb.SamplesTest do
     {"calendar", "pick-day"} => [%{"value" => "2026-12-24"}],
     # LiveViewTest finds no file input outside its form.
     {"file-upload", "cancel-paper"} => [],
+    {"file-upload", "cancel-folder"} => [],
     {"records-table", "sort"} => [%{"by" => "strength", "dir" => "desc"}, %{"by" => "name", "dir" => "asc"}],
     {"select", "state"} => [%{"value" => ["done"]}],
     {"selection-actions", "rewrite"} => [
