@@ -5,7 +5,7 @@ defmodule LanternDemoWeb.Site.Needs do
   so the two cannot differ. `nil` when the template is enough.
   """
 
-  @event ~r/(?:phx-[a-z-]+|on_\w+|event)=(?:"([^"]+)"|\{((?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*)\})|"phx-[a-z-]+": "([^"]+)"/
+  @event ~r/(?:phx-[a-z-]+|on_\w+|row_toggle|event)=(?:"([^"]+)"|\{((?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*)\})|"phx-[a-z-]+": "([^"]+)"/
   # What a component sends without an attribute that names it.
   @sent %{data_table: ~w(toggle_select select_all_page select_all_matching clear_selection)}
   @given ~w(flash uploads streams myself inner_block)a
