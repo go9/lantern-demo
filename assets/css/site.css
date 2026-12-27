@@ -3,6 +3,7 @@
 @import "lantern_ui/priv/static/lantern_ui.css";
 @import "lantern_ui/priv/static/lantern_ui_agent.css";
 @import "lantern_ui/priv/static/lantern_ui_preset_beautiful.css";
+@import "lantern_ui/priv/static/lantern_ui_preset_ember.css";
 
 body { margin: 0; background: var(--lantern-surface); color: var(--lantern-fg); font: 15px/1.55 var(--lantern-font); }
 /* Tags alone: in a layer, so that Lantern's components win. */

@@ -8,7 +8,7 @@ defmodule LanternDemoWeb.LooksLiveTest do
 
   test "each page renders in each look" do
     for page <- ~w(overview projects requests settings),
-        {look, theme} <- [{"beautiful", "beautiful"}, {"shadcn", "shadcn"}, {"lantern", nil}] do
+        {look, theme} <- [{"beautiful", "beautiful"}, {"ember", "ember"}, {"shadcn", "shadcn"}, {"lantern", nil}] do
       {:ok, view, _} = live(build_conn(), "/looks/#{page}?look=#{look}")
       assert has_element?(view, ".lui-nav-item-active")
 
