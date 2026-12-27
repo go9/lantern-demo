@@ -132,6 +132,8 @@ defmodule LanternDemoWeb.Site.Catalog do
         "bar ring percent loading completion usage quota"},
        {C.Meter, "Meter", "How much there is of something, and if that is good.",
         "gauge storage battery level capacity score"},
+       {C.TimeStrip, "Time strip", "One run in one line, with a part of the time to choose.",
+        "timeline scrubber brush range trace run minimap duration"},
        {C.Waterfall, "Waterfall", "How long each step took, on one axis.",
         "gantt trace duration steps build request timing"}
      ]},

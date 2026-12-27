@@ -12,6 +12,7 @@ defmodule LanternDemoWeb.Examples.Gantt do
             now={@now}
             from={@oldest}
             marks={@marks}
+            show_legend
           >
             <:actions>
               <.switch id="only-problems" name="only" label="Only problems" checked={@only} phx-click="only" />
