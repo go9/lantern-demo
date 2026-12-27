@@ -514,6 +514,28 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
+  def preview(%{of: "time-strip"} = assigns) do
+    ~H"""
+    <.time_strip
+      id="preview-time-strip"
+      label="A build in time"
+      axis={false}
+      from={~U[2026-12-01 14:00:00Z]}
+      to={~U[2026-12-01 14:10:00Z]}
+      steps={[
+        %{label: "Build", from: ~U[2026-12-01 14:00:00Z], to: ~U[2026-12-01 14:04:00Z], color: "success"},
+        %{label: "Test", from: ~U[2026-12-01 14:04:00Z], to: ~U[2026-12-01 14:07:00Z], color: "danger"},
+        %{label: "Ship", from: ~U[2026-12-01 14:07:00Z], to: ~U[2026-12-01 14:10:00Z], color: "info"}
+      ]}
+      bars={[
+        %{from: ~U[2026-12-01 14:00:00Z], to: ~U[2026-12-01 14:03:00Z], color: "info"},
+        %{from: ~U[2026-12-01 14:04:00Z], to: ~U[2026-12-01 14:07:00Z], color: "danger"},
+        %{from: ~U[2026-12-01 14:07:00Z], to: ~U[2026-12-01 14:10:00Z], color: "info", variant: "striped"}
+      ]}
+    />
+    """
+  end
+
   def preview(%{of: "waterfall"} = assigns) do
     ~H"""
     <.waterfall label="Step" ticks={[%{label: "0s", pct: 0}, %{label: "60s", pct: 100}]}>

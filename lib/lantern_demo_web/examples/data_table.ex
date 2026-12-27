@@ -357,6 +357,33 @@ defmodule LanternDemoWeb.Examples.DataTable do
           </.data_table>
           """
 
+  example :details,
+          "Rows that open",
+          "One press shows more below the row. A row with nothing more to say has no arrow, and the cells stay on its first line.",
+          ~S"""
+          <.data_table
+            id="deploys"
+            rows={[
+              %{id: 1, name: "web", change: "Faster search", result: "Failed", log: "2 of 214 tests failed."},
+              %{id: 2, name: "worker", change: "Retry a payment once", result: "Live", log: nil},
+              %{id: 3, name: "web", change: "New price page", result: "Failed", log: "The build ran out of memory."}
+            ]}
+            meta={@one_page}
+            path="/components/data-table"
+            pagination={false}
+            align="top"
+            row_toggle={&if(&1.log, do: JS.push("open-deploy", value: %{id: &1.id}))}
+            row_expanded={&(&1.id == @open_deploy)}
+          >
+            <:col :let={deploy} label="Deploy" main>{deploy.name}</:col>
+            <:col :let={deploy} label="Result">
+              <.badge color={if deploy.log, do: "danger", else: "success"}>{deploy.result}</.badge>
+            </:col>
+            <:second_line :let={deploy}>{deploy.change}</:second_line>
+            <:row_detail :let={deploy}>{deploy.log}</:row_detail>
+          </.data_table>
+          """
+
   @keyboard [
     {["Tab"], "Move to the next control: header, checkbox, row menu, page."},
     {["Enter"], "Sort by the column, open the menu or go to the page."},
@@ -396,6 +423,7 @@ defmodule LanternDemoWeb.Examples.DataTable do
       states: @states,
       glyphs: @glyphs,
       picked: MapSet.new(),
+      open_deploy: 1,
       two?: true,
       guests: [],
       loading?: false,
@@ -550,6 +578,9 @@ defmodule LanternDemoWeb.Examples.DataTable do
 
   def handle_event("move-task", %{"ids" => ids, "to" => to}, socket) when is_map_key(@states, to),
     do: {:noreply, set_state(socket, ids, to)}
+
+  def handle_event("open-deploy", %{"id" => id}, socket),
+    do: {:noreply, update(socket, :open_deploy, &if(&1 != id, do: id))}
 
   def handle_event("two-lines", _params, socket), do: {:noreply, update(socket, :two?, &(!&1))}
 

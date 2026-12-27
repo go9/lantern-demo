@@ -62,6 +62,22 @@ defmodule LanternDemoWeb.Examples.Meter do
           </.stack>
           """
 
+  example :color,
+          "A color of its own",
+          "For parts of one thing under each other: the color says what it is, not how good it is.",
+          ~S"""
+          <div :for={
+            {work, minutes, color, variant} <- [
+              {"Waiting for checks", 17, "info", "striped"},
+              {"Commands", 11, "info", "solid"},
+              {"Reading", 4, "info", "soft"}
+            ]
+          }>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 8px">{work} <span style="color: var(--lantern-fg-muted)">{minutes}m</span></div>
+            <.meter value={minutes} max={17} color={color} variant={variant} label={work} value_text={"#{minutes} minutes"} />
+          </div>
+          """
+
   @accessibility [
     "The bar has no text, so write the number next to it.",
     "value_text is what a screen reader says when the bare number is not enough."
