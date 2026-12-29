@@ -31,11 +31,12 @@ defmodule LanternDemoWeb.Examples.StatusGlyph do
           <span :for={status <- ~w(todo in_progress done)} style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
             <.status_glyph status={status} muted /> {status}
           </span>
+          """
 
-          example :claimed,
+  example :claimed,
           "Checked or only said",
           "With claimed the mark is open and dashed, never green. result_list puts words beside it.",
-          ~S\"""
+          ~S"""
           <span style="display: flex; align-items: center; gap: 10px"><.status_glyph status="done" label="Checked" /> We counted 12 boxes</span>
           <span style="display: flex; align-items: center; gap: 10px"><.status_glyph status="done" claimed label="Said" /> The driver says 12 boxes</span>
           """
