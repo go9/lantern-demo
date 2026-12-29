@@ -146,6 +146,8 @@ defmodule LanternDemoWeb.Site.Catalog do
        {C.Badge, "Badge", "A short status or count.", "tag chip pill label status"},
        {C.StatusDot, "Status dot", "A dot with a word: how one thing is now.",
         "live online offline health state indicator"},
+       {C.ResultList, "Result list", "What is known about one thing, and what is only said.",
+        "checks checklist verified evidence claims review pass fail tests summary"},
        {C.StatusGlyph, "Status glyph", "Small marks for status and priority.",
         "status icon priority dot indicator"},
        {C.HostBadge, "Host badge", "The service that runs an app or a database.",

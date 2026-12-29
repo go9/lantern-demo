@@ -19,7 +19,7 @@ defmodule LanternDemoWeb.Examples.StatusGlyph do
           """
 
   example :status, "Status", "Each status has its own shape, not only its own color.", ~S"""
-  <span :for={status <- ~w(backlog todo in_progress working waiting done failed cancelled)} style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+  <span :for={status <- ~w(backlog todo in_progress working waiting done failed cancelled skipped)} style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
     <.status_glyph status={status} /> {status}
   </span>
   """
@@ -31,6 +31,13 @@ defmodule LanternDemoWeb.Examples.StatusGlyph do
           <span :for={status <- ~w(todo in_progress done)} style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
             <.status_glyph status={status} muted /> {status}
           </span>
+
+          example :claimed,
+          "Checked or only said",
+          "With claimed the mark is open and dashed, never green. result_list puts words beside it.",
+          ~S\"""
+          <span style="display: flex; align-items: center; gap: 10px"><.status_glyph status="done" label="Checked" /> We counted 12 boxes</span>
+          <span style="display: flex; align-items: center; gap: 10px"><.status_glyph status="done" claimed label="Said" /> The driver says 12 boxes</span>
           """
 
   example :priority, "Priority", "Bars that fill up.", ~S"""

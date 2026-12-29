@@ -559,6 +559,16 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
+  def preview(%{of: "result-list"} = assigns) do
+    ~H"""
+    <.result_list label="What is known">
+      <:result title="Checks" status="done">3 passed</:result>
+      <:result title="Tests" status="failed">1 failed</:result>
+      <:result title="Fast enough" status="done" claimed>Mira says</:result>
+    </.result_list>
+    """
+  end
+
   def preview(%{of: "status-glyph"} = assigns) do
     ~H"""
     <div class="row">

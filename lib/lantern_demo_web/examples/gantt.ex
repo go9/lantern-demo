@@ -50,6 +50,56 @@ defmodule LanternDemoWeb.Examples.Gantt do
           </.gantt>
           """
 
+  example :decide,
+          "Rows that need an answer",
+          "A button in the row answers at once. Press a name to read the question, or a heading to fold its group.",
+          ~S"""
+          <.gantt id="decide" label="Deliveries" now={@now} from={ago(@now, 72)}>
+            <.gantt_heading id="group-yours" open={"group-yours" not in @closed} on_toggle="fold">
+              Needs you
+            </.gantt_heading>
+            <.gantt_row
+              :for={ask <- @asks}
+              :if={"group-yours" not in @closed}
+              from={ago(@now, 72)}
+              id={ask.id}
+              title={ask.title}
+              on_open="open"
+              bars={ask.bars}
+              earlier_label="Show the delay"
+            >
+              <:leading><.status_glyph status={ask.status} /></:leading>
+              <:note>{ask.customer}</:note>
+              <:status :if={ask.id != @asked}>{ask.short}</:status>
+              <:content :if={ask.id == @asked}>{ask.question}</:content>
+              <:actions>
+                <.button
+                  size="xs"
+                  variant={if ask.id == @asked, do: "solid", else: "outline"}
+                  phx-click="answer"
+                  phx-value-id={ask.id}
+                >{ask.answer}</.button>
+              </:actions>
+            </.gantt_row>
+            <.gantt_heading id="group-road" open={"group-road" not in @closed} on_toggle="fold">
+              On the road
+            </.gantt_heading>
+            <.gantt_row
+              :if={"group-road" not in @closed}
+              from={ago(@now, 72)}
+              id="harbor"
+              title="Tour to the harbor"
+              bars={@tour}
+            >
+              <:leading><.status_glyph status="working" /></:leading>
+              <:note>Truck 4</:note>
+              <:status>3 of 7 stops</:status>
+            </.gantt_row>
+            <:legend color="primary" variant="outline">Waits for you</:legend>
+            <:legend color="info">On the road</:legend>
+          </.gantt>
+          """
+
   example :people,
           "Who is where",
           "Rows can be people, rooms or machines. A bar that is a link opens its page.",
@@ -116,6 +166,10 @@ defmodule LanternDemoWeb.Examples.Gantt do
       open: true,
       loading: false,
       only: false,
+      closed: [],
+      asked: "address",
+      asks: asks(now),
+      tour: [bar(now, 5, nil, "Tour, on the road", "Tour\nOn the road for 5 h", color: "info")],
       marks:
         for(i <- 1..60, do: %{at: ago(now, i * i / 4), color: if(rem(i, 9) == 0, do: "danger")}),
       count: [
@@ -175,6 +229,66 @@ defmodule LanternDemoWeb.Examples.Gantt do
 
   def handle_event("toggle", _params, socket), do: {:noreply, update(socket, :open, &(!&1))}
   def handle_event("only", _params, socket), do: {:noreply, update(socket, :only, &(!&1))}
+
+  def handle_event("open", %{"id" => id}, socket), do: {:noreply, assign(socket, asked: id)}
+
+  def handle_event("fold", %{"id" => id}, socket) do
+    fold = &if(id in &1, do: List.delete(&1, id), else: [id | &1])
+    {:noreply, update(socket, :closed, fold)}
+  end
+
+  # The last answer brings all questions back.
+  def handle_event("answer", %{"id" => id}, socket) do
+    left = Enum.reject(socket.assigns.asks, &(&1.id == id))
+    asks = if left == [], do: asks(socket.assigns.now), else: left
+    {:noreply, assign(socket, asks: asks, asked: hd(asks).id)}
+  end
+
+  defp asks(now) do
+    [
+      %{
+        id: "address",
+        title: "Which address is right?",
+        customer: "Bakery North",
+        status: "waiting",
+        short: "Two addresses",
+        question:
+          "The order says Mill Road 4, the customer says Mill Road 14. The parcel waits here.",
+        answer: "Use Mill Road 14",
+        bars: []
+      },
+      %{
+        id: "cold",
+        title: "Send the cheese on Friday?",
+        customer: "School kitchen",
+        status: "waiting",
+        short: "May it wait for the cold truck?",
+        question: "The cold truck is full today. The next one goes on Friday, two days late.",
+        answer: "Send on Friday",
+        bars: [
+          bar(now, 20, nil, "Cheese, waits", "Cheese\nWaits for 20 h",
+            color: "primary",
+            variant: "outline"
+          )
+        ]
+      },
+      %{
+        id: "flour",
+        title: "Flour for hall B",
+        customer: "Bakery South",
+        status: "failed",
+        short: "The truck broke down.",
+        question: "The truck broke down on the way. Trying again sends another one.",
+        answer: "Try again",
+        bars: [
+          bar(now, 50, 47, "Flour, failed", "Flour\nBroke down after 3 h",
+            color: "danger",
+            variant: "soft"
+          )
+        ]
+      }
+    ]
+  end
 
   defp bar(now, from, to, label, tip, look),
     do:
