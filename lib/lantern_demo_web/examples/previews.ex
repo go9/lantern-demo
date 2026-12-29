@@ -679,6 +679,16 @@ defmodule LanternDemoWeb.Examples.Previews do
 
   # Navigation and layout
 
+  def preview(%{of: "chat-list"} = assigns) do
+    ~H"""
+    <nav aria-label="Chats" class="lui-chat-list" style="min-width: 14rem">
+      <.chat_item label="Website" status="waiting" done={11} total={28} active />
+      <.chat_item label="Billing" status="working" done={7} total={27} />
+      <.chat_item label="Search" done={9} total={26} />
+    </nav>
+    """
+  end
+
   def preview(%{of: "app-shell"} = assigns) do
     ~H"""
     <.app_shell id="p-app-shell">
