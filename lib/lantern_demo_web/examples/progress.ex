@@ -41,6 +41,36 @@ defmodule LanternDemoWeb.Examples.Progress do
   </.progress>
   """
 
+  example :skipped,
+          "Passed over, and what waits",
+          "A hollow part was skipped, which is not done. value_text says it in words.",
+          ~S"""
+          <.progress label="Order 1048" legend="below" size="sm">
+            <:part label="Pick" value={1} color="success" value_text="done" />
+            <:part label="No gift wrap" value={1} hollow value_text="skipped" />
+            <:part label="Pay" value={1} color="primary" value_text="waits for you" />
+            <:part label="Ship" value={1} done={0} value_text="not started" />
+          </.progress>
+          """
+
+  example :marks,
+          "In a line of text",
+          "The same parts, small. The label says to screen readers how far it is.",
+          ~S"""
+          <p :for={{name, step} <- [{"Order 1046", 4}, {"Order 1047", 2}, {"Order 1048", 1}]} style="display: flex; align-items: center; gap: 10px; margin: 6px 0">
+            {name}
+            <.progress size="xs" label={"Step #{step} of 4"}>
+              <:part
+                :for={{part, i} <- Enum.with_index(~w(Pick Pack Ship Deliver), 1)}
+                label={part}
+                value={1}
+                done={if i > step, do: 0, else: 1}
+                color={if i == step, do: "info", else: "success"}
+              />
+            </.progress>
+          </p>
+          """
+
   example :ring, "Ring", "For steps that are done, where there is little room.", ~S"""
   <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
     <.progress shape="ring" value={7} max={19} label="Tests done">7/19</.progress>

@@ -559,6 +559,16 @@ defmodule LanternDemoWeb.Examples.Previews do
     """
   end
 
+  def preview(%{of: "result-list"} = assigns) do
+    ~H"""
+    <.result_list label="What is known">
+      <:result title="Checks" status="done">3 passed</:result>
+      <:result title="Tests" status="failed">1 failed</:result>
+      <:result title="Fast enough" status="done" claimed>Mira says</:result>
+    </.result_list>
+    """
+  end
+
   def preview(%{of: "status-glyph"} = assigns) do
     ~H"""
     <div class="row">
@@ -668,6 +678,16 @@ defmodule LanternDemoWeb.Examples.Previews do
   end
 
   # Navigation and layout
+
+  def preview(%{of: "chat-list"} = assigns) do
+    ~H"""
+    <nav aria-label="Chats" class="lui-chat-list" style="min-width: 14rem">
+      <.chat_item label="Website" status="waiting" done={11} total={28} active />
+      <.chat_item label="Billing" status="working" done={7} total={27} />
+      <.chat_item label="Search" done={9} total={26} />
+    </nav>
+    """
+  end
 
   def preview(%{of: "app-shell"} = assigns) do
     ~H"""

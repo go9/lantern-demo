@@ -50,7 +50,39 @@ defmodule LanternDemoWeb.Examples.Stat do
           </.stat_card>
           """
 
-  def init(socket), do: assign(socket, revenue: 860, orders: 21)
+  example :strip,
+          "Readings that filter",
+          "One line above a list, always the same readings. A 0 is quiet. Press one to filter, and again to see all.",
+          ~S"""
+          <.stat_grid variant="strip" aria-label="Orders by state">
+            <:stat
+              :for={{label, color, description} <- [{"Late", "danger", "oldest 3 days"}, {"To pack", "primary", "before noon"}, {"On the way", nil, "two carriers"}, {"Returned", "warning", nil}]}
+              label={label}
+              value={Enum.count(@list, &(elem(&1, 1) == label))}
+              description={description}
+              color={color}
+              on_click="filter"
+              pressed={@filter == label}
+            />
+            <:stat label="Shipping today" value="$82" description="of $200" progress={41} navigate="/components/progress" />
+          </.stat_grid>
+          <ul style="margin: 16px 0 0; padding-left: 20px">
+            <li :for={{name, state} <- @list} :if={@filter in [nil, state]}>{name}, {String.downcase(state)}</li>
+          </ul>
+          """
+
+  @list [
+    {"Order 1044", "Late"},
+    {"Order 1045", "To pack"},
+    {"Order 1046", "To pack"},
+    {"Order 1047", "On the way"}
+  ]
+
+  def init(socket),
+    do: assign(socket, revenue: 860, orders: 21, list: @list, filter: nil)
+
+  def handle_event("filter", %{"label" => label}, socket),
+    do: {:noreply, update(socket, :filter, &if(&1 != label, do: label))}
 
   def handle_event("order", _params, socket),
     do: {:noreply, socket |> update(:revenue, &(&1 + 40)) |> update(:orders, &(&1 + 1))}
