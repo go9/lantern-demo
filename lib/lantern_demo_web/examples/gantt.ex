@@ -140,6 +140,35 @@ defmodule LanternDemoWeb.Examples.Gantt do
           <p><.button size="sm" phx-click="load" disabled={@loading}>Load again</.button></p>
           """
 
+  example :timeless,
+          "Before anything has run",
+          "With timeless there is no axis, map or zoom, and the rows take the whole width. Once a job starts, the same chart shows its time.",
+          ~S"""
+          <.gantt id="before" label="Jobs" now={@now} from={ago(@now, 6)} timeless={!@started}>
+            <:actions>
+              <.button size="xs" phx-click="start">
+                {if @started, do: "Reset", else: "Start a job"}
+              </.button>
+            </:actions>
+            <.gantt_row
+              from={ago(@now, 6)}
+              id="before-import"
+              title="Import of prices"
+              bars={if @started, do: @started_bars, else: []}
+            >
+              <:leading><.status_glyph status={if @started, do: "working", else: "todo"} /></:leading>
+              <:status>{if @started, do: "Running", else: "Ready to run"}</:status>
+              <:actions :if={!@started}>
+                <.button size="xs" phx-click="start">Run now</.button>
+              </:actions>
+            </.gantt_row>
+            <.gantt_row from={ago(@now, 6)} id="before-labels" title="Print labels">
+              <:leading><.status_glyph status="todo" /></:leading>
+              <:status>Waits for the import</:status>
+            </.gantt_row>
+          </.gantt>
+          """
+
   example :empty, "Nothing yet", "Say what will be here.", ~S"""
   <.gantt id="none" label="Jobs" now={@now} from={ago(@now, 24)}>
     <:empty>Start a job and it shows up here.</:empty>
@@ -166,6 +195,13 @@ defmodule LanternDemoWeb.Examples.Gantt do
       open: true,
       loading: false,
       only: false,
+      started: false,
+      started_bars: [
+        bar(now, 1, nil, "Import, running", "Import\nRunning for 1 h",
+          color: "accent",
+          live: true
+        )
+      ],
       closed: [],
       asked: "address",
       asks: asks(now),
@@ -229,6 +265,7 @@ defmodule LanternDemoWeb.Examples.Gantt do
 
   def handle_event("toggle", _params, socket), do: {:noreply, update(socket, :open, &(!&1))}
   def handle_event("only", _params, socket), do: {:noreply, update(socket, :only, &(!&1))}
+  def handle_event("start", _params, socket), do: {:noreply, update(socket, :started, &(!&1))}
 
   def handle_event("open", %{"id" => id}, socket), do: {:noreply, assign(socket, asked: id)}
 
