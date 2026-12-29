@@ -398,8 +398,8 @@ defmodule LanternDemoWeb.DemoLive do
         title={sandbox_title(@sandbox)}
         class="lantern-demo-instance"
         theme={@theme}
-        allow_raw_filter={@allow_raw_filter}
-        allow_sql_workspace={true}
+        allow_raw_filter={@allow_raw_filter and match?({:active, _, _, _}, @sandbox)}
+        allow_sql_workspace={match?({:active, _, _, _}, @sandbox)}
         read_only={not match?({:active, _, _, _}, @sandbox)}
         style={lantern_style(@height, @accent, @theme)}
       />
